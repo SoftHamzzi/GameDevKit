@@ -1,6 +1,6 @@
 """Builds the stranger zip of the kit from the working tree.
 
-Output: GameDevHub-<YYYYMMDD>.zip with one top folder GameDevHub/. The git repository is the owner's copy;
+Output: GameDevKit-<YYYYMMDD>.zip with one top folder GameDevKit/. The git repository is the owner's copy;
 strangers get this zip (harness/README.md section 10).
 
 Excluded (printed at the end):
@@ -25,7 +25,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-TOP = "GameDevHub"
+TOP = "GameDevKit"
 
 EXCLUDE_DIRS = {
     ".git": "git history (owner's copy only)",
@@ -48,7 +48,7 @@ EXCLUDE_FILE_GLOBS = [
     (".DS_Store", "OS junk"),
     ("Thumbs.db", "OS junk"),
     ("desktop.ini", "OS junk"),
-    ("GameDevHub-*.zip", "earlier release zip"),
+    ("GameDevKit-*.zip", "earlier release zip"),
 ]
 SECRET_NAME_GLOBS = ["*.pem", "*.key", "*.p12", "*.pfx", "id_rsa*", "id_ed25519*", "credentials*.json",
                      "secrets*.json", "secrets*.yml", "secrets*.yaml", "*.token", "*.kdbx"]
@@ -186,7 +186,7 @@ def main(argv=None):
     if not re.fullmatch(r"\d{8}", a.date):
         print(f"ERROR: --date must be YYYYMMDD, got {a.date!r}", file=sys.stderr)
         return 1
-    out_zip = (a.out_dir or root.parent).resolve() / f"GameDevHub-{a.date}.zip"
+    out_zip = (a.out_dir or root.parent).resolve() / f"GameDevKit-{a.date}.zip"
 
     included, excluded = collect(root, out_zip)
     broken = check_links(root, included)

@@ -4,7 +4,7 @@
 
 # Custom roles. Agent files point at them with model: "@worker" etc., so changing a model
 # later means editing this block only. `default`, `smol`, `tiny`, `slow` and `judge` stay in the
-# global ~/.omp/agent/config.yml (GameDevHub harness/omp/user/config.yml.snippet).
+# global ~/.omp/agent/config.yml (GameDevKit harness/omp/user/config.yml.snippet).
 modelRoles:
    worker: {{MODEL_WORKER}}            # {{AGENT_PREFIX}}-qa, {{AGENT_PREFIX}}-explorer, bundled task
    heavy: {{MODEL_HEAVY}}              # {{AGENT_PREFIX}}-worker
@@ -47,7 +47,7 @@ advisor:
    reviewMode: agent-end
 
 # >>> optional:art
-# Blender skill pack (EL4CTEO, installed by copy, never by link; see GameDevHub
+# Blender skill pack (EL4CTEO, installed by copy, never by link; see GameDevKit
 # core/art/blender-setup.md). Registered here, not globally, so other projects never see it.
 # Hidden from every agent's skill list (about 10,000 chars per request otherwise);
 # blender-modeler autoloads the entry skill and reads the rest through skill://blender-<name>.

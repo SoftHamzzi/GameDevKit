@@ -15,7 +15,7 @@ omp가 실제로 어떻게 동작하는지, 우리 설정이 기대는 사실만
 | 스킬 `.omp/skills/<name>/SKILL.md` | 설명만 목록에, 본문은 `skill://`로 읽을 때 | 같음 | 같음 | |
 
 규칙:
-- 서브에이전트가 지켜야 하는 것은 `RULES.md`, 규칙 파일, 에이전트 파일에 둔다. `AGENTS.md`에만 두면 서브에이전트는 모른다 (교훈 L1).
+- 서브에이전트가 지켜야 하는 것은 `RULES.md`, 규칙 파일, 에이전트 파일에 둔다. `AGENTS.md`에만 두면 서브에이전트는 모른다.
 - 가장 가까운 비어 있지 않은 `.omp/` 폴더 하나가 프로젝트 파일 찾기를 맡는다. 그 위 폴더의 `.omp/`로 거슬러 가지 않는다.
   그래서 하위 폴더에 빈 `.omp/`가 아닌 `.omp/`를 만들면 프로젝트 규칙이 통째로 가려진다.
 - `RULES.md`는 모든 요청에 붙으므로 짧게 유지한다. 측정값: [`context-budget.md`](context-budget.md).
@@ -26,7 +26,7 @@ omp가 실제로 어떻게 동작하는지, 우리 설정이 기대는 사실만
 `output`, `blocking`, `structured`, `autoloadSkills`, `read-summarize`, `prewalk`, `advisor`.
 
 - `model: "@worker"`처럼 역할 이름을 쓴다. 모델은 `modelRoles` 한 곳에서 바꾼다.
-- `thinking-level`은 모든 에이전트 파일에 적는다 (교훈 L10). `task.enableEffort` 기본값은 false.
+- `thinking-level`은 모든 에이전트 파일에 적는다. `task.enableEffort` 기본값은 false.
 - `tools:`는 내장 도구를 제한한다. MCP 서버는 별도 `mcp:` 목록에 명시한다. `mcp: []`은 서버를 부여하지 않으며,
   `memory: false`는 지속 메모리를 끈다. 설치한 omp 버전이 이 필드를 실제로 적용하는지 신뢰한 프로젝트에서 확인한다.
 - 에이전트 파일은 사용자 층 `~/.omp/agent/agents/`와 프로젝트 층 `.omp/agents/`에 둔다. 내장 에이전트를 보려면 `omp agents unpack --dir <임시 폴더>`.
@@ -48,15 +48,15 @@ omp가 실제로 어떻게 동작하는지, 우리 설정이 기대는 사실만
 | `bash.gitGuard` | false | true | 프로젝트 | K-01, K-02 |
 | `magicKeywords.orchestrate` | true (`packages/coding-agent/src/modes/settings.ts:1397`) | false | 프로젝트 | K-13 |
 | `advisor.enabled` | false (`packages/coding-agent/src/advisor/settings.ts:16`) | false. 기본값과 같지만 일부러 적는다 (`reviewMode` 기본 `turn`, 켤 때는 `agent-end`) | 프로젝트 | K-14 |
-| `task.isolation.enabled` | false (`task/settings.ts:31`. rpc, acp 모드는 다름) | false. 기본값과 같지만 일부러 적는다 | 프로젝트 | [`omp-setup.md`](setup.md) 8단계 |
-| `task.completionProbe` | true (`task/settings.ts:516`) | false | 사용자 | omp-setup 4.1 |
+| `task.isolation.enabled` | false (`task/settings.ts:31`. rpc, acp 모드는 다름) | false. 기본값과 같지만 일부러 적는다 | 프로젝트 | [`setup.md`](setup.md) 8단계 |
+| `task.completionProbe` | true (`task/settings.ts:516`) | false | 사용자 | setup.md 4.1 |
 | `compaction.idleEnabled` | false (`docs/compaction.md:543`) | true | 사용자 | [`context-budget.md`](context-budget.md) |
 | `compaction.modelThresholds` | 없음(창의 약 85%) | `"f250000"` | 사용자 | context-budget |
-| `generate_image.enabled` | false (`docs/tools/generate_image.md:13`) | true | 사용자 | omp-setup 4.1 |
+| `generate_image.enabled` | false (`docs/tools/generate_image.md:13`) | true | 사용자 | setup.md 4.1 |
 | `skills.manualSkills` | 없음 | `["blender-*"]` (아트를 쓸 때) | 프로젝트 | `core/art/blender-setup.md` |
 | `ttsr.judge` | - | `auto` | 프로젝트 | [`judge-jev.md`](judge-jev.md) |
 
-바꾸지 않은 기본값: `tools.approvalMode` = `yolo`(도구 실행 때 묻지 않음), `memory.backend` = `off`(교훈 L31: 추측한 교훈이 굳지 않게), `tui.maxFps` = 30.
+바꾸지 않은 기본값: `tools.approvalMode` = `yolo`(도구 실행 때 묻지 않음), `memory.backend` = `off`(추측한 교훈이 굳지 않게), `tui.maxFps` = 30.
 
 선택 권장(적용은 사용자 취향): `display.pinnedAgents: full`(기본 `collapsed`), `display.subagentLivePreview: true`(기본 false). 서브에이전트 진행이 화면에 보인다.
 
@@ -80,7 +80,7 @@ omp가 실제로 어떻게 동작하는지, 우리 설정이 기대는 사실만
 | vision | `@worker` | 이미지 질문 (`read shot.png?q=...`) | 프로젝트 |
 
 - haiku는 창이 100K라 압축 기준을 바꾸지 않는다. 큰 코드 읽기를 맡기지 않는다.
-- OpenAI 모델은 검토와 escalation 대체에만 쓴다 (교훈 L9).
+- OpenAI 모델은 검토와 escalation 대체에만 쓴다.
 - 확인: `omp config get modelRoles` → 위 역할이 모두 든 JSON 한 줄.
 
 ## 6. 자주 쓰는 명령
@@ -110,6 +110,6 @@ omp가 실제로 어떻게 동작하는지, 우리 설정이 기대는 사실만
    git -C {{OMP_SOURCE_CLONE}} grep -n "maxRecursionDepth" v18.18.1 -- docs/
    ```
 4. omp를 올린 뒤: `git -C {{OMP_SOURCE_CLONE}} fetch --tags`.
-5. 이 조사는 `task` 에이전트에 맡긴다. `scout`에는 bash가 없어서 `git show`, `git grep`을 못 한다 (교훈 L50). Lead가 직접 읽으면 Lead 문맥이 커진다.
+5. 이 조사는 `task` 에이전트에 맡긴다. `scout`에는 bash가 없어서 `git show`, `git grep`을 못 한다. Lead가 직접 읽으면 Lead 문맥이 커진다.
 - 실패 처리: `fatal: invalid object name 'v18.x.y'`면 태그가 아직 없다. `fetch --tags` 후 다시 한다.
 - Windows에서 omp bash 도구로 부를 때는 `git` 대신 git 전체 경로를 쓴다 (K-01).

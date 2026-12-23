@@ -9,6 +9,8 @@ import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import setup
 LEFTOVER = re.compile(rb'\{\{(?:[A-Z][A-Z0-9_]*|(?:skill|rule):[a-z0-9-]+)\}\}')
 ENGINES = {'unreal': ('Game/Sample.uproject', '{"EngineAssociation":"5.9"}', 'Game/Content'),
            'unity': ('ProjectSettings/ProjectVersion.txt', 'm_EditorVersion: 6000.3.1f1\n', 'Assets'),
@@ -41,9 +43,9 @@ class SetupTests(unittest.TestCase):
             marker, content = fixture(project, engine)
             overrides = project / 'options.json'
             overrides.write_text('{"TOOLS_DIR":"Pipeline Tools","GAME_TITLE":"Observatory"}', encoding='utf-8')
-            checkout = project / 'offline checkout'
+            checkout, dashboard = project / 'offline checkout', project.parent / 'offline dashboard'
             args = (ROOT / 'setup.py', '--project', project, '--engine', engine, '--harness', harness,
-                    '--values', overrides, '--skip-asset-hub-clone', '--asset-hub-dir', checkout)
+                    '--values', overrides, '--offline', '--asset-hub-dir', checkout, '--dashboard-dir', dashboard)
             outcome = command(*args)
             self.assertEqual(outcome.returncode, 0, outcome.stderr + outcome.stdout)
             self.assertIn('verify OK', outcome.stdout)
@@ -51,13 +53,13 @@ class SetupTests(unittest.TestCase):
             data = read_json(project / '.hub/values.json')
             self.assertEqual(data['ENGINE_PROJECT_FILE'], marker)
             tools = project / 'Pipeline Tools'
-            config = tools / 'GameAssetHub/hub_config.json'
+            config = project / 'hub_config.json'
             hub = read_json(config)
             self.assertEqual(hub['title'], 'Observatory')
-            self.assertEqual({k: (config.parent / v).resolve() for k, v in hub['roots'].items()},
-                             {'SourceArt': project / 'SourceArt', 'SourceAudio': project / 'SourceAudio',
-                              'EngineContent': project / content})
-            self.assertTrue(all((config.parent / v).is_dir() for v in hub['roots'].values()))
+            # The hub refuses ".." and overlapping folders: engine content is named once, outside the libraries.
+            self.assertEqual(hub['roots'], {'SourceArt': 'SourceArt', 'SourceAudio': 'SourceAudio'})
+            self.assertEqual((hub['engine'], hub['content']), (engine, Path(content).as_posix()))
+            self.assertTrue(all((project / v).is_dir() for v in (*hub['roots'].values(), hub['content'])))
             entry = project / HARNESSES[harness]
             if harness == 'codex':
                 server = tomllib.loads(entry.read_text(encoding='utf-8'))['mcp_servers']['game-asset-hub']
@@ -70,12 +72,11 @@ class SetupTests(unittest.TestCase):
                 server = read_json(entry)['mcpServers']['game-asset-hub']
             self.assertEqual(server['command'], 'python')
             self.assertEqual(server['args'], [(checkout / 'mcp_server.py').as_posix(), '--config', config.as_posix()])
-            result = command(tools / 'ProjectMap/snapshot.py', '--json', cwd=ROOT)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            snapshot = json.loads(result.stdout)
-            self.assertEqual(snapshot['project'], 'Observatory')
-            self.assertIn(f'{data["AGENT_PREFIX"]}-reviewer', [item['id'] for item in snapshot['agents']['nodes']])
-            self.assertEqual(snapshot['schema'], 1)
+            self.assertEqual(read_json(project / 'gamedevhub.json'),
+                             {'name': 'Observatory', 'engine': engine, 'engine_dir': '.' if engine == 'unity' else 'Game', 'docs': 'DOCS',
+                              'asset_hub': {'server': 'offline checkout/server.py', 'config': 'hub_config.json'}})
+            self.assertIn(f'"{dashboard / "server.py"}" --project "{project.resolve()}"', outcome.stdout)
+            self.assertTrue(list(project.rglob(f'{data["AGENT_PREFIX"]}-reviewer.*')))
             if harness == 'omp':
                 for path in (project / '.omp/agents').glob('*.md'):
                     header = path.read_text(encoding='utf-8').split('---', 2)[1]
@@ -100,7 +101,7 @@ class SetupTests(unittest.TestCase):
                 prompt = (project / '.hub/mixdog/SETUP_PROMPT.md').read_text(encoding='utf-8')
                 self.assertIn('separate Lead-only project', prompt)
                 self.assertNotIn('set_memory_enabled {enabled:true}', prompt)
-            self.assertFalse(any(node['id'].endswith('-heavy-worker') for node in snapshot['agents']['nodes']))
+            self.assertFalse(list(project.rglob('*-heavy-worker.*')))
             for path in project.rglob('*'):
                 if path.is_file():
                     self.assertIsNone(LEFTOVER.search(path.read_bytes()), str(path.relative_to(project)))
@@ -128,7 +129,7 @@ class SetupTests(unittest.TestCase):
             agent = project / 'AGENTS.md'
             agent.write_text('keep me', encoding='utf-8')
             args = (ROOT / 'setup.py', '--project', project, '--harness', 'omp',
-                    '--no-install-asset-hub', '--no-install-project-map')
+                    '--no-install-asset-hub', '--no-install-dashboard')
             result = command(*args)
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn('AGENTS.md', result.stderr)
@@ -136,7 +137,7 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(agent.read_text(encoding='utf-8'), 'keep me')
             installed = command(*args, '--force')
             self.assertEqual(installed.returncode, 0, installed.stderr)
-            self.assertFalse((project / 'tools/ProjectMap').exists())
+            self.assertFalse((project / 'gamedevhub.json').exists())
             self.assertFalse((project / 'tools/GameAssetHub').exists())
             agent.write_text('changed', encoding='utf-8')
             verified = command(*args, '--verify')
@@ -150,15 +151,59 @@ class SetupTests(unittest.TestCase):
             existing = {'notes': 'local', 'mcpServers': {'unrelated': {'command': 'example'}}}
             path = project / '.mcp.json'
             path.write_text(json.dumps(existing), encoding='utf-8')
-            result = command(ROOT / 'setup.py', '--project', project, '--harness', 'claude-code', '--skip-asset-hub-clone')
+            result = command(ROOT / 'setup.py', '--project', project, '--harness', 'claude-code', '--offline')
             self.assertEqual(result.returncode, 0, result.stderr)
             actual = read_json(path)
             self.assertEqual(actual['notes'], existing['notes'])
             self.assertEqual(actual['mcpServers']['unrelated'], existing['mcpServers']['unrelated'])
             self.assertIn('game-asset-hub', actual['mcpServers'])
             repeated = command(ROOT / 'setup.py', '--project', project, '--harness', 'claude-code',
-                               '--skip-asset-hub-clone', '--verify')
+                               '--offline', '--verify')
             self.assertEqual(repeated.returncode, 0, repeated.stderr)
+
+    def test_fetches_the_newest_release_and_updates_it(self):
+        def git(folder, *args):
+            subprocess.run(['git', '-C', str(folder), '-c', 'user.name=t', '-c', 'user.email=t@example.com', *args], check=True, capture_output=True)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source, checkout = Path(tmp).resolve() / 'source', Path(tmp).resolve() / 'project/vendor/Tool'
+            source.mkdir()
+            git(source, 'init')
+
+            def commit(body, tag=None):
+                (source / 'server.py').write_text(body, encoding='utf-8')
+                git(source, 'add', '.')
+                git(source, 'commit', '-m', body)
+                if tag:
+                    git(source, 'tag', tag)
+
+            commit('# unreleased')
+            with self.assertRaisesRegex(ValueError, 'No released version'):
+                setup.fetch_release('git', source.as_uri(), checkout)
+            commit('# nine', 'v1.9.0')
+            commit('# ten', 'v1.10.0')
+            commit('# after the release')
+            setup.fetch_release('git', source.as_uri(), checkout)
+            self.assertEqual((checkout / 'server.py').read_text(encoding='utf-8'), '# ten')
+            commit('# eleven', 'v1.11.0')
+            setup.fetch_release('git', source.as_uri(), checkout)
+            self.assertEqual((checkout / 'server.py').read_text(encoding='utf-8'), '# eleven')
+
+    def test_a_chosen_folder_is_used_as_it_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project, dashboard = Path(tmp).resolve() / 'game', Path(tmp).resolve() / 'dashboard'
+            fixture(project, 'godot')
+            dashboard.mkdir()
+            args = (ROOT / 'setup.py', '--project', project, '--harness', 'claude-code', '--no-install-asset-hub', '--dashboard-dir', dashboard)
+            refused = command(*args)
+            self.assertEqual(refused.returncode, 1)
+            self.assertIn('is not a GameDevHub folder', refused.stderr)
+            self.assertFalse((project / 'gamedevhub.json').exists())
+            (dashboard / 'server.py').write_text('', encoding='utf-8')
+            installed = command(*args)
+            self.assertEqual(installed.returncode, 0, installed.stderr)
+            self.assertNotIn('asset_hub', read_json(project / 'gamedevhub.json'))
+            self.assertFalse((project / '.hub/vendor').exists())
 
 
 if __name__ == '__main__':

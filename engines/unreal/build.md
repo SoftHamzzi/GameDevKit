@@ -1,7 +1,7 @@
 # Unreal 빌드
 
 누가 빌드하나: **Lead만**(`editor-lifecycle.md`). 이 문서는 빌드 명령, 결과 읽는 법, 실패했을 때 무엇을 보는지다.
-작업자 에이전트는 빌드하지 않고 "not built"를 보고한다. 이유는 `editor-lifecycle.md` §1(교훈 L21).
+작업자 에이전트는 빌드하지 않고 "not built"를 보고한다. 이유는 `editor-lifecycle.md` §1.
 
 ## 1. 준비 (처음 한 번)
 
@@ -44,7 +44,7 @@
   폴더(`Engine/Source/Runtime/<Module>/`)에서 찾는다.
 - 경고는 빌드를 막지 않는다. 다만 C4458/C4459(가림)는 이 프로젝트가 오류로 다루는 반복 실수다(`rules/ue-cpp.md`).
 
-## 4. 자주 깨지는 것 (교훈 L23, 모두 작업 중 빌드를 깬 것)
+## 4. 자주 깨지는 것 (모두 작업 중 빌드를 깬 것)
 
 `rules/ue-cpp.md` 「Build pitfalls」가 원본이다. 요약:
 

@@ -4,7 +4,7 @@
 
 | 일 | 명령 | 이유 |
 |---|---|---|
-| 에디터 시작 | `godot_editor.py start` | 교훈 L21: 수명 주기는 도구로 막을 수 없어 규칙으로 한 사람(Lead)에게 둔다. 두 에디터가 같은 `.godot/`를 쓰면 경합 |
+| 에디터 시작 | `godot_editor.py start` | 수명 주기는 도구로 막을 수 없어 규칙으로 한 사람(Lead)에게 둔다. 두 에디터가 같은 `.godot/`를 쓰면 경합 |
 | 에디터 종료 | `godot_editor.py stop` | 저장 안 한 변경이 있으면 사용자 결정이 필요하다. 배경 에이전트는 사용자에게 물을 수 없다 |
 | 가져오기 새로 고침 | `godot_editor.py refresh` | `--import`는 에디터를 띄운다(`build.md` §1) |
 | C# 빌드 | `refresh` 안에서 `--build-solutions` | 에디터를 띄운다 |
@@ -34,11 +34,11 @@ python "{{TOOLS_DIR}}/godot/godot_editor.py" start --godot "{{GODOT_EXE}}" --pro
 ```
 
 - 실행: `"{{GODOT_EXE}}" --path <project> --editor --lsp-port 6005`. Windows에서는 분리된 프로세스, 우선순위
-  BelowNormal(교훈 L20: Godot 가져오기·셰이더 컴파일이 CPU를 잡아 AI 도구·Tern 입력이 느려지는 것을 줄인다).
+  BelowNormal(Godot 가져오기·셰이더 컴파일이 CPU를 잡아 AI 도구·Tern 입력이 느려지는 것을 줄인다).
   POSIX에서는 새 세션.
 - PID와 포트를 `.godot-agent/editor.json`(저장소 루트 기준, `--state`로 바꿈)에 적는다. `stop`은 이 PID만 닫는다.
 - 준비 확인: 언어 서버 포트에 TCP 연결이 되면 준비 완료. 창 제목이나 로그 문구를 읽지 않는 이유: 에디터 언어에 따라
-  문구가 바뀐다(한국어 UI 함정, 교훈 L37과 같은 종류).
+  문구가 바뀐다(한국어 UI 함정).
 
 예상 출력:
 
@@ -50,7 +50,7 @@ READY PID=12345 LSP=127.0.0.1:6005
 | 출력 | 할 일 |
 |---|---|
 | `ALREADY_RUNNING PID=n` | 이미 이 스크립트가 띄운 에디터가 있다. 그대로 쓴다 |
-| `ERROR: port 6005 is already in use` (exit 1) | 사용자가 에디터를 열어 두었다. 그 에디터를 그대로 쓰거나(LSP는 그 에디터에 붙는다, 단 다른 프로젝트면 안 됨) 사용자에게 닫아 달라고 한다. 사용자 에디터를 닫지 않는다(교훈 L39) |
+| `ERROR: port 6005 is already in use` (exit 1) | 사용자가 에디터를 열어 두었다. 그 에디터를 그대로 쓰거나(LSP는 그 에디터에 붙는다, 단 다른 프로젝트면 안 됨) 사용자에게 닫아 달라고 한다. 사용자 에디터를 닫지 않는다 |
 | `ERROR: editor exited early with code n` | 프로젝트가 안 열린다. `--recovery-mode`로 사용자가 열어 보게 한다(애드온·도구 스크립트가 에디터를 멈추게 할 때 쓰는 모드, 미확인 https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) |
 | `ERROR: editor did not open the LSP port in time` | 첫 가져오기가 오래 걸린다. `status`로 다시 본다. 언어 서버가 꺼져 있으면 Editor Settings > Network > Language Server(미확인 메뉴 경로) |
 
@@ -72,7 +72,7 @@ python "{{TOOLS_DIR}}/godot/godot_editor.py" stop --project "{{GODOT_PROJECT_DIR
 - Windows: `taskkill /PID <pid>`(`/F` 없음). 창에 닫기 요청을 보낸다. 저장 안 한 씬이 있으면 Godot이 대화 상자를 띄우고
   기다린다(미확인) → 120초 뒤 exit 1과 안내. 사용자에게 저장 또는 버리기를 부탁한다.
 - `--force`: 제한 시간이 지나면 **자기 PID만** 강제 종료. 저장 안 한 작업이 사라지므로 사용자가 허락했을 때만.
-- 이름으로 죽이지 않는다(`taskkill /IM`, `pkill godot` 금지): 사용자가 연 다른 Godot 창까지 죽는다(교훈 L39).
+- 이름으로 죽이지 않는다(`taskkill /IM`, `pkill godot` 금지): 사용자가 연 다른 Godot 창까지 죽는다.
 
 ## 5. 수명 주기 함정
 

@@ -55,7 +55,7 @@
   비용이 든다. 또 Meshy 키를
   설정 파일에 두면 비밀이 저장소에 남을 위험이 생긴다.
 - **[10] 엔진 가져오기는 모델러가 하지 않는다.** 모델러는 Blender 파일과 내보낸 파일까지만 책임진다. 엔진 에디터의
-  수명(빌드, 시작, 종료)은 Lead 몫이고, 엔진 작업은 엔진 worker 몫이다(키트 `core/rules/shared.md`, 교훈 L1).
+  수명(빌드, 시작, 종료)은 Lead 몫이고, 엔진 작업은 엔진 worker 몫이다(키트 `core/rules/shared.md`).
 - **Blender GUI 세션은 하나다.** 여러 모델러가 동시에 일하면 GUI는 한 명만 쓰고 나머지는 `headless`로만 돈다
   (`blender-setup.md` §5).
 
@@ -92,15 +92,15 @@ Git LFS로 관리한다(`templates/project/gitattributes.lfs.tmpl`).
 - 게임 숫자(기획 크기, 칸 수, 문 크기)는 둘보다 **기획 문서**가 우선이다. 기획과 그림이 다르면 차이표에 적는다.
 - Meshy의 결함은 따라 하지 않는다: 녹은 버튼, 몸체에 붙은 문, 없는 유리, 울퉁불퉁한 면, 지나친 크기, 빈 뒷면.
 
-이유(교훈 사례, 예시 프로젝트에서 `DOCS/plan/00_가구만들기.md` §1): Meshy 치수만 보고 만든 전자레인지 1차는 너무 둥글고
+이유(실제 사례): Meshy 치수만 보고 만든 전자레인지 1차는 너무 둥글고
 디테일이 빠졌다. 그림을 잘라 확대해 대조한 3차에서 테두리, 유리 띠, 표시창, 버튼 배치가 맞아 크게 좋아졌다.
 
 ## 4. 엔진 내보내기 규칙 블록 (`{{ENGINE_EXPORT_RULES}}`)
 
 Blender 쪽 작업은 엔진과 무관하다. 엔진이 다른 것은 **내보낼 때의 단위·축·형식·이름**뿐이다. 그래서 그 규칙은
-엔진 폴더 한 곳에만 쓰고(교훈 L12: 같은 사실을 두 곳에 쓰면 한쪽이 낡는다), 부트스트랩이
+엔진 폴더 한 곳에만 쓰고(같은 사실을 두 곳에 쓰면 한쪽이 낡는다), 부트스트랩이
 `core/roles/blender-modeler.md` 의 `{{ENGINE_EXPORT_RULES}}` 자리에 붙여 넣는다. 하위 에이전트는 `AGENTS.md` 를
-받지 못하므로(교훈 L1) 규칙은 에이전트 파일 본문에 들어가야 한다.
+받지 못하므로 규칙은 에이전트 파일 본문에 들어가야 한다.
 
 ### 4.1 블록 형식 (모든 엔진 공통 계약)
 
@@ -146,7 +146,7 @@ Blender 쪽 작업은 엔진과 무관하다. 엔진이 다른 것은 **내보�
 
 | `--engine` | 충돌 객체 이름 | 엔진에서의 결과 | 확인 상태 |
 |---|---|---|---|
-| `unreal` | `UCX_<Part>`, `UBX_`, `UCP_`, `USP_` + 선택 `_NN` | 볼록·상자·캡슐·구 충돌 | 예시 프로젝트에서 사용 |
+| `unreal` | `UCX_<Part>`, `UBX_`, `UCP_`, `USP_` + 선택 `_NN` | 볼록·상자·캡슐·구 충돌 | 실제 프로젝트에서 사용 |
 | `godot` | `<Part>` 로 시작하고 `-colonly` / `-convcolonly` / `-col` / `-convcol` 로 끝남(구분자 `-`, `_`, `$`, 대소문자 무관). 부품 자신이 `-col`/`-convcol` 을 달면 1개로 셈 | 가져올 때 StaticBody3D 충돌 생성 | `미확인` (출처 https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/node_type_customization.html) |
 | `unity` | `<Part>_Collider`, `<Part>_Collider_NN` | 프로젝트의 가져오기 후처리 스크립트(`engines/unity/tools/ColliderNamingPostprocessor.cs`)가 볼록 MeshCollider로 바꾸고 렌더러를 지움. 볼록 충돌 메시는 255 삼각형 이하로 만든다 | `미확인` (Unity 모델 가져오기 문서에 이름 기반 충돌 규칙이 없어 프로젝트 스크립트로 만듦. 출처 https://docs.unity.com/en-us/engine/6000.6/manual/assets-and-media/asset-types/models/importing/fbximporter-model.md) |
 
@@ -157,7 +157,7 @@ Blender 쪽 작업은 엔진과 무관하다. 엔진이 다른 것은 **내보�
 - [1] 레퍼런스 그림 승인, [5] 1차 패스 승인, [6] 2차 패스 승인, [9] 최종 모습.
 - 귀여움, 친근함, 스타일 느낌, 색 느낌, 엔진 화면에서의 발광 세기.
 
-이유: 수치가 좋아져도 겉모습은 나빠질 수 있다(예시 프로젝트에서 캐릭터 R8 사례, [`examples/sample-project/README.md`](../../examples/sample-project/README.md)).
+이유: 수치가 좋아져도 겉모습은 나빠질 수 있다(`blender-lessons.md` §2).
 AI의 시각 판단은 참고 의견이다(`art-direction-guide.md` §5).
 
 ## 6. 같은 실수를 막는 규칙 모음 (이유와 출처)

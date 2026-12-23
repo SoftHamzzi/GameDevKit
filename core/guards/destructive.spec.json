@@ -1,5 +1,5 @@
 {
- "$comment": "GameDevHub destructive-command guard spec. Format and contract: core/guards/README.md. Implementations: harness/README.md section 8.",
+ "$comment": "GameDevKit destructive-command guard spec. Format and contract: core/guards/README.md. Implementations: harness/README.md section 8.",
  "message": "[destructive-guard] blocked: {pattern}. Do not work around it; report blocked and ask the Lead.",
  "temp_exception": {
   "env_disable": "PI_DESTRUCTIVE_GUARD_NO_TEMP",

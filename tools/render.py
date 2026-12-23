@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render GameDevHub templates (Python 3.11+, stdlib only). Shared by BOOTSTRAP.md and every harness adapter.
+"""Render GameDevKit templates (Python 3.11+, stdlib only). Shared by BOOTSTRAP.md and every harness adapter.
 
 Block format (the only one kit-wide, engines/README.md section 3): the content of block NAME is every
 line between a line `<!-- NAME:BEGIN -->` and a line `<!-- NAME:END -->` (each marker alone on its
@@ -277,7 +277,7 @@ def unset_error(names: set[str], vals: dict[str, str], source: object = "") -> C
     where = f"{source}: " if source else ""
     shown = "; ".join(f"{n} = {vals[n]}" for n in sorted(names))
     return ContractError(f"{where}example value not replaced ({shown}). Put the real value in the values file "
-                         "(BOOTSTRAP.md 2.1: a path value is where the program is actually installed)")
+                         "(BOOTSTRAP.md section 2: a path value is where the program is actually installed)")
 
 
 def fill_values(text: str, vals: dict[str, str], off: set[str], source: object = "") -> str:

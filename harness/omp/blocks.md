@@ -374,7 +374,7 @@ only; an agent file reaches that agent plus RULES.md. Append `## Rules audit` to
 First lines of the .gitignore secrets section.
 
 <!-- HARNESS_GITIGNORE_HEADER:BEGIN -->
-# --- GameDevHub: omp secrets safety net ---
+# --- GameDevKit: omp secrets safety net ---
 # omp keeps keys in ~/.omp/agent (agent.db) or in environment variables, outside the repo.
 <!-- HARNESS_GITIGNORE_HEADER:END -->
 

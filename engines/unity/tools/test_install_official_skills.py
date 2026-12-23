@@ -88,7 +88,7 @@ class DestinationTest(unittest.TestCase):
 
     def test_only_mixdog_uses_the_user_folder_as_a_plugin(self):
         dest, plugin, in_project = m.resolve_dest("mixdog", str(self.project), None)
-        self.assertEqual(dest, Path.home() / ".GameDevHub/unity-official-skills/skills")
+        self.assertEqual(dest, Path.home() / ".GameDevKit/unity-official-skills/skills")
         self.assertEqual(plugin, "unity-official-skills")
         self.assertFalse(in_project)
 

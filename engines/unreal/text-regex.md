@@ -1,9 +1,8 @@
 # 게임 화면 글자 em dash 정규식 (Unreal C++)
 
-공통 규칙 "게임 화면 글자에 em dash(—)를 쓰지 않는다. 줄은 줄바꿈으로 나눈다"(교훈 L48)를 패턴 규칙으로 막는다.
+공통 규칙 "게임 화면 글자에 em dash(—)를 쓰지 않는다. 줄은 줄바꿈으로 나눈다"를 패턴 규칙으로 막는다.
 틀은 `core/rules/conditional/no-em-dash-in-game-text.md`이고, 이 문서가 Unreal 값 두 개를 준다. 패턴 규칙(`match-on: tool-call`)은 에이전트의
-편집·쓰기 도구 입력이 `match` 정규식에 맞으면 그 자리에서 규칙 본문을 끼워 넣어 고치게 한다(출처: 예시 프로젝트에서
-같은 이름 규칙 파일. 하네스가 이 기능이 없으면 `harness/README.md` §4.1의 대체 방법).
+편집·쓰기 도구 입력이 `match` 정규식에 맞으면 그 자리에서 규칙 본문을 끼워 넣어 고치게 한다(하네스가 이 기능이 없으면 `harness/README.md` §4.1의 대체 방법).
 
 ## 1. 값
 
@@ -59,7 +58,7 @@ Unreal 화면 글자는 C++에서 `TEXT("...")`, `LOCTEXT("Key", "...")`, `NSLOC
    python -c "import re;R=r'TEXT\([^)]*—|LOCTEXT\([^)]*—|FText::FromString\([^)]*—';print(bool(re.search(R,'TEXT(\"a — b\")')), bool(re.search(R,'TEXT(\"a\\nb\")')))"
    ```
    기대: `True False`.
-2. 설치된 규칙 파일에 자리표시자가 남지 않았는지: 하네스 어댑터의 `--check`와 `BOOTSTRAP.md` 9.1의 1번 → 남은 것 없음.
+2. 설치된 규칙 파일에 자리표시자가 남지 않았는지: 하네스 어댑터의 `--check`와 `setup.py --verify` → 남은 것 없음.
 3. 실제 동작(선택): AI 도구 세션에서 작업자에게 시험 파일 `{{UE_PROJECT_DIR}}/Source/{{UE_GAME_MODULE}}/EmDashProbe.cpp`에
    `TEXT("a — b")` 한 줄을 쓰게 하면 규칙 본문이 끼어들어 줄바꿈으로 고치라고 해야 한다. 끝나면 그 파일을 지운다
    (빌드에 들어가지 않게).

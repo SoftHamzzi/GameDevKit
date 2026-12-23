@@ -4,13 +4,17 @@ Use `setup.py` directly, call it through `bootstrap.ps1` on Windows, or hand thi
 
 ## 0. Prerequisites
 
-- GameDevHub checkout (for example, `C:/Tools/GameDevHub`) and a separate game project directory.
+- GameDevKit checkout (for example, `C:/Tools/GameDevKit`) and a separate game project directory.
 - Python 3.11+, Git on `PATH`, the chosen engine/harness, and optionally Blender. Set `BLENDER_EXE` when Blender is not discoverable.
 - Create the project using the engine before running setup. The CLI detects `.uproject`, `ProjectSettings/ProjectVersion.txt`, or `project.godot` at the target root or one folder below. For multiple projects, set `ENGINE_PROJECT_FILE` explicitly.
 
 ## 1. Choose what to install
 
-`unreal`, `unity`, `godot` × `omp`, `claude-code`, `codex`, `mixdog` are supported. Omit `--engine` to detect it. Both GameAssetHub and ProjectMap are enabled by default. Use `--no-install-asset-hub` or `--no-install-project-map` to opt out. Opting out does not remove a previous installation.
+`unreal`, `unity`, `godot` × `omp`, `claude-code`, `codex`, `mixdog` are supported. Omit `--engine` to detect it. Both GameAssetHub and the [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) dashboard are enabled by default. Use `--no-install-asset-hub` or `--no-install-dashboard` to opt out. Opting out does not remove a previous installation.
+
+Neither tool is copied into the project. Setup fetches the latest released version into `.hub/vendor/`, which Git ignores, and running it again moves to a newer release. If a tool is already on this computer, name its folder with `--asset-hub-dir` or `--dashboard-dir`: that folder is used as it is and never updated by setup.
+
+**Projects set up before the split:** the old kit put a `ProjectMap` folder in `TOOLS_DIR` and files named `GameDevHub` in the agent folders (`.codex/rules/GameDevHub.rules`, `~/.GameDevHub`). It also wrote `GameAssetHub/hub_config.json` in `TOOLS_DIR`, which GameAssetHub could not open; the file now sits in the project root. An MCP entry that names the old file makes setup stop: delete that `game-asset-hub` entry first, or use `--force`. Setup does not delete old files. After checking the new files, remove those by hand.
 
 ## 2. Set project values
 
@@ -47,15 +51,21 @@ Default omitted template sections are `audio,lfs,multi-account`; choose an expli
 | Codex | `.hub/codex/lead-mcp.toml` | Agent features restrict memory and supported capabilities. Parent MCP grants cannot be overridden per role. Load the snippet only in a separate, non-delegating Lead session. |
 | Mixdog | `.hub/mixdog/game-asset-hub.json` | The project package declares boundaries, not per-agent MCP enforcement. Register the snippet with `add_mcp_server` only in a separate Lead-only project/session and keep memory disabled. |
 
-The MCP command is `python <asset-hub-dir>/mcp_server.py --config <project>/<TOOLS_DIR>/GameAssetHub/hub_config.json`. The installer clones the public [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) checkout or updates it with a fast-forward-only pull. Supply `--asset-hub-dir` to place/use the checkout elsewhere, or `--skip-asset-hub-clone` to generate registration while offline. Offline verification checks the registration and config, not the presence or handshake of an MCP process. Review absolute executable/config paths locally and approve connections in the harness only after inspecting the checkout. Allowlisting a server does not grant method-level isolation; limit write-capable methods server-side or do not expose that server to observers.
+The MCP command is `python <asset-hub-dir>/mcp_server.py --config <project>/hub_config.json`. By default that folder is `.hub/vendor/GameAssetHub`. Use `--offline` to generate the registration without network access. Offline verification checks the registration and config, not the presence or handshake of an MCP process. Review absolute executable/config paths locally and approve connections in the harness only after inspecting the checkout. Allowlisting a server does not grant method-level isolation; limit write-capable methods server-side or do not expose that server to observers.
 
-## 5. Open ProjectMap
+## 5. Open the dashboard
 
-From the project root, use `python Tools/ProjectMap/server.py` (substitute `TOOLS_DIR`). Run `python Tools/ProjectMap/snapshot.py --json` for verification without a browser. ProjectMap reads documentation, agent roles, source and optional QA records; it does not activate editor sessions. Its optional [Tern plugin](tools/project_map/README.md) uses project-relative discovery.
+Run the command setup prints last. With the default folder, from the project root:
+
+```sh
+python .hub/vendor/GameDevHub/server.py --project .
+```
+
+It starts the server in the background if needed and opens `http://127.0.0.1:4174`. The dashboard finds the project's folders through `gamedevhub.json` in the project root; edit that file when documents or sources live somewhere else. It reads documentation, agent roles, source and optional QA records, and does not activate editor sessions.
 
 ## AI-driven setup
 
 1. Identify the engine project and confirm the harness and desired optional integrations. If no engine project exists, return the exact creation step to the game owner. Do not invent design answers.
 2. Run the same command as in section 3. Use offline mode only when requested or when there is no network; explain that MCP startup is then unverified. Do not use `--force` on a populated project without approval.
-3. Inspect the rendered diff, run `--verify`, and run the installed ProjectMap snapshot when enabled. Do not change global harness policy or send local paths or asset data to external services.
+3. Inspect the rendered diff, run `--verify`, and open the dashboard when enabled. Do not change global harness policy or send local paths or asset data to external services.
 4. Report detected engine, files installed, guard/role limitations, any MCP approval still pending, and what was not verified in the live engine. For Unreal, follow the [day-one checklist](docs/ue-day1-checklist.md).

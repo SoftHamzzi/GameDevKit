@@ -2,11 +2,11 @@
 # Merge into ~/.omp/agent/config.yml (Windows: %USERPROFILE%\.omp\agent\config.yml).
 # Do NOT overwrite the whole file: omp writes its own keys there (setupVersion, ...).
 # Procedure, expected output and failure handling: harness/omp/setup.md, steps 4-6.
-# UI taste (theme, status line, symbols) is personal and lives in personal/omp-ui.yml.snippet (kit owner's copy only).
+# UI taste (theme, status line, symbols) is personal and is left out here.
 # No secrets here. Keys come from `omp login <provider>` or environment variables.
 #
 # Model ids below are the verified 2026-11-08 set (omp 18.18.1). If your accounts lack a provider,
-# replace the model on that line with one `omp models` lists (omp-setup.md "모델 바꾸기").
+# replace the model on that line with one `omp models` lists (harness/omp/setup.md "모델 바꾸기").
 
 # External shell for services, terminals and `!` commands. The bash TOOL ignores it and always
 # uses omp's embedded bash (omp docs/settings.md:734). Windows: Git Bash. macOS/Linux: delete the line.
@@ -30,7 +30,7 @@ modelRoles:
 
 task:
   # OpenAI (Codex) models are used for review only (a second opinion from another vendor),
-  # plus the escalation fallback below. Lesson L9.
+  # plus the escalation fallback below.
   agentModelOverrides:
     reviewer: openai-codex/gpt-6.1-sol:high
     security-reviewer: openai-codex/gpt-6.1-sol:medium

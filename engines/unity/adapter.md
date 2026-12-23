@@ -20,7 +20,7 @@
 | MCP | 기본 **없음**. 선택: `unity mcp`(공식, stdio) | MCP 도구는 모든 에이전트에게 열린다(에이전트별로 막을 수 없음). Lead와 QA는 bash로 같은 일을 한다 | [mcp.md](mcp.md) |
 | 시험 | Unity Test Framework(NUnit), EditMode / PlayMode | Unity 기본 시험 도구, 결과는 NUnit 3 XML | [testing.md](testing.md) |
 | 여러 플레이어 | Multiplayer Play Mode(MPPM) 2.0, 에디터 플레이어 최대 4 | 한 기계에서 4인 시험 | [testing.md](testing.md) |
-| 수명 주기 | Lead만 열고 닫고 다시 컴파일. 하위 에이전트는 "not built" | 교훈 L21 | [editor-lifecycle.md](editor-lifecycle.md) |
+| 수명 주기 | Lead만 열고 닫고 다시 컴파일. 하위 에이전트는 "not built" | 에디터 수명은 한 사람(Lead)이 맡는다 | [editor-lifecycle.md](editor-lifecycle.md) |
 | 가져오기(import) | FBX, Blender에서 `--preset unity` | Unity에서 가장 안정적인 모델 형식 | [import.md](import.md), [blender-export.md](blender-export.md) |
 | 데이터 | ScriptableObject 에셋(`.asset`) | 코드와 분리된 YAML 텍스트 에셋, diff 가능 | [data-driven.md](data-driven.md) |
 | 현지화 | `com.unity.localization` String Table Collection | Unity 공식 현지화, CSV 내보내기·가져오기 | [localization.md](localization.md) |
@@ -28,7 +28,7 @@
 | 언어 서버 | OmniSharp. 대안 csharp-ls | 이름 `omnisharp`의 잘 알려진 기본값(`.cs`, `*.sln`)이 있어 경로만 주면 된다 | [lsp.md](lsp.md) |
 | VFX | VFX Graph(GPU) / Particle System(CPU) | URP·HDRP 표준 | [vfx-graph.md](vfx-graph.md) |
 | 화면 글자 em dash 검사 | 문자열 리터럴과 텍스트 YAML 줄 | 교훈: 화면 글자에 em dash 금지 규칙 | [text-regex.md](text-regex.md) |
-| QA 함정 | 기록 없음(첫 프로젝트에서 채움) | 교훈 L25 형식으로 쌓는다 | [qa-quirks.md](qa-quirks.md) |
+| QA 함정 | 기록 없음(첫 프로젝트에서 채움) | `qa-quirks.md` 2절 형식으로 쌓는다 | [qa-quirks.md](qa-quirks.md) |
 | 작업 트리 격리(`TASK_ISOLATION_ENABLED`) | **끔** | 아래 3.4 | 3.4절 |
 
 ## 2. 자리표시자 값
@@ -68,7 +68,7 @@
 | `{{STATUS_CHECK_CMD}}` | `python "{{TOOLS_DIR}}/status_check.py"` (`--check` 없이) | |
 | `{{ENGINE_CODE_RULE}}` | `` `{{rule:unity-csharp}}` `` (백틱 포함) | |
 | `{{DATA_ASSET_KINDS}}` | `ScriptableObject assets (.asset)` | |
-| `{{TASK_ISOLATION_ENABLED}}` | `false`: Library/ 캐시가 체크아웃마다 따로 생겨 매번 전체 재가져오기가 일어나고, 에디터 하나가 프로젝트 경로 하나를 잡으며, 씬·프리팹 YAML은 줄 단위 병합이 안 된다(3.4절, 교훈 L11) | `false` |
+| `{{TASK_ISOLATION_ENABLED}}` | `false`: Library/ 캐시가 체크아웃마다 따로 생겨 매번 전체 재가져오기가 일어나고, 에디터 하나가 프로젝트 경로 하나를 잡으며, 씬·프리팹 YAML은 줄 단위 병합이 안 된다(3.4절) | `false` |
 
 `{{PROJECT_ROOT}}`, `{{TOOLS_DIR}}`, `{{GAME_TITLE}}`, `{{SOURCE_ART_DIR}}`, `{{SOURCE_AUDIO_DIR}}`,
 `{{NETWORK_MODEL}}`은 엔진 무관 이름이라 루트 `PLACEHOLDERS.md`에서 채운다. Unity 쪽 권장값:
@@ -200,9 +200,9 @@ Lighting 데이터(`LightingData.asset`), 모든 바이너리. 이 파일은 한
 3. **병합.** 복사본의 결과를 합칠 때 씬·프리팹 YAML 충돌이 생긴다. Smart Merge가 있어도 같은 오브젝트를 둘이
    고치면 사람이 골라야 한다.
 
-교훈 L11(Unreal: 저장소+LFS가 스냅숏 한도 1 GiB를 넘고 `.uasset`은 병합 불가 → 격리 끔, 병렬 브리핑은 파일을
-겹치지 않게)은 "Unity는 텍스트 에셋이라 격리가 될 수도 있다"는 추론을 남겼다. 위 1, 2번 때문에 Unity도 끄는 것이
-기본이다. 대신 브리핑에서 **파일 소유를 겹치지 않게** 나눠 병렬로 돌린다(L11과 같은 방식).
+Unreal은 저장소+LFS가 스냅숏 한도 1 GiB를 넘고 `.uasset`을 병합할 수 없어 격리를 끈다. Unity는 텍스트 에셋이지만
+위 1, 2번 때문에 끄는 것이
+기본이다. 대신 브리핑에서 **파일 소유를 겹치지 않게** 나눠 병렬로 돌린다.
 
 ## 4. 설치 점검표 (부트스트랩 6~9단계)
 
@@ -220,7 +220,7 @@ Lighting 데이터(`LightingData.asset`), 모든 바이너리. 이 파일은 한
 | 6.6 | `unity auth login` (사용자가 브라우저에서) 후 `unity license status` | 유효한 라이선스 표시 | 라이선스 없음이면 사용자가 Hub에서 Personal 활성화. 키·계정 정보는 어디에도 적지 않는다 |
 | 6.7 | 에디터 설치 확인: `unity editors -i` (`unity editors list`는 없는 명령: CLI 1.0.0-beta.17에서 `알 수 없는 명령 'list'`, 2026-11-10 확인) | `{{ENGINE_VERSION}}` 줄 | `unity install {{ENGINE_VERSION}}` (수 GB, 사용자 확인 후) |
 | 6.8 | **에디터를 처음 열기 전에** `unity pipeline install --project-path "{{UNITY_PROJECT_PATH}}"` | `Packages/manifest.json`에 `com.unity.pipeline` | 열린 에디터에 넣었다면 `STATUS_PIPELINE_LOAD_PENDING`: 사용자가 에디터 창을 한 번 클릭(포커스)한다 |
-| 6.9 | Unity 공식 스킬 설치(기본 켜짐, 끄는 법은 아래 `ENGINE_EXTERNAL_SKILLS`). 프로젝트의 `.hub/external-skills.md` 1절을 따른다 | 설치기 끝 줄 `official-skills OK (N skills, commit fb5e63e2f3, ...)`와 하네스별 확인 | omp는 2026-11-10 SampleUnityProject에서 확인(34개). 다른 하네스는 미확인. 세부와 규칙 충돌표: [official-skills.md](official-skills.md) |
+| 6.9 | Unity 공식 스킬 설치(기본 켜짐, 끄는 법은 아래 `ENGINE_EXTERNAL_SKILLS`). 프로젝트의 `.hub/external-skills.md` 1절을 따른다 | 설치기 끝 줄 `official-skills OK (N skills, commit fb5e63e2f3, ...)`와 하네스별 확인 | omp는 2026-11-10 실제 프로젝트에서 확인(34개). 다른 하네스는 미확인. 세부와 규칙 충돌표: [official-skills.md](official-skills.md) |
 
 출처(6.5~6.8): https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands.md ,
 https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/SKILL.md (미확인: 이 기계에서 실행하지 않음).
@@ -229,7 +229,7 @@ https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/SKILL.md
 
 | # | 할 일 | 예상 결과 | 실패하면 |
 |---|---|---|---|
-| 7.1 | 하네스 MCP 설정: 아래 `ENGINE_MCP_BLOCK`(기본 빈 블록). 엔진 MCP를 켜려면 [mcp.md](mcp.md) 3절 | Unity 항목 없음이 정상 | 다른 MCP(agent-audio 등)는 core 문서대로, 하나씩 쓰임새를 보고 판단(교훈 L16) |
+| 7.1 | 하네스 MCP 설정: 아래 `ENGINE_MCP_BLOCK`(기본 빈 블록). 엔진 MCP를 켜려면 [mcp.md](mcp.md) 3절 | Unity 항목 없음이 정상 | 다른 MCP(agent-audio 등)는 core 문서대로, 하나씩 쓰임새를 보고 판단 |
 | 7.2 | OmniSharp 설치와 하네스 LSP 설정의 `LSP_BLOCK` | [lsp.md](lsp.md) 4절의 확인 출력 | lsp.md 5절 |
 | 7.3 | 에디터에서 Preferences > External Tools > External Script Editor 지정 후 "Regenerate project files" (Lead가 사용자에게 부탁) | `{{UNITY_SLN}}` 생성 | lsp.md 3절 |
 
@@ -250,7 +250,7 @@ Unity는 루트 `.mcp.json`을 쓰지 않는다(빈 블록).
 ## LSP_BLOCK
 
 멤버 이름 `omnisharp`는 잘 알려진 기본값(`.cs`, 루트 표시 `*.sln`)을 뜻한다(`fileTypes`, `rootMarkers`를 생략한 멤버, `harness/README.md` §5.1).
-여기서는 실행 파일 경로만 실제 경로로 바꾼다(PATH의 이름에 기대지 않는다: 교훈 L15). 인자는 OmniSharp 기본 인자를
+여기서는 실행 파일 경로만 실제 경로로 바꾼다(PATH의 이름에 기대지 않는다). 인자는 OmniSharp 기본 인자를
 그대로 적는다(`$PID`는 LSP 클라이언트의 프로세스 번호 자리, `harness/README.md` §5.1).
 
 <!-- LSP_BLOCK:BEGIN -->

@@ -45,13 +45,13 @@ namespace MyGame.Shop
 ## 3. 값은 누가 정하나
 
 - 숫자(가격, 확률, 튜닝)는 설계 문서(`DOCS/design/`)에 있고 사용자가 정한다. 에이전트는 옮기기만 한다.
-- **밸런스 숫자는 AI 모의 실험으로 정하지 않는다.** 사용자가 플레이하며 조정한다(core 기본 규칙, 교훈 L32).
+- **밸런스 숫자는 AI 모의 실험으로 정하지 않는다.** 사용자가 플레이하며 조정한다(core 기본 규칙).
 - 설계에 `미정`인 값은 에셋에 임시 값을 넣지 말고 보고에 "미정: <항목>"으로 올린다.
 
 ## 4. 시험
 
 - 규칙 시험(EditMode)은 에셋을 직접 불러오지 않고 `ScriptableObject.CreateInstance<ItemDefinition>()`으로 시험용 값을 만든다.
-  기대값은 계획에서(교훈 L28). 비공개 직렬화 필드는 시험용 생성 메서드(`internal static ItemDefinition CreateForTest(...)`)와
+  기대값은 계획에서. 비공개 직렬화 필드는 시험용 생성 메서드(`internal static ItemDefinition CreateForTest(...)`)와
   `InternalsVisibleTo("{{GAME_NAMESPACE}}.Tests.EditMode")`로 채운다.
 - "모든 상점 물건에 프리팹이 있다" 같은 데이터 무결성 확인은 EditMode 시험에서 `AssetDatabase.FindAssets("t:ItemDefinition")`로
   전부 읽어 검사한다(에디터 시험 어셈블리에서만).

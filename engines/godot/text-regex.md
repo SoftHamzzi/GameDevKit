@@ -1,6 +1,6 @@
 # Godot: 화면 글자 em dash 정규식 (`{{TEXT_LITERAL_REGEX}}`)
 
-규칙 원본: `core/rules/conditional/no-em-dash-in-game-text.md`(교훈 L48). 이 규칙은 패턴 규칙(`match-on: tool-call`)이라 에이전트가 쓰는 글(도구 입력)이
+규칙 원본: `core/rules/conditional/no-em-dash-in-game-text.md`. 이 규칙은 패턴 규칙(`match-on: tool-call`)이라 에이전트가 쓰는 글(도구 입력)이
 정규식에 맞으면 규칙 본문이 끼어든다. 정규식은 "화면에 나올 글자 안의 em dash(—, U+2014)"만 잡고, 주석이나 문서의 em dash는
 잡지 않아야 한다.
 

@@ -2,7 +2,7 @@
 
 이 문서는 사람(Lead, 사용자)이 읽는 설명이다. 모델러 에이전트가 실제로 따르는 영어 규칙은
 `core/roles/blender-modeler.md`(본문)와 `core/skills/blender-modeler-ref/SKILL.md`(참고)에 있고, 이 문서는 그 규칙의
-**이유와 절차를 자세히** 적는다. 둘이 다르면 에이전트 본문을 고치고 이 문서도 함께 고친다(교훈 L12).
+**이유와 절차를 자세히** 적는다. 둘이 다르면 에이전트 본문을 고치고 이 문서도 함께 고친다.
 
 Blender 기법 자체(리토폴로지 방법, UV, 굽기, 리깅)는 EL4CTEO 스킬 팩(Blender 기법을 가르치는 MIT 라이선스 공개 스킬 모음)이 가르친다(`blender-setup.md` §4). 원칙은
 **무엇(what)은 프로젝트, 어떻게(how)는 팩**이다: 디자인, 예산, 부위별 기준, 승인 지점, 멈출 곳은 프로젝트 문서가,
@@ -63,8 +63,8 @@ Lead는 모델러에게 일을 맡길 때 **아래 표의 경우 이름을 지�
 - 예:
 
   ```python
-  # vending_small_params.py (발췌)
-  BODY_W = 90.0        # 기획 (DOCS/design/03 자판기 소형 폭)
+  # locker_small_params.py (발췌)
+  BODY_W = 90.0        # 기획 (DOCS/design/ 소형 보관함 폭)
   BODY_R = 7.0         # 그림 (정면 모서리, 384px에서 2px 넘게 보임)
   DOOR_GAP = 0.2       # 추정 (그림에서 선만 보임)
   BTN_COUNT = 6        # 그림 (확대 칸 C2)

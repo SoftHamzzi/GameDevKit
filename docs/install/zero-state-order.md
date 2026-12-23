@@ -6,6 +6,7 @@
 
 순서는 세 덩어리다: **(가) 사람이 하는 준비 3개**, **(나) AI가 BOOTSTRAP으로 진행하는 설치**, **(다) 확인**. (나)는 별도의 「먼저 깔기」 단계가 아니라
 [`BOOTSTRAP.md`](../../BOOTSTRAP.md)의 단계 안에서 일어난다. 이 폴더의 페이지들은 「BOOTSTRAP이 그 단계에서 할 일과, 그 안에서 사람이 멈추는 곳」을 설명한다.
+표의 번호는 설치 순서 번호이고, `BOOTSTRAP.md` 의 절 번호와의 관계는 [`README.md`](README.md) 의 「Step numbers」 표에 있다.
 
 ## 1. 순서
 
@@ -14,11 +15,11 @@
 | # | 누가 | 무엇 | 자세히 | 끝났는지 확인 |
 |---|---|---|---|---|
 | 1 | 사람 | AI 도구 하나를 설치하고 로그인한다. 어느 도구인지는 [`README.md`](README.md) 「어떤 AI 도구를 쓰나」 표 | 하네스 README 「처음부터」: [omp](../../harness/omp/README.md), [Mixdog](../../harness/mixdog/README.md), [Claude Code](../../harness/claude-code/README.md), [Codex CLI](../../harness/codex/README.md) | AI 도구 창에 대화 입력칸이 뜨고 한 줄 말에 답한다 |
-| 2 | 사람 | 키트 zip을 **`C:/Tools/GameDevHub`** 에 푼다(짧은 영어 경로, 한글·공백·OneDrive 폴더 피함). 탐색기에서 zip 우클릭 → 「모두 압축 풀기」 → 위치 입력 | [`windows-basics.md`](windows-basics.md) 7절 | `C:/Tools/GameDevHub/BOOTSTRAP.md` 가 있다 |
-| 3 | 사람 | AI에게 시작 문장을 붙여 넣는다: 「`C:/Tools/GameDevHub/BOOTSTRAP.md`대로 이 프로젝트를 세팅해 줘」. AI가 **먼저 엔진(Unreal, Unity, Godot)을 묻는다**: 엔진 설치가 0.2에서 먼저 일어나서다 | [`BOOTSTRAP.md`](../../BOOTSTRAP.md) 0.1 | AI가 엔진을 묻거나 준비물 확인 결과를 말한다 |
+| 2 | 사람 | 키트를 **`C:/Tools/GameDevKit`** 에 내려받는다: `git clone https://github.com/SoftHamzzi/GameDevKit.git C:/Tools/GameDevKit`. Git이 아직 없으면 GitHub 페이지의 「Code → Download ZIP」으로 받아 같은 곳에 푼다(짧은 영어 경로, 한글·공백·OneDrive 폴더 피함). 탐색기에서 zip 우클릭 → 「모두 압축 풀기」 → 위치 입력 | [`windows-basics.md`](windows-basics.md) 7절 | `C:/Tools/GameDevKit/BOOTSTRAP.md` 가 있다 |
+| 3 | 사람 | AI에게 시작 문장을 붙여 넣는다: 「`C:/Tools/GameDevKit/BOOTSTRAP.md`대로 이 프로젝트를 세팅해 줘」. AI가 **먼저 엔진(Unreal, Unity, Godot)을 묻는다**: 엔진 설치가 0.2에서 먼저 일어나서다 | [`BOOTSTRAP.md`](../../BOOTSTRAP.md) 1절 | AI가 엔진을 묻거나 준비물 확인 결과를 말한다 |
 
-**2번의 함정(폴더 안의 폴더):** 탐색기로 풀면 `C:/Tools/GameDevHub/GameDevHub/BOOTSTRAP.md` 처럼 폴더가 한 겹 더 생길 수 있다(zip 안의 맨 위
-폴더가 `GameDevHub` 이다). 그러면 안쪽 `GameDevHub` 의 내용을 `C:/Tools/GameDevHub` 로 옮겨 `C:/Tools/GameDevHub/BOOTSTRAP.md` 가 보이게 한다(Mixdog,
+**2번의 함정(폴더 안의 폴더):** 탐색기로 풀면 `C:/Tools/GameDevKit/GameDevKit-main/BOOTSTRAP.md` 처럼 폴더가 한 겹 더 생긴다(zip 안의 맨 위
+폴더가 `GameDevKit-main` 이다). 그러면 안쪽 폴더의 내용을 `C:/Tools/GameDevKit` 로 옮겨 `C:/Tools/GameDevKit/BOOTSTRAP.md` 가 보이게 한다(Mixdog,
 Claude Code README의 같은 경고). 확인 방법은 위 표의 마지막 칸이다. 안 되면 탐색기에서 `BOOTSTRAP.md` 를 검색해 그 폴더 경로를 AI에게 알려 준다.
 
 ### (나) AI가 BOOTSTRAP으로 진행한다 (사람은 멈춤 지점에서만)
@@ -27,7 +28,7 @@ Claude Code README의 같은 경고). 확인 방법은 위 표의 마지막 칸�
 |---|---|---|---|---|
 | 0.2 준비물 확인 | AI(+사람 클릭) | Python 3.11+, Git(Git Bash), `winget` 이 있는지 보고 없으면 설치한다. 키트 스크립트와 4단계의 `install.py` 가 Python이어서 **4단계 전에** 있어야 한다 | UAC 「예」, 직접 설치할 때 Python의 PATH 체크박스 | [`base-tools.md`](base-tools.md) |
 | 0.2 엔진 프로젝트 | **사람** | 엔진 프로젝트가 4단계 **전**에 있어야 한다: 엔진(Unreal 5.8 / Unity 6000.3 / Godot)을 설치하고 **사람이 프로젝트를 만든다**(Unreal 마법사, Unity Hub, Godot은 프로젝트 관리자) | 엔진 로그인·약관·설치 버튼, 프로젝트 만들기 | [`engine-unreal.md`](engine-unreal.md), [`engine-unity.md`](engine-unity.md), [`engine-godot.md`](engine-godot.md) 의 「프로젝트 만들기」 |
-| 2 질문 | 사람 | 선택 항목(3D 아트, 소리, LFS 등)과 값을 번호로 답한다. 여기서 끄면 아래 아트·소리 설치가 빠진다 | 답하기 | [`BOOTSTRAP.md`](../../BOOTSTRAP.md) 2 |
+| 2 질문 | 사람 | 선택 항목(3D 아트, 소리, LFS 등)과 값을 번호로 답한다. 여기서 끄면 아래 아트·소리 설치가 빠진다 | 답하기 | [`BOOTSTRAP.md`](../../BOOTSTRAP.md) 2절 |
 | 3~5 | AI | 사용자 층, 프로젝트 층 복사, 값 채우기 | 하네스별 멈춤(아래 2절): 프로젝트 폴더 열기, 폴더 믿기 등 | 하네스 README |
 | 6 도구 | AI + 사람 클릭 | 프로젝트에 도구 복사. 이어서 엔진 몫(Unreal 컴파일 환경, Unity CLI·Pipeline 패키지, Godot 확인), **3D 아트(Blender)**, **소리(agent-audio)** 를 설치한다 | Unity `unity auth login`; Blender는 UAC; agent-audio는 Hugging Face 계정·모델 약관·로그인 | [`engine-unreal.md`](engine-unreal.md) 5절, [`engine-unity.md`](engine-unity.md) 3절, [`art-blender.md`](art-blender.md), [`audio.md`](audio.md) |
 | 7 MCP와 LSP | AI + 사람 클릭 | 하네스가 MCP 서버(엔진, agent-audio)를 연결한다. 연결을 새로 읽는다 | 연결 승인, ElevenLabs를 켤 때만 OAuth 「허용」 | 하네스 README 「MCP」, 「MCP 다시 붙이기」, [`audio.md`](audio.md) 「ElevenLabs」 |
@@ -85,7 +86,7 @@ AI는 아래 지점에서 멈추고 한 줄로 안내한다. 사람은 끝난 �
 | `HF_TOKEN` | Hugging Face 토큰(선택. `uvx hf auth login` 대신) | **사람만** | [`audio.md`](audio.md) 3절 |
 | 엔진 경로(`{{UE_ROOT}}`, `{{GODOT_EXE}}` 등) | 설치 위치 | AI가 찾아 `.hub/values.json` 에 | [`PLACEHOLDERS.md`](../../PLACEHOLDERS.md) |
 
-기본 경로(이 키트의 문서가 쓰는 예): `C:/Tools/GameDevHub`(키트), `C:/Tools/agent-audio`(소리 도구), `C:/Tools/blender_mcp_venv` 와
+기본 경로(이 키트의 문서가 쓰는 예): `C:/Tools/GameDevKit`(키트), `C:/Tools/agent-audio`(소리 도구), `C:/Tools/blender_mcp_venv` 와
 `C:/Tools/blender_mcp_src`(Blender 도우미), 프로젝트는 `C:/Work/<게임이름>` 같은 짧은 영어 경로. 다른 곳을 써도 되지만 모든 경로가 키트 값에 적히므로
 한 번 정하면 옮기지 않는다.
 

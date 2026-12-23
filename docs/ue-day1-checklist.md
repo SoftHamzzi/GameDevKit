@@ -6,7 +6,7 @@ Start after the owner creates and opens the project once. Keep this checklist wi
 
 - [ ] Choose the engine association, editor target and build machine. Record the clean build and automation commands; only the Lead launches, builds or restarts the editor. Preserve user PIE settings and restore their original values after QA.
 - [ ] Give workers clear file ownership. Keep gameplay authority and balance data in the correct place: server decisions on the server, user-approved values in data, visual and control feel judged by a person.
-- [ ] Install [GameDevHub](../BOOTSTRAP.md). Inspect the generated role files, not just the top-level instructions. Have workers read only the rules they need; keep universally binding safeguards in the shared rules. Use `heavy-worker` for a difficult engine or tooling root cause, not a second engine-specific heavy role.
+- [ ] Install [GameDevKit](../BOOTSTRAP.md). Inspect the generated role files, not just the top-level instructions. Have workers read only the rules they need; keep universally binding safeguards in the shared rules. Use `heavy-worker` for a difficult engine or tooling root cause, not a second engine-specific heavy role.
 - [ ] In a fresh harness session, confirm tool lists, MCP grants and memory behavior. Only the explorer/QA role needs Unreal MCP on harnesses that can isolate it. Explorer calls must remain read-only, QA holds PIE permissions, and no subagent gets GameAssetHub by default. Keep Codex/Mixdog MCP in a non-delegating Lead session.
 
 ## Prioritize small headers
@@ -34,5 +34,5 @@ Start after the owner creates and opens the project once. Keep this checklist wi
 ## Wire asset review and status
 
 - [ ] Verify the GameAssetHub config points to `SourceArt`, `SourceAudio`, and Unreal `Content`. Confirm the `game-asset-hub` registration in the chosen harness, approve it locally, and test a read-only catalog/review request. Offlined setup is not a handshake test.
-- [ ] Check `python tools/ProjectMap/snapshot.py --json`, then open `python tools/ProjectMap/server.py`. Ensure the agent map, `DOCS/design`, `DOCS/plan`, `DOCS/STATUS.md`, and source view reflect the project. Optionally install Tern plugin `gamedevhub-map`.
+- [ ] Open the dashboard with the command setup printed ([section 5](../BOOTSTRAP.md#5-open-the-dashboard)). Ensure the agent map, `DOCS/design`, `DOCS/plan`, `DOCS/STATUS.md`, and source view reflect the project.
 - [ ] Run `python tools/doc_rows.py check --changed` on checklist edits and `python tools/delete_audit.py --check` on scripts. Recursive directory cleanup uses `temp_delete.delete_tree` for temporary work only. Label one-shot scripts with purpose/owner, record their evidence, and remove them when that repair is closed.

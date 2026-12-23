@@ -22,7 +22,7 @@ blender_agent.py ──▶ 창 없는 Blender(blender -b ... --command blender_m
   개인 포트 9877부터)만 다룬다. 이유: 여러 에이전트가 서로의 Blender를 끄지 않게, 사용자가 열어 둔 Blender를 건드리지 않게
   (`core/art/blender-setup.md` 0, 5절).
 - `blender_agent.py` 는 키트 안 `tools/blender/blender_agent.py` 에 있다. BOOTSTRAP 6단계가 프로젝트의 도구 폴더로 복사한다. 이 문서의 확인에서는
-  키트 폴더(예 `C:/Tools/GameDevHub`)의 것을 그대로 쓴다.
+  키트 폴더(예 `C:/Tools/GameDevKit`)의 것을 그대로 쓴다.
 - ahujasid의 `blender-mcp` 는 **다른 물건**이다. 키트의 프로젝트 MCP 설정에는 Blender 서버 항목이 없다.
 
 필요한 것:
@@ -51,7 +51,7 @@ blender_agent.py ──▶ 창 없는 Blender(blender -b ... --command blender_m
 - 확인 방법: **새 터미널**(AI 도구도 다시 시작)에서
 
   ```powershell
-  python C:/Tools/GameDevHub/tools/blender/blender_agent.py headless --version
+  python C:/Tools/GameDevKit/tools/blender/blender_agent.py headless --version
   ```
 
   기대 첫 줄: `Blender 5.2.3 LTS (hash ... built ...)` 처럼 판 번호가 5.1 이상.
@@ -96,15 +96,15 @@ venv(가상 환경)는 다른 프로그램과 섞이지 않는 파이썬 전용 
 - 명령(순서대로):
 
   ```powershell
-  python C:/Tools/GameDevHub/tools/blender/blender_agent.py headless --command extension build --source-dir C:/Tools/blender_mcp_src/addon/blender_mcp_addon --output-dir $env:TEMP
-  python C:/Tools/GameDevHub/tools/blender/blender_agent.py headless --command extension install-file -r user_default -e $env:TEMP/mcp-1.0.0.zip
+  python C:/Tools/GameDevKit/tools/blender/blender_agent.py headless --command extension build --source-dir C:/Tools/blender_mcp_src/addon/blender_mcp_addon --output-dir $env:TEMP
+  python C:/Tools/GameDevKit/tools/blender/blender_agent.py headless --command extension install-file -r user_default -e $env:TEMP/mcp-1.0.0.zip
   ```
 
   첫 명령의 끝 줄: `created: "...\mcp-1.0.0.zip", 18157`(판과 크기는 바뀔 수 있다. 그 zip 이름을 두 번째 명령에 쓴다).
 - 확인 방법:
 
   ```powershell
-  python C:/Tools/GameDevHub/tools/blender/blender_agent.py headless --python-expr "import addon_utils; print('MCP_ADDON', addon_utils.check('bl_ext.user_default.mcp'))"
+  python C:/Tools/GameDevKit/tools/blender/blender_agent.py headless --python-expr "import addon_utils; print('MCP_ADDON', addon_utils.check('bl_ext.user_default.mcp'))"
   ```
 
   기대: `MCP_ADDON (True, True)` (설치됨, 켜짐). 이 세 명령은 키트 작성 때 Blender 5.2.3 LTS, Windows 11에서 실제로 돌려 확인했다.
@@ -123,7 +123,7 @@ Blender 창은 뜨지 않는다(배경 실행). 이 새 방식(`blender -b ... -
 - 명령:
 
   ```powershell
-  $py = "C:/Tools/blender_mcp_venv/Scripts/python.exe"; $ba = "C:/Tools/GameDevHub/tools/blender/blender_agent.py"
+  $py = "C:/Tools/blender_mcp_venv/Scripts/python.exe"; $ba = "C:/Tools/GameDevKit/tools/blender/blender_agent.py"
   & $py $ba --name check start
   "import bpy`nresult = {'objects': len(bpy.data.objects)}" | Set-Content $env:TEMP/probe.py
   & $py $ba --name check run $env:TEMP/probe.py

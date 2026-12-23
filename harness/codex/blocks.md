@@ -89,7 +89,7 @@ send the message into that agent's thread
 Phrase after "Destructive-guard" in shared.md naming the installed guard.
 
 <!-- HARNESS_GUARD_REF:BEGIN -->
-hook (`.codex/hooks/destructive_guard.py`, a PreToolUse hook on shell commands) and git rules (`.codex/rules/GameDevHub.rules`)
+hook (`.codex/hooks/destructive_guard.py`, a PreToolUse hook on shell commands) and git rules (`.codex/rules/GameDevKit.rules`)
 <!-- HARNESS_GUARD_REF:END -->
 
 ## HARNESS_PACK_SKILL_READ
@@ -305,7 +305,7 @@ rules act on tool calls, not on text. Append `## Rules audit` to the dream file:
 First lines of the .gitignore secrets section.
 
 <!-- HARNESS_GITIGNORE_HEADER:BEGIN -->
-# --- GameDevHub: Codex secrets safety net ---
+# --- GameDevKit: Codex secrets safety net ---
 # Codex keeps the login in ~/.codex/auth.json or the OS credential store, outside the repo.
 <!-- HARNESS_GITIGNORE_HEADER:END -->
 

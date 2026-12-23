@@ -106,7 +106,7 @@ Get-Command git
 
 ## 7. 경로는 짧고 영어로
 
-- 키트와 프로젝트는 `C:/Tools/GameDevHub`, `C:/Work/MyGame` 처럼 **짧고 영어/숫자만** 있는 경로에 둔다. 한글·공백·아주
+- 키트와 프로젝트는 `C:/Tools/GameDevKit`, `C:/Work/MyGame` 처럼 **짧고 영어/숫자만** 있는 경로에 둔다. 한글·공백·아주
   긴 경로는 일부 도구(특히 Unreal 빌드)에서 문제를 만든다(Windows 경로 길이 제한 260자: Python 문서
   https://docs.python.org/3.12/using/windows.html 「Removing the MAX_PATH Limitation」).
 - 바탕 화면, 문서 폴더(OneDrive가 동기화하는 곳)는 피한다. 동기화가 큰 파일을 잠가서 빌드가 실패할 수 있다.

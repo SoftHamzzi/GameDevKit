@@ -18,10 +18,10 @@
 
 - Lead(AI)는 새 프로젝트에서 `BOOTSTRAP.md`와 `engines/<engine>/`만 읽고 설치한다. 엔진 폴더마다 파일
   이름과 블록 이름이 다르면 부트스트랩이 엔진별로 갈라지고, 한 엔진에서 고친 절차가 다른 엔진에 전달되지 않는다.
-- 하위 에이전트는 `AGENTS.md`를 받지 못한다(교훈 L1, `docs/lessons.md`). 엔진 규칙은 반드시
+- 하위 에이전트는 `AGENTS.md`를 받지 못한다. 엔진 규칙은 반드시
   에이전트 파일 본문(`agent-blocks.md`)과 `RULES.md`(`{{ENGINE_RULE_LINES}}`)로 들어가야 한다. 그래서 블록이
   계약의 중심이다.
-- 같은 사실을 두 곳에 쓰면 한쪽이 낡는다(교훈 L12). 엔진 사실은 엔진 폴더 한 곳에만 쓰고, `core/`는 링크만 한다.
+- 같은 사실을 두 곳에 쓰면 한쪽이 낡는다. 엔진 사실은 엔진 폴더 한 곳에만 쓰고, `core/`는 링크만 한다.
 
 ## 2. 필수 파일 목록
 
@@ -30,7 +30,7 @@
 
 | # | 파일 | 이름 | 반드시 담을 내용 | Unreal 예 |
 |---|---|---|---|---|
-| F1 | `adapter.md` | 고정 | (a) 한눈에 보기: 언어, 빌드, 시험, MCP, 수명 주기, 가져오기, 데이터, 현지화, 소리를 한 줄씩 + 상세 파일 링크. (b) **자리표시자 값 표**: 아래 §4의 엔진 자리표시자 전부와 §3의 한 줄 값 슬롯의 값 또는 채우는 방법. (c) §3에서 "줄 파일 = `adapter.md`"인 블록 전부(MCP, LSP, gitignore, LFS, 빌드 명령). (d) 버전 관리 설명: 병합 불가 파일, `task.isolation` 권장값과 이유(교훈 L11). (e) 설치 순서 체크리스트(부트스트랩 6~9단계에서 이 엔진이 할 일). (f) 빈 항목 표 | `unreal/adapter.md` |
+| F1 | `adapter.md` | 고정 | (a) 한눈에 보기: 언어, 빌드, 시험, MCP, 수명 주기, 가져오기, 데이터, 현지화, 소리를 한 줄씩 + 상세 파일 링크. (b) **자리표시자 값 표**: 아래 §4의 엔진 자리표시자 전부와 §3의 한 줄 값 슬롯의 값 또는 채우는 방법. (c) §3에서 "줄 파일 = `adapter.md`"인 블록 전부(MCP, LSP, gitignore, LFS, 빌드 명령). (d) 버전 관리 설명: 병합 불가 파일, `task.isolation` 권장값과 이유. (e) 설치 순서 체크리스트(부트스트랩 6~9단계에서 이 엔진이 할 일). (f) 빈 항목 표 | `unreal/adapter.md` |
 | F2 | `agent-blocks.md` | 고정 | §3에서 "줄 파일 = `agent-blocks.md`"인 슬롯 7개(역할 5 + `ENGINE_LIFECYCLE_LINES` + `ENGINE_RULE_LINES`)를 정해진 형식으로. 영어 | `unreal/agent-blocks.md` |
 | F3 | `build.md` | 고정 | 명령줄 빌드 명령 전체(예상 출력, 실패 처리), 열린 에디터와 빌드가 충돌하는 경우, "not built" 규약, Lead 재빌드 스크립트 사용법 | UBT, `Build.bat`, Live Coding |
 | F4 | `editor-lifecycle.md` | 고정 | Lead만 하는 일(빌드, 시작, 종료, 재시작, MCP 재연결)과 이유, 하위 에이전트 금지 사항, 배경 CPU 제한 같은 수명 주기 함정, 시작 확인 방법 | `bThrottleCPUWhenNotForeground` |
@@ -40,7 +40,7 @@
 | F8 | `import.md` | 고정 | 3D 모델(단위, 축, 충돌·소켓 이름, 접두사, 가져오기 옵션), 텍스처, 소리 가져오기, 헤드리스 에셋 스크립트 패턴 | FBX, `UCX_` |
 | F9 | `lsp*.md` | 자유 (`lsp.md` 또는 `lsp-<server>.md`) | 언어 서버 설치, 하네스 LSP 설정에 들어갈 내용, 필요한 생성 파일, 비용, 알려진 거짓 오류 | `lsp-clangd.md` |
 | F10 | `vfx-*.md` | 자유 | 이 엔진의 VFX 시스템 파이프라인(아트 문서 층에서 VFX가 들어갈 자리) | `vfx-niagara.md` |
-| F11 | `rules/<lang>.md` | 자유 | 하네스 어댑터가 프로젝트의 설치된 규칙 폴더에 넣는 언어 규칙 파일. front matter의 `globs`는 `{{SOURCE_GLOB}}`. 관례 + 반복 빌드 실수 목록(교훈 L23). 실수 목록이 아직 없으면 빈 절과 기록 규칙 | `rules/ue-cpp.md` |
+| F11 | `rules/<lang>.md` | 자유 | 하네스 어댑터가 프로젝트의 설치된 규칙 폴더에 넣는 언어 규칙 파일. front matter의 `globs`는 `{{SOURCE_GLOB}}`. 관례 + 반복 빌드 실수 목록. 실수 목록이 아직 없으면 빈 절과 기록 규칙 | `rules/ue-cpp.md` |
 | F12 | `blender-export.md` | 고정 | `{{ENGINE_EXPORT_RULES}}` 블록(§3 형식). `core/roles/blender-modeler.md`에 들어감 | 1u=1cm, +X, Z up |
 | F13 | `text-regex.md` | 고정 | `{{TEXT_LITERAL_REGEX}}` 값, 적용 `globs`, 맞는 예·안 맞는 예, 시험 방법 | `TEXT(`, `LOCTEXT(` |
 | F14 | `localization.md` | 고정 | 게임 문자열을 번역 표로 모으는 방법, 설정 파일, 실행 명령, 에디터 상태 조건 | gather + PO |
@@ -148,8 +148,8 @@ JSON·gitignore·LFS·빌드 블록. 렌더러(`tools/render.py`와 부트스트
 ## 5. 어댑터 품질 기준
 
 - 모든 절차는 정확한 명령, 예상 출력, 실패 시 할 일을 가진다. 초보자나 처음 보는 AI가 묻지 않고 끝낼 수 있어야 한다.
-- 모든 규칙은 이유를 가진다. 사고에서 나온 규칙이면 교훈 번호(`docs/lessons.md`의 L번호) 또는 출처
-  `file:line`을 단다.
+- 모든 규칙은 이유를 가진다. 사고에서 나온 규칙이면 무슨 일이 있었는지 한 줄로 적고, 엔진 사실이면
+  출처를 단다.
 - 실제 설치에서 확인하지 않은 사실은 그 줄에 `미확인`과 출처 URL을 붙인다. 추측을 사실처럼 쓰지 않는다.
 - 비밀, 계정 ID, 기계 전용 경로는 쓰지 않는다. 자리표시자로만 쓴다.
 - 특정 게임 고유 내용은 [`examples/sample-project/README.md`](../examples/sample-project/README.md)로 보낸다. 엔진 폴더에는 "예:"로 짧게만 인용한다.

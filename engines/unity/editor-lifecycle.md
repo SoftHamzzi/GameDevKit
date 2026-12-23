@@ -1,6 +1,6 @@
 # Unity 에디터 수명 주기
 
-에디터를 열고, 컴파일하고, 닫고, 다시 여는 일은 **Lead만** 한다(교훈 L21). 하위 에이전트는 어떤 브리핑을 받아도
+에디터를 열고, 컴파일하고, 닫고, 다시 여는 일은 **Lead만** 한다. 하위 에이전트는 어떤 브리핑을 받아도
 하지 않고, 필요하면 "not built" 또는 blocked로 보고한다. 이 문서는 Lead가 하는 정확한 순서와, 그 규칙이 Unity에서
 왜 필요한지, 문제가 생겼을 때 무엇을 하는지 적는다.
 
@@ -72,14 +72,14 @@ unity status --until-ready --project-path "{{UNITY_PROJECT_PATH}}" --format json
 ### 5.2 에디터가 느리거나 Play 모드가 멈춘다
 
 창이 포커스를 잃은 에디터는 갱신을 줄인다(throttling). 에이전트가 조종하는 동안 Play 모드가 프레임 0에서 멈춘 것처럼
-보인다. 해결은 QA가 Play 직전에 켜고 끝나면 되돌리는 두 설정이다(교훈 L20의 Unreal "Use Less CPU when in Background"에 해당):
+보인다. 해결은 QA가 Play 직전에 켜고 끝나면 되돌리는 두 설정이다(Unreal의 "Use Less CPU when in Background"에 해당):
 
 ```bash
 unity command editor set_auto_tick --project-path "..."
 unity command editor.playmode set_run_in_background --project-path "..."
 ```
 
-반대로 사람이 Tern·AI 도구로 일하는 동안 에디터가 CPU를 많이 써서 입력이 느려지면(교훈 L20), Preferences > General >
+반대로 사람이 Tern·AI 도구로 일하는 동안 에디터가 CPU를 많이 써서 입력이 느려지면, Preferences > General >
 Interaction Mode를 기본(throttled)으로 두고, 동시에 도는 하위 에이전트 수를 줄인다(미확인: 이 설정 이름은 Unity 6.3에서 확인 필요).
 
 ### 5.3 열 때 컴파일 오류: "Enter Safe Mode?"

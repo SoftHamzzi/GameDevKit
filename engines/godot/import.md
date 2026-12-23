@@ -88,7 +88,7 @@ Blender 빈 객체(Empty)는 `Node3D`로 들어온다. 이름 규칙 `SOCKET_<�
 
 ### 이름
 
-- 파일: `<Category>_<Name>.glb`(예 `Prop_VendingMachine.glb`), `res://models/<category>/`.
+- 파일: `<Category>_<Name>.glb`(예 `Prop_Lantern.glb`), `res://models/<category>/`.
 - 재질 슬롯: `MI_<Name>`(엔진 공통, 키트 스타일 토큰과 같은 이름). Godot은 glTF 재질 이름을 그대로 쓴다.
 - 뼈: Blender 뼈 이름 그대로 들어온다. 캐릭터를 바꿔 끼울 애니메이션을 쓰려면 Godot의 `SkeletonProfileHumanoid`
   리타깃(가져오기 고급 창 > Skeleton > Retarget)으로 맞춘다(미확인).
@@ -141,6 +141,6 @@ func _post_import(scene: Node) -> Object:
   고급 가져오기 창 Import Script로 넣은 뒤 `.import` 파일에서 키를 확인한다).
 - 규칙: 원본 데이터를 지우거나 덮어쓰지 않는다, 같은 입력이면 같은 결과(여러 번 가져와도 같은 결과), 오류는 `push_error`로
   알려 `refresh`의 `IMPORT_ERRORS`에 잡히게 한다.
-- 작업자가 쓰고, Lead가 `refresh`로 돌린다(교훈 L21: 가져오기 = 에디터).
+- 작업자가 쓰고, Lead가 `refresh`로 돌린다(가져오기 = 에디터).
 - 일괄 데이터 생성(JSON → `.tres` 여러 개)은 가져오기 스크립트가 아니라 Python으로 `.tres` 텍스트를 직접 쓴다
   (`data-driven.md` §4). 기존 파일 덮어쓰기 거부 + 두 번째 확인 단계(`--verify-only`)를 둔다.

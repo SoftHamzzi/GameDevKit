@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""omp adapter for GameDevHub (Python 3.11+, stdlib only). Contract: harness/README.md.
+"""omp adapter for GameDevKit (Python 3.11+, stdlib only). Contract: harness/README.md.
 
   install.py project --project DIR [--values FILE] [--off art,audio,lfs,multi-account] [--check]
       Renders everything omp reads in the project: .omp/{AGENTS.md, RULES.md, config.yml, mcp.json, lsp.json},
@@ -193,7 +193,7 @@ def check(target: Path, files: dict[str, str]) -> int:
 def write(target: Path, files: dict[str, str], skip_existing: bool = False) -> None:
     existing = [rel for rel, text in files.items() if text and (target / rel).exists()]
     if existing and not skip_existing:
-        raise ContractError("EXISTS (nothing written; compare and merge by hand, BOOTSTRAP.md step 4 notes):\n  "
+        raise ContractError("EXISTS (nothing written; compare and merge by hand, BOOTSTRAP.md section 3):\n  "
                             + "\n  ".join(existing))
     for rel, text in files.items():
         p = target / rel

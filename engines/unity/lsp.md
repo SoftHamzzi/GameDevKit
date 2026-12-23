@@ -18,9 +18,9 @@
 ## 2. OmniSharp 설치 (Lead, 한 번)
 
 1. https://github.com/OmniSharp/omnisharp-roslyn/releases 에서 최신 릴리스의 `omnisharp-win-x64.zip`을 받는다. v2.0.0(2026-11-10 최신)의 Windows x64
-   파일은 `omnisharp-win-x64.zip`(서버)과 `omnisharp.http-win-x64.zip`뿐이고 `-net6.0` 꼴은 없다. 확인: SampleUnityProject 설치, 2026-11-10.
+   파일은 `omnisharp-win-x64.zip`(서버)과 `omnisharp.http-win-x64.zip`뿐이고 `-net6.0` 꼴은 없다. 확인: 실제 설치, 2026-11-10.
 2. 사용자 도구 폴더에 푼다(예 `C:/Tools/omnisharp/`). WinGet 링크나 PATH 이름에 기대지 않는다: Tern PowerShell에서 WinGet 링크가
-   실패한 일이 있다(교훈 L15). 그래서 `{{LSP_EXE}}`는 **절대 경로**다.
+   실패한 일이 있다. 그래서 `{{LSP_EXE}}`는 **절대 경로**다.
 3. 확인(`OmniSharp.exe --version`은 쓰지 않는다: v2.0.0은 이 인자를 무시하고 서버를 띄워 멈춘다. 2026-11-10 확인):
 
 ```powershell
@@ -73,7 +73,7 @@ Unity는 솔루션·프로젝트 파일을 저장소에 두지 않는다(`.gitig
 |---|---|---|
 | LSP가 아예 안 뜸 | 경로 오류, .NET 런타임 없음 | `{{LSP_EXE}} --version` 직접 실행 |
 | `UnityEngine`·`UnityEditor`를 못 찾음(CS0246) | `.csproj`가 없거나 옛것, 또는 .NET Framework 참조 어셈블리를 못 찾음 | 3절로 다시 만들기. 그래도 그러면 6절의 csharp-ls로 바꾸고, 원인과 해결을 이 표에 적는다 |
-| 메모리 과다, 입력 지연 | 큰 솔루션 색인 | `idleTimeoutMs`를 줄이고, Tern 입력이 느리면 LSP를 끈다(교훈 L20). LSP는 편의이지 필수가 아니다 |
+| 메모리 과다, 입력 지연 | 큰 솔루션 색인 | `idleTimeoutMs`를 줄이고, Tern 입력이 느리면 LSP를 끈다. LSP는 편의이지 필수가 아니다 |
 
 ## 6. 대안: csharp-ls
 

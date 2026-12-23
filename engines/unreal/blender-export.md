@@ -2,15 +2,15 @@
 
 부트스트랩 4단계에서 아래 `ENGINE_EXPORT_RULES` 블록이 `core/roles/blender-modeler.md`의 엔진 내보내기 절에 붙는다
 (`render.py --export-rules engines/unreal/blender-export.md`). 모델러는 매 작업 이 규칙을 받는다. 하위 에이전트는
-`AGENTS.md`를 받지 못하므로(교훈 L1) 규칙은 에이전트 파일 본문에 있어야 한다. 항목 순서는 `core/art/pipeline-overview.md`
+`AGENTS.md`를 받지 못하므로 규칙은 에이전트 파일 본문에 있어야 한다. 항목 순서는 `core/art/pipeline-overview.md`
 §4.2의 열 개다. 이 블록은 3D 아트를 쓰는 프로젝트에서만 설치된다.
 
 
-헤드리스로 가져온 결과), EL4CTEO 팩 `export_asset.py`(설치는 `core/art/blender-setup.md`, 교훈 L14).
+헤드리스로 가져온 결과), EL4CTEO 팩 `export_asset.py`(설치는 `core/art/blender-setup.md`).
 
 사람용 설명(블록에 들어가지 않음):
 
-- **단위 두 갈래.** 예시 프로젝트에서 소품은 Blender Unit Scale 1.0에 cm 값×0.01로 모델링(1 Blender 단위 = 1 m)하고 FBX를
+- **단위 두 갈래.** 한 프로젝트에서 소품은 Blender Unit Scale 1.0에 cm 값×0.01로 모델링(1 Blender 단위 = 1 m)하고 FBX를
   `FBX_SCALE_UNITS`로 냈다. 캐릭터는 장면 `scale_length 0.01`(1 Blender 단위 = 1 cm)로 냈다. 어느 쪽이든 Unreal 쪽에서 크기가
   맞는지는 **가져온 뒤 바운드를 기획 cm와 비교**해서만 안다. 헤드리스 가져오기(Interchange)는 소품 FBX를 미터로 읽어
   `build_scale3d=100`이 필요했다(`import.md` §4). 그래서 1번 규칙은 "Blender에서 무엇을 쓰든 다시 불러온 크기가 기획 cm"이고,

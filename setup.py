@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install a GameDevHub project layer into an existing engine project."""
+"""Install a GameDevKit project layer into an existing engine project."""
 import argparse
 from datetime import date
 import importlib.util
@@ -18,7 +18,9 @@ import render
 
 ENGINES = ("unreal", "unity", "godot")
 HARNESSES = ("omp", "claude-code", "codex", "mixdog")
+# Both tools live in their own repositories. Setup points at a checkout and never copies their files.
 ASSET_URL = "https://github.com/SoftHamzzi/GameAssetHub.git"
+DASHBOARD_URL = "https://github.com/SoftHamzzi/GameDevHub.git"
 VALUES_PATH = ".hub/values.json"
 ASSET_NAME = "game-asset-hub"
 LEFTOVER = re.compile(rb"\{\{(?:[A-Z][A-Z0-9_]*|(?:skill|rule):[a-z0-9-]+)\}\}")
@@ -165,8 +167,8 @@ def rendered_files(harness, vals, off, project, engine_root, tools):
                                                fill(attributes.read_text(encoding="utf-8"), attributes, ignore_values))
     ignore_source = templates / "gitignore.append"
     ignore = fill(ignore_source.read_text(encoding="utf-8"), ignore_source, ignore_values)
-    ignore += "\n# Local GameDevHub data\n/.hub/vendor/\n/.hub/values.json\n/.hub/project-map.json\n/.hub/codex/\n/.hub/mixdog/game-asset-hub.json\n"
-    ignore += f"/{tools.relative_to(project).as_posix()}/GameAssetHub/hub_config.json\n/.assethub/\n"
+    ignore += "\n# Local GameDevKit data\n/.hub/vendor/\n/.hub/values.json\n/.hub/codex/\n/.hub/mixdog/game-asset-hub.json\n"
+    ignore += "/hub_config.json\n/.assethub/\n"
     files[".gitignore"] = merged_lines(project / ".gitignore", ignore)
     for name in SHARED_TOOLS:
         files[(tools / name).relative_to(project).as_posix()] = (ROOT / "tools" / name).read_bytes()
@@ -194,26 +196,41 @@ def git_run(git, *args, capture=False):
     return subprocess.run([git, *map(str, args)], check=True, capture_output=capture, text=True).stdout
 
 
-def install_asset_hub(git, checkout):
+def latest_release(git, url):
+    refs = git_run(git, "ls-remote", "--tags", "--refs", "--", url, capture=True)
+    releases = re.findall(r"refs/tags/(v(\d+)\.(\d+)\.(\d+))$", refs, re.MULTILINE)
+    if not releases:
+        raise ValueError(f"No released version yet: {url}")
+    return max(releases, key=lambda tag: tuple(map(int, tag[1:])))[0]
+
+
+def fetch_release(git, url, checkout):
+    """Put the newest released version in `checkout`, whether or not an older one is there."""
+    tag = latest_release(git, url)
     if not checkout.exists():
         checkout.parent.mkdir(parents=True, exist_ok=True)
-        git_run(git, "clone", "--", ASSET_URL, checkout)
-    else:
-        top = git_run(git, "-C", checkout, "rev-parse", "--show-toplevel", capture=True)
-        origin = git_run(git, "-C", checkout, "config", "--get", "remote.origin.url", capture=True)
-        if Path(top.strip()).resolve() != checkout or origin.strip().removesuffix(".git").rstrip("/").casefold() != ASSET_URL.removesuffix(".git").casefold():
-            raise ValueError(f"Not a GameAssetHub checkout: {checkout}")
-        git_run(git, "-C", checkout, "pull", "--ff-only")
-    if not (checkout / "mcp_server.py").is_file():
-        raise ValueError("GameAssetHub checkout does not yet provide mcp_server.py")
+        git_run(git, "-c", "advice.detachedHead=false", "clone", "--depth", "1", "--branch", tag, "--", url, checkout)
+        return
+    top = git_run(git, "-C", checkout, "rev-parse", "--show-toplevel", capture=True)
+    origin = git_run(git, "-C", checkout, "config", "--get", "remote.origin.url", capture=True)
+    if Path(top.strip()).resolve() != checkout or origin.strip().removesuffix(".git").rstrip("/").casefold() != url.removesuffix(".git").casefold():
+        raise ValueError(f"Not a checkout of {url}: {checkout}")
+    git_run(git, "-C", checkout, "fetch", "--depth", "1", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
+    git_run(git, "-C", checkout, "-c", "advice.detachedHead=false", "checkout", "--detach", tag)
+
+
+def check_tool(checkout, name, script):
+    if not (checkout / script).is_file():
+        raise ValueError(f"{checkout} is not a {name} folder: {script} is missing")
 
 
 def json_data(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
-def asset_files(files, project, engine, engine_root, tools, vals, harness, checkout, force):
-    config = tools / "GameAssetHub/hub_config.json"
+def asset_files(files, project, engine, engine_root, vals, harness, checkout, force):
+    # GameAssetHub reads library paths from the folder of this file and refuses "..", so it sits at the project root.
+    config = under(project, "hub_config.json")
     art = under(project, vals["SOURCE_ART_DIR"])
     audio = under(project, vals["SOURCE_AUDIO_DIR"])
     content = engine_root / {"unreal": "Content", "unity": "Assets", "godot": "assets"}[engine]
@@ -221,14 +238,10 @@ def asset_files(files, project, engine, engine_root, tools, vals, harness, check
     for i, path in enumerate(directories):
         if any(path.is_relative_to(other) or other.is_relative_to(path) for other in directories[:i]):
             raise ValueError("GameAssetHub source and content roots must not overlap")
-    def relative(path):
-        return Path(os.path.relpath(path, config.parent)).as_posix()
-
-    data = {"title": vals["GAME_TITLE"], "state_dir": relative(project / ".assethub"),
-            "roots": dict(zip(("SourceArt", "SourceAudio", "EngineContent"), map(relative, directories)))}
-    if engine == "unreal":
-        data["content"] = relative(content)
-    files[config.relative_to(project).as_posix()] = json_data(data)
+    data = {"title": vals["GAME_TITLE"], "state_dir": ".assethub",
+            "roots": {"SourceArt": art.relative_to(project).as_posix(), "SourceAudio": audio.relative_to(project).as_posix()},
+            "engine": engine, "content": content.relative_to(project).as_posix()}
+    files[config.name] = json_data(data)
     server = {"command": "python", "args": [(checkout / "mcp_server.py").as_posix(), "--config", config.as_posix()]}
     merged = set()
     if harness in {"omp", "claude-code"}:
@@ -277,22 +290,23 @@ def install(args):
     files[VALUES_PATH] = json_data({key: render.render_tokens(value, token_form) for key, value in vals.items()})
     merged = {".gitignore", ".gitattributes"}
     asset_path, directories, config = None, [], None
-    checkout = (Path(args.asset_hub_dir).expanduser() if args.asset_hub_dir else project / ".hub/vendor/GameAssetHub").resolve()
+    vendor = project / ".hub/vendor"
+    checkout = Path(args.asset_hub_dir or vendor / "GameAssetHub").expanduser().resolve()
+    dashboard = Path(args.dashboard_dir or vendor / "GameDevHub").expanduser().resolve()
+    tool_checkouts = []
     if args.install_asset_hub:
-        asset_path, registered, directories, config = asset_files(files, project, engine, engine_root, tools,
+        asset_path, registered, directories, config = asset_files(files, project, engine, engine_root,
                                                                   vals, args.harness, checkout, args.force)
         merged.update(registered)
-    if args.install_project_map:
-        folder = ROOT / "tools/project_map"
-        for path in sorted(folder.rglob("*")):
-            if not path.is_file() or "__pycache__" in path.parts or path.name == "test_project_map.py":
-                continue
-            files[(tools / "ProjectMap" / path.relative_to(folder)).relative_to(project).as_posix()] = path.read_bytes()
-        settings = {"directory": (tools / "ProjectMap").relative_to(project).as_posix(), "title": vals["GAME_TITLE"]}
+        tool_checkouts.append(("GameAssetHub", ASSET_URL, checkout, args.asset_hub_dir, "mcp_server.py"))
+    if args.install_dashboard:
+        settings = {"name": vals["GAME_TITLE"], "engine": engine, "engine_dir": engine_root.relative_to(project).as_posix(), "docs": "DOCS"}
         if config is not None:
-            settings.update(asset_server=(checkout / "server.py").as_posix(), asset_config=config.relative_to(project).as_posix())
-        files[".hub/project-map.json"] = json_data(settings)
-        files[".hub/project-map-dir"] = (settings["directory"] + "\n").encode("utf-8")
+            server = checkout / "server.py"
+            settings["asset_hub"] = {"server": (server.relative_to(project) if server.is_relative_to(project) else server).as_posix(),
+                                     "config": config.name}
+        files["gamedevhub.json"] = json_data(settings)
+        tool_checkouts.append(("GameDevHub", DASHBOARD_URL, dashboard, args.dashboard_dir, "server.py"))
     paths = {name: under(project, name) for name in files}
     unresolved = [name for name, data in files.items() if LEFTOVER.search(data)]
     if unresolved:
@@ -302,8 +316,10 @@ def install(args):
     if any(not paths[name].is_file() for name in conflicts) or (conflicts and not args.force and not args.verify):
         raise ValueError("Existing files would change; merge by hand or use --force: " + ", ".join(conflicts))
     if not args.verify:
-        if args.install_asset_hub and not args.skip_asset_hub_clone:
-            install_asset_hub(git, checkout)
+        for name, url, folder, chosen, script in () if args.offline else tool_checkouts:
+            if not chosen:
+                fetch_release(git, url, folder)
+            check_tool(folder, name, script)
         for directory in directories:
             directory.mkdir(parents=True, exist_ok=True)
         for name, path in paths.items():
@@ -317,9 +333,13 @@ def install(args):
     print(f"verify OK: {len(files)} files ({engine}/{args.harness}); Git detected, Blender: {blender or 'not detected'}")
     if asset_path:
         mode = "registration" if args.harness in {"omp", "claude-code"} else "Lead-only setup snippet"
-        print(f"GameAssetHub {mode}: {asset_path}" + (" (clone/update skipped)" if args.skip_asset_hub_clone else ""))
-    if args.install_project_map:
-        print(f"ProjectMap: python {json.dumps(str(tools / 'ProjectMap/server.py'))}")
+        print(f"GameAssetHub {mode}: {asset_path}")
+        if args.install_dashboard and not checkout.is_relative_to(project):
+            print(f"gamedevhub.json names a folder on this computer: {checkout}")
+    if args.install_dashboard:
+        print(f'Dashboard: python "{dashboard / "server.py"}" --project "{project}"')
+    if args.offline and tool_checkouts:
+        print("Offline: tool folders were not fetched or checked")
 
 
 def main(argv=None):
@@ -330,9 +350,10 @@ def main(argv=None):
     parser.add_argument("--values", help="JSON value overrides")
     parser.add_argument("--off", default="audio,lfs,multi-account", help="comma-separated template sections to omit")
     parser.add_argument("--install-asset-hub", action=argparse.BooleanOptionalAction, default=True)
-    parser.add_argument("--asset-hub-dir", help="checkout location (default: .hub/vendor/GameAssetHub)")
-    parser.add_argument("--skip-asset-hub-clone", action="store_true", help="configure without network or checkout validation")
-    parser.add_argument("--install-project-map", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--asset-hub-dir", help="use this GameAssetHub folder as it is (default: fetch the latest release into .hub/vendor)")
+    parser.add_argument("--install-dashboard", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--dashboard-dir", help="use this GameDevHub folder as it is (default: fetch the latest release into .hub/vendor)")
+    parser.add_argument("--offline", action="store_true", help="write the configuration without fetching or checking the two tools")
     parser.add_argument("--force", action="store_true", help="replace conflicting generated files")
     parser.add_argument("--verify", action="store_true", help="compare planned files without writing or cloning")
     args = parser.parse_args(argv)
@@ -347,7 +368,7 @@ def main(argv=None):
             parser.error("choose --harness " + "/".join(HARNESSES))
         install(args)
     except (OSError, ValueError, render.ContractError, subprocess.SubprocessError, EOFError) as exc:
-        print(f"GameDevHub setup: {exc}", file=sys.stderr)
+        print(f"GameDevKit setup: {exc}", file=sys.stderr)
         return 1
     return 0
 

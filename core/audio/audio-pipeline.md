@@ -105,8 +105,8 @@ uv run --frozen python install/bootstrap.py --runtime-only  # 런타임과 모�
 | `-I` | 격리 모드. 현재 폴더의 다른 모듈을 끌어오지 않는다. 빠지면 agent-audio가 충돌로 본다(`INSTALL_AGENT.md:110`) | |
 | `timeout: 600000` | 10분. CPU 생성은 오래 걸린다(추론 상한 540초, README) | |
 
-이 항목을 **빼지 않는다**(교훈 L16): 예시 프로젝트에서 다른 하네스로 옮길 때 이 서버를 "안 쓰는 것"으로 짐작해 빼서 소리 생성이
-끊겼다(`tern/불편사항.md:78`). 엔진 MCP가 없어도 이 항목은 그대로 둔다.
+이 항목을 **빼지 않는다**: 다른 하네스로 옮길 때 이 서버를 "안 쓰는 것"으로 짐작해 빼면 소리 생성이
+끊긴다. 엔진 MCP가 없어도 이 항목은 그대로 둔다.
 
 ### 1.4 확인
 
@@ -167,7 +167,7 @@ Lead가 설계(`DOCS/design/`)와 계획에서 소리 목록을 뽑아 계획 �
 | 모든 프롬프트 끝에 `no music, no voice` (반복음은 상황에 맞게) | 모델이 음악·말소리를 섞는다. agent-audio 스킬도 같은 권고(`SKILL.md:46`) |
 | `negative_prompt` 는 비운다. 빼고 싶은 것은 본문에 쓴다 | 현재 서버가 비어 있지 않은 `negative_prompt` 를 거부한다(`capabilities.negative_prompt: false`, README:213) |
 | 물리적 성격으로 묘사: 재질, 크기, 거리, 공간, 시작(transient)과 끝(decay) | "epic" 같은 막연한 말 대신(`SKILL.md:44-46`) |
-| 스타일과 어긋나는 말을 넣지 않는다. 예시 프로젝트에서(가볍고 카툰풍)는 `cinematic`, `epic`, `realistic`, `deep impact` 금지 | 그 말이 들어가면 무겁고 영화적인 소리가 나온다(프로젝트 작업 기록) |
+| 스타일과 어긋나는 말을 넣지 않는다. 예: 가볍고 카툰풍인 게임에서는 `cinematic`, `epic`, `realistic`, `deep impact` 금지 | 그 말이 들어가면 무겁고 영화적인 소리가 나온다(프로젝트 작업 기록) |
 | 효과음 길이는 짧게. `seconds` 는 0 초과 380 이하 | README:209. 짧을수록 빨리 나오고 후처리 자르기가 쉽다 |
 | 프롬프트에 다른 게임·작품 이름을 쓰지 않는다 | 아트와 같은 원칙(`core/art/art-direction-guide.md` §3) |
 | "seamless loop" 라고 써도 실제로 이어지는지는 보장되지 않는다 | `SKILL.md:51-52`. 그래서 후처리에서 교차 페이드를 한다(§4) |
@@ -255,8 +255,8 @@ ERROR: --pick Coin=9 but takes are [1, 2, 3]
 다른 오류: `ERROR: raw folder not found: <dir>`, `ERROR: no takes matching *_*.wav in <dir>`, `ERROR: --pick expects Id=value, got '...'`
 (모두 종료 코드 1). 무음 후보는 `SKIPPED, silent take`, 반복음이 교차 페이드보다 짧으면 그 후보를 건너뛴다.
 
-**같은 규칙을 한 스크립트로만 쓴다.** 예시 프로젝트에서 두 번째 단계 스크립트가 첫 스크립트의 `process()` 를 가져다 써서 규칙이
-갈라지지 않게 했다(`process_m7e_audio.py`). 키트는 처음부터 하나로 합쳤다. 단계마다 복사본을 만들지 않는다.
+**같은 규칙을 한 스크립트로만 쓴다.** 두 번째 스크립트가 필요하면 첫 스크립트의 `process()` 를 가져다 써서 규칙이
+갈라지지 않게 한다. 키트는 처음부터 하나로 합쳤다. 단계마다 복사본을 만들지 않는다.
 
 ## 5. 사용자가 듣고 고른다
 
@@ -300,7 +300,7 @@ ERROR: --pick Coin=9 but takes are [1, 2, 3]
 | 규칙 | 이유 | 출처 |
 |---|---|---|
 | Lead가 생성, 사용자가 듣고 고름 | AI는 소리를 못 듣는다. 어울림은 사람 판단 | 프로젝트 작업 기록 |
-| agent-audio MCP 항목을 이전·정리할 때 빼지 않는다 | 짐작으로 뺐다가 소리 생성이 끊김 | L16, `tern/불편사항.md:78` |
+| agent-audio MCP 항목을 이전·정리할 때 빼지 않는다 | 짐작으로 뺐다가 소리 생성이 끊김 | 실제로 겪은 일 |
 | `audio-production` 스킬 미등록 | 묻지 않고 끝까지 하라는 스킬 정책이 사용자 고르기와 충돌 | `SKILL.md:30-33`, 사용자 결정(2026-11-08) |
 | `negative_prompt` 비움, `no music, no voice` 를 본문에 | 서버가 거부, 모델이 음악·말을 섞음 | README:213, `SKILL.md:46` |
 | 못 쓸 결과는 1번만 다시 | 무한 반복 방지, 품질 판단은 사람 | 프로젝트 작업 기록 |

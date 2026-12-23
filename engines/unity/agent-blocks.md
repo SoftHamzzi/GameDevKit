@@ -5,7 +5,7 @@
 사이의 줄이다. 표시 줄 밖의 한국어 설명과 출처는 사람용이라 붙지 않는다.
 
 공통 근거:
-- 에디터 수명 주기는 Lead만(교훈 L21). Unity에서는 "빌드"가 열린 에디터의 재컴파일(도메인 다시 불러오기)이라,
+- 에디터 수명 주기는 Lead만. Unity에서는 "빌드"가 열린 에디터의 재컴파일(도메인 다시 불러오기)이라,
   하위 에이전트가 `unity recompile`이나 `unity open/close`를 부르면 QA의 플레이 세션이나 사용자의 에디터 상태를
   끊는다. 그래서 Unreal과 같은 "not built" 보고 방식을 쓴다.
 - Unity 사실은 실제 설치에서 확인하지 않았으므로 블록 안에도 `(unverified)`를 붙였다(역할 틀 README §2 규칙 8).
@@ -90,7 +90,7 @@
 ## ENGINE_BLOCK_QA
 
 QA는 열린 에디터를 다루는 유일한 하위 에이전트다. Unreal 블록의 "Use Less CPU when in Background" 끄기·되돌리기
-(교훈 L20)에 해당하는 Unity 설정은 Pipeline의 `editor set_auto_tick`과 `editor.playmode set_run_in_background`이다
+에 해당하는 Unity 설정은 Pipeline의 `editor set_auto_tick`과 `editor.playmode set_run_in_background`이다
 (출처: https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/references/playmode-verification-loop.md , 미확인).
 
 <!-- ENGINE_BLOCK_QA:BEGIN -->
@@ -150,7 +150,7 @@ QA는 열린 에디터를 다루는 유일한 하위 에이전트다. Unreal 블
 
 ## ENGINE_RULE_LINES
 
-`RULES.md`에 들어가 모든 하위 에이전트가 매 요청 받는다(교훈 L1). 그래서 짧게 쓴다.
+`RULES.md`에 들어가 모든 하위 에이전트가 매 요청 받는다. 그래서 짧게 쓴다.
 
 <!-- ENGINE_RULE_LINES:BEGIN -->
 - Editor lifecycle (Unity): the Lead alone compiles (`{{LEAD_BUILD_CMD}}`, which runs `unity recompile` in the open

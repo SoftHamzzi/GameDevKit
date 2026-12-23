@@ -44,7 +44,7 @@ conflict and request that the owner disable it in settings before delegating. Do
 ## Group 2. MCP servers
 
 Skip this group unless specifically requested for a separate Lead-only project. Mixdog's project scoping is
-not per-agent isolation; do not delegate from the project in which these servers are enabled. The GameDevHub
+not per-agent isolation; do not delegate from the project in which these servers are enabled. The GameDevKit
 CLI writes `.hub/mixdog/game-asset-hub.json`; pass its contents to `add_mcp_server` only in that Lead-only
 project after verifying the command and both file paths.
 
@@ -56,7 +56,7 @@ A server that needs the game editor shows as not connected until the editor runs
 
 Do not apply this group merely because project setup was requested.
 
-2.2 agent-audio (sound). This prompt belongs to BOOTSTRAP step 7, after step 6 installed agent-audio. Check that its
+2.2 agent-audio (sound). Run this prompt after agent-audio is installed. Check that its
 Python exists: shell `Test-Path "@@AUDIO_PYTHON@@"` must print `True`. If `False`, do NOT skip silently. Print to the
 user exactly: "agent-audio is not installed yet. Install it with docs/install/audio.md in the kit (the AI does it; the
 only possible human step is a Hugging Face login). Then tell me 'redo 2.2' and I will connect it." Continue with the
@@ -125,7 +125,7 @@ file to confirm the line is there. The other agents keep their normal tools; the
 
 4.1 Create it, unless `status workflow` already lists it:
 `create_definition {definitionKind:"workflow", definition:{id:"@@WORKFLOW_ID@@", name:"@@WORKFLOW_NAME@@",
-description:"Rules for the {{GAME_TITLE}} game project (GameDevHub)", body:<the whole text of
+description:"Rules for the {{GAME_TITLE}} game project (GameDevKit)", body:<the whole text of
 @@PROJECT_ROOT@@/.hub/mixdog/workflow.md>}}`. An existing id with other text: do not overwrite; tell the user.
 
 4.2 HUMAN decision. The active workflow is a **global** setting: it applies to every project's new conversations.

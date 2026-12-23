@@ -13,7 +13,7 @@
    에이전트는 bash가 있어 같은 일을 `{{TOOLS_DIR}}/godot/*.py`로 할 수 있고, 스크립트는 판정(PASS/FAIL/INVALID)까지 한다.
    MCP를 쓰면 Node.js 의존이 하나 더 생긴다.
 3. **에디터를 띄우는 MCP 도구는 Lead 전용 수명 주기를 깬다.** 에이전트 파일의 도구 목록이 MCP 도구를
-   막는다고 믿지 않는다(교훈 L21. 하네스마다 다름, 하네스 README 「알려진 차이」). 하위 에이전트가 MCP로 에디터를 띄우면 규칙만 남고 막을 수단이 없다.
+   막는다고 믿지 않는다(하네스마다 다름, 하네스 README 「알려진 차이」). 하위 에이전트가 MCP로 에디터를 띄우면 규칙만 남고 막을 수단이 없다.
 4. 그 밖의 서버(에디터 플러그인으로 씬 트리를 읽고 쓰는 것들)는 조사 당시 만든 지 몇 주 된 작은 저장소였고, 쓰기 권한이
    넓었다. 검증 없이 기본값으로 넣지 않는다.
 
@@ -31,7 +31,7 @@ Unreal에서 MCP로 하던 일의 Godot 대안:
 ## 2. 연결 확인 (기본 설정)
 
 엔진 MCP가 없으므로 AI 도구의 MCP 목록(하네스 README 「MCP」)에 Godot 서버가 없는 것이 정상이다. 확인할 것은 agent-audio 같은 다른 서버가 그대로
-있는지다(교훈 L16).
+있는지다.
 
 ```text
 MCP 목록 보기(하네스 README 「MCP」의 명령)
@@ -55,7 +55,7 @@ MCP 목록 보기(하네스 README 「MCP」의 명령)
 설치 전이면 `adapter.md`의 `ENGINE_MCP_BLOCK` 표시 줄 사이에 아래를 넣고 부트스트랩 4단계를 돌린다(멤버 끝 쉼표 필수,
 하네스 MCP 설정의 `agent-audio` 앞에 들어간다, 형식 `harness/README.md` §5.1). 이미 설치했다면 설치된 하네스 MCP 설정의
 `"mcpServers"` 안 `agent-audio` 앞에 직접 넣고 `{{GODOT_EXE}}`를 실제 경로로 쓴다(4단계는 있는 파일을 덮어쓰지 않는다,
-`BOOTSTRAP.md` 11절).
+`BOOTSTRAP.md` 3절).
 
 ```json
 		"godot": {
@@ -72,7 +72,7 @@ MCP 목록 보기(하네스 README 「MCP」의 명령)
 
 - `GODOT_PATH`: 서버가 Godot 실행 파일을 찾는 환경 변수(출처 저장소 README, 미확인 판별 동작).
 - Windows에서 `npx`가 AI 도구에서 안 뜨면 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "@coding-solo/godot-mcp"]`로
-  바꾼다(미확인; WinGet 링크 문제와 같은 종류면 교훈 L15처럼 실제 `node.exe` 경로를 쓴다).
+  바꾼다(미확인; WinGet 링크 문제와 같은 종류면 실제 `node.exe` 경로를 쓴다).
 - 켠 뒤: MCP 다시 붙이기 → MCP 목록에 `godot`이 보이고 도구 목록이 나온다(예상, 미확인). 안 보이면 AI 도구 로그에서 서버 시작
   오류를 읽는다.
 

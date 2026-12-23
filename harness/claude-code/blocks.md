@@ -298,7 +298,7 @@ and its own agent file; the built-in `Explore` receives none of the instruction 
 First lines of the .gitignore secrets section.
 
 <!-- HARNESS_GITIGNORE_HEADER:BEGIN -->
-# --- GameDevHub: Claude Code secrets safety net ---
+# --- GameDevKit: Claude Code secrets safety net ---
 # Claude Code keeps its login in ~/.claude (outside the repo) and keys in environment variables.
 <!-- HARNESS_GITIGNORE_HEADER:END -->
 

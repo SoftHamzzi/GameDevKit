@@ -188,7 +188,7 @@ def verdict(log, stdout, marker, exit_code):
 
 
 def run(project, workspace, script, inputs, executable, marker, timeout, output, keep):
-    scratch = Path(tempfile.mkdtemp(prefix='gamedevhub-generator-')).resolve()
+    scratch = Path(tempfile.mkdtemp(prefix='gamedevkit-generator-')).resolve()
     try:
         copy = scratch / 'workspace'
         stage_tree(project, copy / project.relative_to(workspace))

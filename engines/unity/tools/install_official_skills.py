@@ -12,7 +12,7 @@ License, see engines/unity/official-skills.md). Downloads the GitHub zip of one 
 
 --harness    pick the destination for that AI tool. omp, claude-code and codex read project skills, so the skills go
              into the project (--project, default `.`): omp `.omp/skills`, claude-code `.claude/skills`, codex
-             `.agents/skills`. Only mixdog uses the user folder (`~/.GameDevHub/unity-official-skills/skills` with a
+             `.agents/skills`. Only mixdog uses the user folder (`~/.GameDevKit/unity-official-skills/skills` with a
              `plugin.json`), because Mixdog loads extra skills as a plugin.
 --dest       explicit destination folder (overrides the table above).
 --plugin-name  also write `<dest>/../plugin.json` so the parent folder is a plugin (Mixdog `add_plugin`).
@@ -42,7 +42,7 @@ MARKER = ".unity-official-skills.json"
 GITIGNORE_HEAD = "# Written by install_official_skills.py: Unity official skills (Unity Companion License), not committed.\n"
 PROJECT_DEST = {"omp": ".omp/skills", "claude-code": ".claude/skills", "codex": ".agents/skills"}
 MIXDOG_PLUGIN = "unity-official-skills"
-MIXDOG_DEST = "~/.GameDevHub/unity-official-skills/skills"
+MIXDOG_DEST = "~/.GameDevKit/unity-official-skills/skills"
 
 
 class InstallError(Exception):

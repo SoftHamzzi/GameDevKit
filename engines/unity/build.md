@@ -14,7 +14,7 @@ https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/referenc
 ## 1. 왜 Lead만 하나
 
 - `unity recompile`은 열린 에디터의 도메인을 다시 불러온다. 그 순간 Play 모드 세션이 끝나고, QA가 하던 시험이
-  깨지며, 사용자가 보던 상태가 바뀐다. 백그라운드 에이전트는 이걸 알 수도, 되돌릴 수도 없다(교훈 L21).
+  깨지며, 사용자가 보던 상태가 바뀐다. 백그라운드 에이전트는 이걸 알 수도, 되돌릴 수도 없다.
 - 여러 worker가 동시에 파일을 고치는 중에 한 명이 컴파일하면 반쯤 고친 다른 사람 파일 때문에 오류가 난다.
   그래서 "worker 묶음이 다 끝난 뒤 Lead가 한 번 컴파일"이 규칙이다(core 병렬 작업 규칙: 한 번 다시 빌드하기 전에 수정을 묶는다).
 - `unity test`/`unity build`/`unity run`은 **자기 batch 에디터를 띄운다.** 에디터가 이미 열려 있으면 거부되고
@@ -53,7 +53,7 @@ REBUILD FAILED: 1 compile error(s) (or several Editors: pass the right --project
 | 1 | 컴파일 오류(`unity recompile` 6). 에디터가 여럿이라 고르지 못해도 6이다 | 오류 줄(파일:줄 코드 메시지)을 그대로 worker에게 브리핑. Lead가 직접 고치지 않는다 |
 | 2 | 인자 오류, CLI 없음, Unity 프로젝트 아님 | `--project` 경로(안에 `ProjectSettings/`), `unity --version` |
 | 3 | 준비된 에디터 없음(`unity recompile` 7 포함) | `--open`을 붙여 다시. 그래도 3이면 [editor-lifecycle.md](editor-lifecycle.md) 5절 |
-| 5 | 그 밖의 CLI 실패 | 출력된 CLI 메시지를 읽는다. 같은 실패 두 번이면 멈추고 사용자에게(core 규칙 L3) |
+| 5 | 그 밖의 CLI 실패 | 출력된 CLI 메시지를 읽는다. 같은 실패 두 번이면 멈추고 사용자에게(`core/rules/shared.md`) |
 
 `--strict`를 붙이면 경고도 실패다. 경고를 0으로 유지하는 프로젝트에서만 쓴다.
 

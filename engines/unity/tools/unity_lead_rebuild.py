@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lead-only Unity "rebuild": compile the scripts in the running Editor, or open/restart it.
 
-Subagents must never run this script (editor lifecycle belongs to the Lead, kit lesson L21).
+Subagents must never run this script (editor lifecycle belongs to the Lead).
 
 Unity has no separate editor build: the Editor recompiles C# itself (domain reload). So the
 Unity counterpart of the Unreal "close -> build -> reopen -> ready check" is:

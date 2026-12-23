@@ -1,4 +1,4 @@
-// GameDevHub bootstrap test (engines/unity/bootstrap-test, installed by BOOTSTRAP.md step 6).
+// GameDevKit bootstrap test (engines/unity/bootstrap-test, installed by setup.py).
 // Proves that the EditMode test assembly compiles, the runner finds it and the project filter
 // "{{ENGINE_TEST_FILTER}}" selects it. No gameplay, no tuning values. Keep it as a runner smoke test
 // or delete it once the project has real tests.

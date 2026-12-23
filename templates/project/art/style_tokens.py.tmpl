@@ -1,7 +1,7 @@
 """{{GAME_TITLE}} 3D prop style tokens (data only). Human-readable table: DOCS/art/3D/README.md §4 (same values).
 
 Kit: templates/project/art/style_tokens.py.tmpl -> {{STYLE_TOKENS_PATH}} (bootstrap step 4).
-Why and how: GameDevHub core/art/style-tokens.md. Every number here is decided by the user; until then it is None.
+Why and how: GameDevKit core/art/style-tokens.md. Every number here is decided by the user; until then it is None.
 While values are None, `check_inventory.py --style` FAILs every bevel and spacing value ("spacing 표가 비어 있다",
 "... bevel 표 [0.0] 밖"): pass 2 (style pass) cannot start before the user has chosen the values. Pass 1 (match the
 reference) does not need them.

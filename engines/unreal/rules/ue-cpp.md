@@ -5,7 +5,7 @@ globs: ["{{SOURCE_GLOB}}"]
 
 # UE C++ conventions (this project)
 
-Every build pitfall below broke a real build once (kit lesson L23).
+Every build pitfall below broke a real build once.
 
 ## Code shape
 

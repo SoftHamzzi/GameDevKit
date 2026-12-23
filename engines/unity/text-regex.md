@@ -1,6 +1,6 @@
 # 화면 글자 em dash 검사 정규식 (Unity)
 
-core 규칙 `no-em-dash-in-game-text`(교훈 L48: 게임 화면 글자에 em dash를 쓰지 않고 줄을 나눈다)는 에이전트가 코드를 쓰는 순간
+core 규칙 `no-em-dash-in-game-text`(게임 화면 글자에 em dash를 쓰지 않고 줄을 나눈다)는 에이전트가 코드를 쓰는 순간
 (`match-on: tool-call`) 정규식으로 em dash가 든 화면 글자를 잡는다. Unreal은 `TEXT(...)`, `LOCTEXT(...)` 매크로를 잡았다. Unity C#에는 그런
 매크로가 없으므로 **문자열 리터럴** 안의 em dash를 잡고, Unity가 텍스트를 저장하는 YAML 줄도 잡는다.
 
@@ -25,7 +25,7 @@ core 규칙 `no-em-dash-in-game-text`(교훈 L48: 게임 화면 글자에 em das
 규칙 파일의 `files`는 core 틀에서 `[{{GAME_TEXT_GLOBS}}]`이고 Unity 기본값은 `"Assets/**/*.cs"`(`adapter.md` 2절)다. 이것만으로 1번 갈래가 동작한다.
 2, 3번 갈래를 쓰려면(에이전트가 씬·프리팹·표·UXML을 직접 쓰는 프로젝트) 부트스트랩 4단계 **전에** `.hub/values.json`의
 `GAME_TEXT_GLOBS` 값을 넓힌다. 설치 뒤라면 설치된 규칙 폴더의 `no-em-dash-in-game-text` 규칙 파일에서 파일 패턴 줄과 값 파일을 함께 고친다
-(`BOOTSTRAP.md` 11.1. 5단계를 다시 돌려도 이미 채운 값은 바뀌지 않는다):
+(5단계를 다시 돌려도 이미 채운 값은 바뀌지 않는다):
 
 ```text
 "Assets/**/*.cs", "Assets/**/*.prefab", "Assets/**/*.unity", "Assets/**/*.asset", "Assets/**/*.uxml"

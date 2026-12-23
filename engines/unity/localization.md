@@ -21,7 +21,7 @@
 - 코드: `LocalizedString` 필드(`[SerializeField] LocalizedString title;`)를 두고 `GetLocalizedStringAsync()` 또는 `StringChanged`
   이벤트로 받는다. UI 컴포넌트에는 `Localize String Event`를 붙인다.
 - 문서 기본 언어는 `{{DOC_LANGUAGE}}`이지만 게임 글자의 원본 언어는 설계 문서가 정한다. 설계 문서의 글을 그대로 쓴다(설계가 준 대로).
-- 화면 글자에 em dash를 쓰지 않는다(교훈 L48). 두 줄이 필요하면 값 안에 줄바꿈을 넣는다.
+- 화면 글자에 em dash를 쓰지 않는다. 두 줄이 필요하면 값 안에 줄바꿈을 넣는다.
 
 ## 3. 에이전트가 표를 고치는 방법: CSV 왕복
 

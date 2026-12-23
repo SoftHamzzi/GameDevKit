@@ -36,7 +36,7 @@ README가 「Windows는 Git Bash 또는 WSL」이라고 적는다. 훅은 `bash 
 |---|---|
 | Live Coding 컴파일을 에디터에서 직접(`LiveCodingToolset.CompileLiveCoding`) | 빌드는 Lead만(`{{LEAD_BUILD_CMD}}`). Live Coding 호출 가능 여부는 mcp.md 4절 `미확인` |
 | 「Multiple agents can use one editor」 | 한 에디터는 한 번에 한 에이전트. 호출을 겹쳐 보내지 않는다(mcp.md 7절) |
-| 서버 시작 `ModelContextProtocol.StartServer`, `bAutoStartServer` | 서버는 `-ModelContextProtocolStartServer`로 켠다(교훈 L22). 에디터 시작은 Lead만 |
+| 서버 시작 `ModelContextProtocol.StartServer`, `bAutoStartServer` | 서버는 `-ModelContextProtocolStartServer`로 켠다. 에디터 시작은 Lead만 |
 | `ProgrammaticToolset.execute_tool_script`(임의 파이썬) | 읽기 외에는 Lead가 승인한 범위에서만. explorer는 읽기 도구만 |
 | 「저장 먼저, 대량 변경은 복구점」 | 같은 방향이다. 커밋 또는 저장 뒤에 한다 |
 | `--dangerously-skip-permissions` 쓰지 말라(README 「Security」) | 키트도 권한을 올리는 일은 사용자만 한다 |

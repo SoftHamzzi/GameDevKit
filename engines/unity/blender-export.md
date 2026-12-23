@@ -8,7 +8,7 @@
 - EL4CTEO Blender 팩 `blender-export-pipelines` 스킬: `scripts/export_asset.py` 프리셋 `unity` =
   `apply_scale_options="FBX_SCALE_ALL", bake_space_transform=True, axis_forward="-Z", axis_up="Y"`, `unity_skeletal` = 같은 값에
   `bake_space_transform=False`; `references/unity.md` (Smoothing Face, 삼각화, leaf bone 끔, deform bone만). 팩 설치는
-  `core/art/blender-setup.md`(복사 설치, 교훈 L14).
+  `core/art/blender-setup.md`(복사 설치).
 - 팩 `blender-character-rigging`: `rig_check.py --profile unity`(Humanoid 매핑 확인).
 - Blender 5.2 FBX 문서 https://docs.blender.org/manual/en/latest/files/import_export/fbx_legacy.html (Forward/Up, Apply Transform은
   실험적이며 뼈대에서 깨진다).

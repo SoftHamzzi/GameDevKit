@@ -59,14 +59,13 @@ asset.set_editor_property("Attenuation", s)
 
 생성한 소리는 크기가 제각각이다. 두 단계 중 하나 이상:
 
-1. **후처리 단계에서 크기 맞춤**(권장): `core/audio/audio-pipeline.md`의 라우드니스 정규화(예시 프로젝트에서 M6: 한 번 소리 −16 LUFS,
+1. **후처리 단계에서 크기 맞춤**(권장): `core/audio/audio-pipeline.md`의 라우드니스 정규화(예: 한 번 소리 −16 LUFS,
    루프 −22 LUFS).
-2. **에셋 음량 값**: WAV의 최고치와 RMS에서 배율을 계산해 데이터 에셋의 `Volume`에 넣는다(예시 프로젝트에서 M3b
-   `generate_assets.py:89-98`):
+2. **에셋 음량 값**: WAV의 최고치와 RMS에서 배율을 계산해 데이터 에셋의 `Volume`에 넣는다:
    `gain = min(target_peak / peak, target_rms / rms, max_gain)`, 소수 둘째 자리. 목표값 세 개는 JSON. 16비트 PCM만(아니면 멈춤).
 
 음량은 코드에 쓰지 않는다. 데이터 에셋 항목(소리 + 음량 + 감쇠)으로 두고 코드는 읽기만 한다(`data-driven.md`, 예
-`UVendFxConfig::Entries`). 최종 크기의 "적당함"은 사람 확인 필요.
+`UMyFxConfig::Entries`). 최종 크기의 "적당함"은 사람 확인 필요.
 
 ## 4. 재생 규칙
 
@@ -75,15 +74,14 @@ asset.set_editor_property("Attenuation", s)
 - **게임 상태를 바꾸지 않는다:** 소리는 표시다. 소리가 끝났는지로 게임 규칙을 정하지 않는다.
 - **이벤트 소리**(문 닫힘, 부서짐): 서버가 판단한 사건을 `Multicast_` RPC(자주 나면 `Unreliable`)로 알리고, 각 클라이언트가
   `UGameplayStatics::PlaySoundAtLocation(World, Sound, Location, Volume, Pitch, 0.f, Attenuation)`.
-- **상태 소리**(냉장고 웅웅, 켜짐 동안): 복제된 상태 변수의 `OnRep_`에서 `UAudioComponent`를 켜고 끈다. 늦게 들어온 플레이어도
+- **상태 소리**(기계 웅웅, 켜짐 동안): 복제된 상태 변수의 `OnRep_`에서 `UAudioComponent`를 켜고 끈다. 늦게 들어온 플레이어도
   상태로 맞는 소리를 듣는다.
 - **잘림:** 들리는 거리 밖 소리는 엔진이 재생하지 않거나 끊는다(가상화). 다음 소리 시각을 "소리가 끝났다" 알림에 걸면 사슬이
   끊긴다. 시각은 월드 시간으로 잰다(아래).
 
 ## 5. 이어지는 무작위 소리 사슬 (같은 것 연속 금지)
 
-부스럭거림처럼 짧은 소리 여러 개를 끊김 없이, 같은 것을 두 번 연속 내지 않고 이어 붙이는 방법(예시 프로젝트에서
-`Tower/GameTrashCan.cpp:215-244`):
+부스럭거림처럼 짧은 소리 여러 개를 끊김 없이, 같은 것을 두 번 연속 내지 않고 이어 붙이는 방법:
 
 1. 목소리 두 개: `UAudioComponent` A, B를 번갈아 쓴다. 끝나 가는 소리의 꼬리는 다른 목소리에서 계속 울린다.
 2. 고르기: 마지막 것을 뺀 나머지 중에서 뽑는다. `Pick = RandRange(0, Count - 2)`, `if (Pick >= Last) ++Pick`(Count > 1일 때).

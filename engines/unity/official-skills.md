@@ -1,7 +1,6 @@
 # Unity 공식 스킬
 
-Unity Technologies가 AI 도구용으로 내는 스킬 모음이다. `engines/unity/`가 `ENGINE=unity`일 때 키트가 **기본으로 설치한다**(사용자 결정
-2026-11-10: 「유니티인 경우에도 유니티 공식 스킬을 사용할 수 있게」). 설치 절차는 프로젝트의 `.hub/external-skills.md` 1절(어댑터가 렌더)이고,
+Unity Technologies가 AI 도구용으로 내는 스킬 모음이다. `engines/unity/`가 `ENGINE=unity`일 때 키트가 **기본으로 설치한다**. 설치 절차는 프로젝트의 `.hub/external-skills.md` 1절(어댑터가 렌더)이고,
 이 문서는 근거와 하네스별 표다. 읽은 날: 2026-11-10.
 
 ## 1. 출처, 라이선스, 고정
@@ -19,7 +18,7 @@ Unity Technologies가 AI 도구용으로 내는 스킬 모음이다. `engines/un
 설치기가 사용자 PC에서 받는다. 설치 위치는 **그 프로젝트의 하네스 스킬 폴더**다(omp `.omp/skills/`, Claude Code `.claude/skills/`, Codex
 `.agents/skills/`). 사용자 폴더에 깔면 그 PC의 모든 프로젝트(Unreal 프로젝트 포함)에 Unity 스킬이 보이므로 쓰지 않는다. 설치기는 같은 폴더에
 `.gitignore`를 써서 Unity 스킬 폴더와 표시 파일을 저장소에서 뺀다(키트 스킬은 그대로 커밋된다). 그래서 새로 클론한 PC는 설치기를 다시 돌린다.
-예외는 **Mixdog** 하나다: 추가 스킬을 플러그인으로만 읽으므로 사용자 폴더 `~/.GameDevHub/unity-official-skills/`를 플러그인으로 만들고,
+예외는 **Mixdog** 하나다: 추가 스킬을 플러그인으로만 읽으므로 사용자 폴더 `~/.GameDevKit/unity-official-skills/`를 플러그인으로 만들고,
 `set_extension_scope`로 이 프로젝트에만 켠다.
 
 ## 2. 스킬이 필요로 하는 것
@@ -48,7 +47,7 @@ python "$KIT/engines/unity/tools/install_official_skills.py" --harness <omp|clau
 | `omp` | `<프로젝트>/.omp/skills/` | `.omp/skills/.gitignore` |
 | `claude-code` | `<프로젝트>/.claude/skills/` | `.claude/skills/.gitignore` |
 | `codex` | `<프로젝트>/.agents/skills/` | `.agents/skills/.gitignore` |
-| `mixdog` | `~/.GameDevHub/unity-official-skills/skills/` (사용자 폴더) | 옆에 `plugin.json`. 이어서 Mixdog `add_plugin`, `set_extension_scope` |
+| `mixdog` | `~/.GameDevKit/unity-official-skills/skills/` (사용자 폴더) | 옆에 `plugin.json`. 이어서 Mixdog `add_plugin`, `set_extension_scope` |
 
 다른 폴더가 필요하면 `--dest <폴더>`(사용자 폴더 설치를 고집할 때도 이것. 그러면 `.gitignore`는 쓰지 않는다). 프로젝트가 저장소 루트가 아니면
 `--project <폴더>`. 도구 안 확인은 하네스 README 「외부 스킬」 절과 프로젝트 `.hub/external-skills.md`에 있다(사용자용 한 장 표:
@@ -81,5 +80,5 @@ python "$KIT/engines/unity/tools/install_official_skills.py" --harness <omp|clau
 
 | 하네스 | 날짜 | 결과 | 메모 |
 |---|---|---|---|
-| omp 18.18.6 | 2026-11-10 | 통과 | SampleUnityProject(`<project>`, 실제 Unity 6000.6.8f1 프로젝트)에서 `--harness omp`: 실제 다운로드, `official-skills OK (34 skills, commit fb5e63e2f3, .omp/skills)`. 34개 `SKILL.md` 머리말 모두 `name`이 폴더 이름과 같고 `description`이 있다. `omp skill list --json`(프로젝트 폴더에서)이 38개 `native:project` 스킬(Unity 34 + 키트 4)을 보여 준다. 같은 명령을 예시 프로젝트에서 돌리면 `unity-cli`가 없다(새지 않음). `git status`에는 키트 스킬과 `.omp/skills/.gitignore`만 보인다. 9.1 `verify`의 `--check`도 그대로 OK |
+| omp 18.18.6 | 2026-11-10 | 통과 | 실제 Unity 6000.6.8f1 프로젝트에서 `--harness omp`: 실제 다운로드, `official-skills OK (34 skills, commit fb5e63e2f3, .omp/skills)`. 34개 `SKILL.md` 머리말 모두 `name`이 폴더 이름과 같고 `description`이 있다. `omp skill list --json`(프로젝트 폴더에서)이 38개 `native:project` 스킬(Unity 34 + 키트 4)을 보여 준다. 같은 명령을 다른 프로젝트에서 돌리면 `unity-cli`가 없다(새지 않음). `git status`에는 키트 스킬과 `.omp/skills/.gitignore`만 보인다. 9.1 `verify`의 `--check`도 그대로 OK |
 | Claude Code, Codex, Mixdog | | `미확인` | 하네스 README 「외부 스킬」의 확인을 돌리고 줄을 하나씩 나눠 적는다. Mixdog는 `add_plugin`이 설치기가 쓴 매니페스트(`name`, `version`, `skills`)를 받는지도 본다 |

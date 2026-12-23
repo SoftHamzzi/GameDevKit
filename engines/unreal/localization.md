@@ -1,8 +1,7 @@
 # Unreal 현지화 (게임 글자를 번역 표로)
 
 게임에 언어가 둘 이상일 때만 필요하다. 어떤 언어를 지원하고, 원본 언어가 무엇이고, 번역 문구가 무엇인지는 **설계**다
-(`DOCS/design/`, 사용자가 정함). 이 문서는 기술만 준다. 출처: 예시 프로젝트에서 `DOCS/plan/F3_새엘리베이터.md` U6·U11(:309-320),
-`예시 프로젝트에서/Config/Localization/*.ini`, `Config/DefaultGame.ini:18-20`.
+(`DOCS/design/`, 사용자가 정함). 이 문서는 기술만 준다.
 
 아래에서 `<Native>`는 원본 문화(예: `ko`), `<Other>`는 다른 문화(예: `en`)다. 문화가 더 있으면 `CulturesToGenerate=` 줄을 더한다.
 
@@ -11,7 +10,7 @@
 - 화면 글자는 모두 `FText`: C++은 `LOCTEXT`/`NSLOCTEXT`, 데이터는 DataTable·DataAsset의 `FText` 속성. 화면 글자를 `FString`으로
   조립하면 번역 표에 모이지 않는다.
 - 숫자·이름을 끼우는 글자는 `FText::Format(LOCTEXT("FloorFmt", "{0}F"), N)`. 글자 조각을 이어 붙이지 않는다(번역 어순이 다르다).
-- 화면 글자에 em dash 금지(교훈 L48, `text-regex.md`).
+- 화면 글자에 em dash 금지(`text-regex.md`).
 - 번역 문구는 Lead가 사용자에게 받은 대로 넣는다. 에이전트가 번역을 지어 확정하지 않는다(설계 규칙).
 
 ## 2. 설정 파일 (`{{UE_PROJECT_DIR}}/Config/Localization/`)
@@ -120,8 +119,7 @@ InternationalizationPreset=EFIGSCJK
   (`FInternationalization::Get().GetDefaultLanguage()`의 언어 부분, `ko-KR`→`ko`) → 아니면 대체 문화. 지원 목록과 대체 문화는
   설정 값(`DefaultGame.ini`)이다.
 - 적용: `UGameInstance::Init`에서 `FInternationalization::Get().SetCurrentCulture(...)`. **에디터(`GIsEditor`)에서는 부르지
-  않는다**: 에디터 UI 언어까지 바뀐다. 시험은 고르기 함수를 직접 부르고, 문화를 바꾼 시험은 끝에 되돌린다(예시 프로젝트에서
-  `UI/GameLanguageSettings.cpp`).
+  않는다**: 에디터 UI 언어까지 바뀐다. 시험은 고르기 함수를 직접 부르고, 문화를 바꾼 시험은 끝에 되돌린다.
 - 위젯은 `FInternationalization::Get().OnCultureChanged()`를 받아 다시 그린다.
 - 패키지·`-game` 실행에서만 실제 번역이 보인다. 확인 행은 `-game`으로 띄워 설정 화면에서 언어를 바꾸고 스크린숏(사람 확인
   필요: 글자가 잘리지 않는지, 글꼴). 명령줄 `-culture=<Other>`도 있지만 게임이 `Init`에서 저장 값으로 다시 정하면 덮인다.
@@ -133,7 +131,7 @@ InternationalizationPreset=EFIGSCJK
 
 ### 6.1 글꼴을 명령줄(헤드리스)로 가져오기: 배운 것
 
-원본 프로젝트가 글꼴(UI 스타일 계획 U1 §2)을 스크립트로 가져오며 막혔던 것이다. 새 프로젝트도 같은 순서를 따른다.
+원본 프로젝트가 글꼴을 스크립트로 가져오며 막혔던 것이다. 새 프로젝트도 같은 순서를 따른다.
 
 1. **원본 파일과 사용권:** 글꼴 TTF와 사용권 파일을 `SourceArt/Fonts/<이름>/`에 둔다. 같은 폴더 `README`에 받은 곳 URL, 날짜, 사용권(예: OFL)을 적는다. 사용권은 사용자가 정한다.
 2. **임베딩 허용(`fsType`) 확인:** TTF `OS/2` 표의 `fsType`이 포함(embedding)을 막지 않는지 스크립트로 읽어 확인하고 값을 계획 문서에 적는다(`fontTools`가 없으면 바이트를 직접 읽는 짧은 함수).

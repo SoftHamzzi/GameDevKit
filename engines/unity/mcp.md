@@ -15,7 +15,7 @@ Unity 프로젝트의 하네스 MCP 설정에는 기본으로 Unity 항목을 �
 3. **종료 코드.** CLI는 종료 코드(0, 6, 7, 8, 12, 17, 18 ...)와 JSON을 주므로 스크립트(`tools/*.py`)가 판정할 수 있다.
 4. **옛 MCP는 폐기됐다.** `com.unity.ai.assistant` 패키지의 MCP 서버는 deprecated다(같은 출처). 새 프로젝트에 넣지 않는다.
 
-교훈 L16("MCP 서버를 빼기 전에 문서로 쓰임새를 확인한다")에 따라 확인한 쓰임새: Unreal에서 MCP가 하던 일(액터 찾기,
+MCP 서버를 빼기 전에 쓰임새를 확인했다: Unreal에서 MCP가 하던 일(액터 찾기,
 속성 읽기, PIE 시작·정지, 시나리오 실행)은 Unity에서 모두 `unity command`로 된다(2절 표). 그래서 빼도 잃는 기능이 없다.
 잃는 것은 하나다: bash가 없는 `{{AGENT_PREFIX}}-explorer`는 살아 있는 에디터 상태를 못 본다. 파일(YAML 씬·프리팹)은 읽는다.
 
@@ -60,7 +60,7 @@ Unity 프로젝트의 하네스 MCP 설정에는 기본으로 Unity 항목을 �
   `test_run`, `editor_playmode_*`)는 넣지 않는다.
 - 연결 확인: MCP 다시 붙이기 후 MCP 목록에 `unity`가 연결됨으로 나오고, `editor_status` 호출이 JSON을 돌려준다.
   에디터가 안 열려 있으면 서버는 뜨지만 `unity-cli-status` 하나만 보인다(에디터가 뜨면 목록이 바뀐다고 출처가 말한다).
-- 에디터를 다시 열면 MCP 다시 붙이기는 Lead가 한다(교훈 L21).
+- 에디터를 다시 열면 MCP 다시 붙이기는 Lead가 한다.
 - `unity mcp configure`는 쓰지 않는다. 그 명령이 아는 클라이언트 목록에 모든 하네스가 있지는 않다. 위 줄을 직접 넣는다.
 
 ## 4. 대안: CoplayDev `unity-mcp` (커뮤니티, MIT)

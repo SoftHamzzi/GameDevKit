@@ -306,7 +306,7 @@ marked "Lead only" but subagents do see them. Append `## Rules audit` to the dre
 First lines of the .gitignore secrets section.
 
 <!-- HARNESS_GITIGNORE_HEADER:BEGIN -->
-# --- GameDevHub: Mixdog secrets safety net ---
+# --- GameDevKit: Mixdog secrets safety net ---
 # Mixdog keeps keys in its own app data folder or in environment variables, outside the repo.
 <!-- HARNESS_GITIGNORE_HEADER:END -->
 
@@ -324,7 +324,7 @@ Harness secret and session paths to ignore.
 Steps that install Unity's official skills as a Mixdog plugin (`engines/unity/official-skills.md`).
 
 <!-- HARNESS_UNITY_SKILLS_INSTALL:BEGIN -->
-  1. (AI) 설치기를 돌린다. 먼저 사용자에게 한 줄로 알린다. 폴더 `~/.GameDevHub/unity-official-skills/`가 Mixdog 플러그인이 된다(`plugin.json`과 `skills/`):
+  1. (AI) 설치기를 돌린다. 먼저 사용자에게 한 줄로 알린다. 폴더 `~/.GameDevKit/unity-official-skills/`가 Mixdog 플러그인이 된다(`plugin.json`과 `skills/`):
 
      ```text
      python "$KIT/engines/unity/tools/install_official_skills.py" --harness mixdog
@@ -333,7 +333,7 @@ Steps that install Unity's official skills as a Mixdog plugin (`engines/unity/of
      기대: 끝 줄 `official-skills OK (N skills, commit fb5e63e2f3, ...)`. 안 되면: `error: download failed`는 인터넷과 프록시(`HTTPS_PROXY`)를 보고 한 번만 다시 한다.
      같은 오류가 또 나면 blocked로 보고한다.
   2. Mixdog에 등록한다(설정 프롬프트 「Group 5b」가 한다, 설정 동작 `setup`): `status plugins`에 `unity-official-skills`가 없으면
-     `add_plugin {source:"<사용자 폴더>/.GameDevHub/unity-official-skills"}`, 이어서 `set_extension_scope {kind:"plugins", name:<status plugins가 보여 준 id>, projects:[<이 프로젝트 폴더>]}`.
+     `add_plugin {source:"<사용자 폴더>/.GameDevKit/unity-official-skills"}`, 이어서 `set_extension_scope {kind:"plugins", name:<status plugins가 보여 준 id>, projects:[<이 프로젝트 폴더>]}`.
      사용자 폴더의 실제 경로는 파이썬으로 `python -c "import pathlib;print(pathlib.Path.home().as_posix())"`. 폴더를 옮기거나 지우지 않는다(플러그인은 그 자리에서 읽힌다).
   3. 확인 방법: `--verify`가 `official-skills OK`, `status skills`에 `unity-cli` 등이 보인다. 이 키트는 실제로 돌려 보지 않았고, `add_plugin`이 이 매니페스트를 받는지도
      확인하지 못했다 `미확인`. 받지 않으면 사용자에게 오류 문장을 알리고, Mixdog의 Extensions 화면에서 폴더를 직접 추가하게 한다.
@@ -355,7 +355,7 @@ Optional community skill pack on Mixdog (`docs/install/README.md`, section 선�
 
 <!-- HARNESS_COMMUNITY_SKILLS:BEGIN -->
 - Mixdog가 `npx skills`가 쓰는 폴더를 읽는지 키트는 확인하지 못했다 `미확인`. 그래서 설치기 방식과 같은 길을 쓴다: 팩의 `skills/<분류>/<이름>/` 폴더 가운데 고른 것과 `router/`를
-  `~/.GameDevHub/community-skills/skills/`로 복사하고(복사만, 링크 아님), 그 위에 `plugin.json`(`{"name":"community-skills","version":"1.0.0","skills":"./skills/"}`)을 두고
+  `~/.GameDevKit/community-skills/skills/`로 복사하고(복사만, 링크 아님), 그 위에 `plugin.json`(`{"name":"community-skills","version":"1.0.0","skills":"./skills/"}`)을 두고
   `add_plugin`한다. 팩은 `https://github.com/gamedev-skills/awesome-gamedev-agent-skills`(Apache-2.0)에서 받는다.
 - 어떤 스킬은 깔지 않는지는 `docs/install/README.md` 「선택 스킬 팩」의 표를 따른다. 엔진 스킬 이름은 `{{ENGINE_ID}}-`로 시작한다.
 - 확인 방법: `status skills`에 `router`와 고른 스킬이 보인다. `미확인`. 끄기: `set_plugin_enabled {name:<id>, enabled:false}`.

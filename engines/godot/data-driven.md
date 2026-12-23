@@ -1,7 +1,7 @@
 # Godot 데이터 주도: Resource(`.tres`)
 
 규칙(모든 게임 공통, `core/rules/shared.md`): 아이템, 가격, 확률, 조정값은 코드가 아니라 데이터에 둔다. 숫자는 사용자가
-정한다(사용자 결정 4: 균형 숫자는 AI 모의 실험으로 정하지 않는다, 교훈 L32). 이 문서는 그 규칙의 Godot 구현이다.
+정한다(균형 숫자는 AI 모의 실험으로 정하지 않는다). 이 문서는 그 규칙의 Godot 구현이다.
 
 출처: https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html (Resource 스크립트는 Unity ScriptableObject와
 비슷하고, Unreal DataTable은 문자열 → Resource 사전으로 다시 만들 수 있다고 설명). 실제 설치로 확인 안 함, 미확인.
@@ -114,7 +114,7 @@ func price_of(item_id: StringName) -> int:
 
 ## 6. 시험
 
-- 1단계(규칙) 시험은 데이터 파일의 숫자를 기대값으로 쓰지 않는다. 기대값은 계획 문서에서 온다(교훈 L28). 시험용 표는 시험
+- 1단계(규칙) 시험은 데이터 파일의 숫자를 기대값으로 쓰지 않는다. 기대값은 계획 문서에서 온다. 시험용 표는 시험
   안에서 `ItemDef.new()`로 만든다:
   ```gdscript
   func test_fee_is_ten_percent_of_price() -> void:

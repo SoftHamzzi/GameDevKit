@@ -20,7 +20,7 @@
 왜 이렇게 나눴나: 원 프로젝트의 `ue-*` 에이전트 다섯 개는 본문의 70~80 %가 엔진과 무관한 규칙(읽기 전용,
 보고 형식, 결과 기록, 검토 자세)이고 나머지가 Unreal 사실(빌드 스크립트, MCP 도구 이름, 경로)이었다.
 몸통을 하나로 두면 규칙을 고칠 때 엔진 셋을 따로 고치지 않아도 되고, 엔진 사실은 엔진 문서 한 곳에만 있다
-(교훈 L12 "한 사실은 한 곳에").
+("한 사실은 한 곳에").
 
 ## 1. 자리 이름 (정확히 이 여섯 개)
 
@@ -127,7 +127,7 @@
 - 플레이 세션 시작·정지 방법(MCP 도구 이름), 여러 플레이어 실행 방법, 지연(latency) 모의 방법.
 - 에디터가 배경에서 느려지는 설정과 켜고 끄는 정확한 호출(Unreal "Use Less CPU when in Background" 예).
 - 시나리오 실행기·평가기(evaluator)가 있으면 그 명령 모양(프로젝트 경로는 자리표시자).
-- 엔진 QA 함정 목록(예: Unreal 마커 yaw 음수가 0으로 저장되니 남쪽은 270, 교훈 L25).
+- 엔진 QA 함정 목록(예: Unreal 마커 yaw 음수가 0으로 저장되니 남쪽은 270).
 
 ### ENGINE_BLOCK_REVIEWER
 
@@ -142,7 +142,7 @@ bash는 읽기 전용 git과 `{{BUG_INDEX_CMD}} --check`만.
 
 ### ENGINE_RULE_LINES
 
-`core/rules/shared.md`의 엔진 무관 줄 바로 뒤에 들어간다. **모든 하위 에이전트가 매 요청 받는다**(교훈 L1), 그러니 짧게.
+`core/rules/shared.md`의 엔진 무관 줄 바로 뒤에 들어간다. **모든 하위 에이전트가 매 요청 받는다**, 그러니 짧게.
 쓸 것(각각 `- ` 한 줄 또는 두 줄):
 - `- Data containers: ...` (DataTable/DataAsset, ScriptableObject, Resource).
 - `- Editor lifecycle (<engine>): the Lead builds with {{LEAD_BUILD_CMD}}, starts and closes the editor and

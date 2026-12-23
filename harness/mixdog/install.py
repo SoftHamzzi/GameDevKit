@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mixdog adapter for GameDevHub (Python 3.11+, stdlib only). Contract: harness/README.md.
+"""Mixdog adapter for GameDevKit (Python 3.11+, stdlib only). Contract: harness/README.md.
 
 Mixdog (Desktop app) has no project folder that holds agents, rules or MCP settings: agents, workflows, skills
 and MCP servers are machine-wide and are created through its `setup` tool. So `project` renders
@@ -272,10 +272,10 @@ def project_files(vals: dict[str, str], off: set[str], proj: Path) -> dict[str, 
         "matcher": "shell|terminal",
         "hooks": [{"type": "command", "command": "python", "args": ["${CLAUDE_PLUGIN_ROOT}/guards/destructive.py"]}]}]}},
         indent=2) + "\n"
-    plugin_name = fv("{{AGENT_PREFIX}}-GameDevHub")
+    plugin_name = fv("{{AGENT_PREFIX}}-GameDevKit")
     files[f"{plugin}/plugin.json"] = json.dumps({
         "name": plugin_name, "version": "1.0.0", "skills": "./skills/",
-        "description": fv("Skills and the destructive-command guard for {{GAME_TITLE}} (GameDevHub)")}, indent=2) + "\n"
+        "description": fv("Skills and the destructive-command guard for {{GAME_TITLE}} (GameDevKit)")}, indent=2) + "\n"
     # MCP servers for the prompt: engine members and the root file, agent-audio, optional ElevenLabs
     servers = []
     root_text = finish(read(KIT / "templates/project/root.mcp.json.tmpl"), "root.mcp.json.tmpl")
@@ -362,7 +362,7 @@ def check(target: Path, files: dict[str, str]) -> int:
 def write(target: Path, files: dict[str, str], skip_existing: bool = False) -> None:
     existing = [rel for rel, text in files.items() if text and (target / rel).exists()]
     if existing and not skip_existing:
-        raise ContractError("EXISTS (nothing written; compare and merge by hand, BOOTSTRAP.md step 4 notes):\n  "
+        raise ContractError("EXISTS (nothing written; compare and merge by hand, BOOTSTRAP.md section 3):\n  "
                             + "\n  ".join(existing))
     for rel, text in files.items():
         p = target / rel

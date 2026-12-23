@@ -7,7 +7,7 @@ Godot equivalent of "close editor -> build -> reopen -> ready check":
 
   stop own editor  ->  godot --headless --import  ->  (C#: --build-solutions)  ->  [--reopen]  ->  ready
 
-Safety rules (kit lessons L21, L39):
+Safety rules:
 - Only the Lead runs this script. Subagents never start or close the editor.
 - The script only ever stops the editor process it started itself (PID in the state
   file). It never kills by process name and never touches an editor the user opened.
@@ -113,7 +113,7 @@ def cmd_start(a: argparse.Namespace) -> int:
     cmd = [a.godot, "--path", str(a.project), "--editor", "--lsp-port", str(a.lsp_port)]
     kwargs: dict = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
     if IS_WIN:
-        # Detached, own process group, BelowNormal priority so the AI tool and Tern stay responsive (lesson L20).
+        # Detached, own process group, BelowNormal priority so the AI tool and Tern stay responsive.
         kwargs["creationflags"] = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
                                    | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
     else:

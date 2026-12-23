@@ -1,7 +1,7 @@
 # core/rules/user.md: 사용자 지침 (기계에 한 번, 모든 프로젝트 공통)
 
 하네스 어댑터의 `install.py user`가 아래 2절 블록을 채워 하네스의 사용자 지침 파일(`{{HARNESS_USER_PREFS_FILE}}`)에 쓴다
-(`BOOTSTRAP.md` 3단계, `harness/README.md` §7). Lead가 사용자와 일하는 방식만 둔다. 하위 에이전트도 지켜야 하는 규칙은
+(`harness/README.md` §7). Lead가 사용자와 일하는 방식만 둔다. 하위 에이전트도 지켜야 하는 규칙은
 공통 규칙(`core/rules/shared.md`)에 있다.
 
 ## 1. 값 표 (기본값)

@@ -61,7 +61,7 @@ where.exe omp          # Windows: 실행되는 omp가 어느 것인지. 첫 줄�
 실패 처리:
 - `omp`를 찾을 수 없음: 새 터미널을 연다(PATH 갱신). 그래도 없으면 설치 스크립트 출력의 설치 경로를 PATH에 넣는다.
 - `where.exe omp`가 두 줄 이상: Tern 사용자는 Tern 것(`...\Tern\omp\bin\omp.exe`)이 첫 줄이어야 한다. 아니면 다른 omp를 지우거나 PATH 순서를 고친다.
-- WinGet으로 받은 도구는 Tern의 PowerShell에서 링크가 실패할 수 있다. 실제 exe 경로를 쓴다 ([`known-issues.md`](known-issues.md) K-07, 교훈 L15).
+- WinGet으로 받은 도구는 Tern의 PowerShell에서 링크가 실패할 수 있다. 실제 exe 경로를 쓴다 ([`known-issues.md`](known-issues.md) K-07).
 
 ## 3. 로그인 (키는 파일에 쓰지 않는다)
 
@@ -75,7 +75,7 @@ omp login typesafe         # 판정 모델 Jev. 선택. 자세한 절차: judge-
 - 확인: `omp usage` → 로그인한 계정마다 사용 한도 표가 나온다. 스크린샷을 남길 때는 `omp usage --redact`.
 - 모델 확인: `omp models` → 쓸 수 있는 모델 표. 아래 4단계 설정의 모델 id가 이 표에 있어야 한다.
 - 실패 처리: 브라우저가 안 열리면 출력된 URL을 직접 연다. `omp models`에 provider가 없으면 그 로그인이 안 된 것이다. 다시 로그인한다.
-- 이유: 키를 파일에 쓰면 git에 올라간다. 키는 로그인 저장소나 환경 변수에만 둔다 (교훈 L47).
+- 이유: 키를 파일에 쓰면 git에 올라간다. 키는 로그인 저장소나 환경 변수에만 둔다.
 
 ## 4. `config.yml` 병합
 
@@ -86,7 +86,6 @@ omp login typesafe         # 판정 모델 Jev. 선택. 자세한 절차: judge-
    ```
 2. 킷의 두 파일을 기존 파일에 **병합**한다. 전체를 덮어쓰지 않는다(omp가 `setupVersion` 같은 자기 키를 쓴다).
    - [`harness/omp/user/config.yml.snippet`](../../harness/omp/user/config.yml.snippet): 동작 설정. 사람 중립.
-   - (키트 주인만) `personal/omp-ui.yml.snippet`: 테마, 상태줄 취향. 키트 주인 사본에만 있다. 다른 사람은 생략한다.
    - 같은 최상위 키(예: `task:`)가 이미 있으면 그 아래에 하위 키를 합친다. 같은 키가 두 번 나오면 YAML 오류다.
 3. `{{GIT_BASH}}`를 채운다. Windows 기본값 `C:\Program Files\Git\bin\bash.exe`. macOS/Linux는 `shellPath` 줄을 지운다.
 4. 확인:
@@ -116,9 +115,9 @@ omp login typesafe         # 판정 모델 Jev. 선택. 자세한 절차: judge-
 | `modelRoles.default` | opus, high | Lead는 계획, 브리프, 통합을 한다. 가장 강한 모델 |
 | `modelRoles.smol` / `tiny` | haiku | 탐색, 제목 같은 싼 일. haiku는 창이 100K라 큰 코드 읽기는 프로젝트 explorer(@worker)가 맡는다 |
 | `modelRoles.task` | sonnet, medium | 내장 `task` 에이전트. 프로젝트가 `@worker`로 다시 덮는다 |
-| `modelRoles.slow` | fable, high | 두 번 실패한 문제만 `escalation`이 쓴다 (`RULES.md` 같은 실패 두 번 규칙, 교훈 L3) |
+| `modelRoles.slow` | fable, high | 두 번 실패한 문제만 `escalation`이 쓴다 (`RULES.md` 같은 실패 두 번 규칙) |
 | `modelRoles.judge` | `typesafe/jev-1.14.0` | 판정 규칙과 evidence-gate. 이유와 한계: [`judge-jev.md`](judge-jev.md) |
-| `task.agentModelOverrides` | reviewer, security-reviewer → OpenAI | 검토는 다른 회사 모델이 본다. OpenAI는 검토와 escalation 대체에만 쓴다 (교훈 L9) |
+| `task.agentModelOverrides` | reviewer, security-reviewer → OpenAI | 검토는 다른 회사 모델이 본다. OpenAI는 검토와 escalation 대체에만 쓴다 |
 | `task.completionProbe` | `false` | 실행 중인 서브에이전트에 2, 5, 10, 30분마다 "얼마나 됐나" 질문을 보내지 않는다. 끄면 예상 완료 시각 표시만 사라진다 |
 | `compaction.modelThresholds` | `"f250000"` | 1M 창 모델이 85%(약 850k)까지 기다리지 않고 250k에서 압축. 측정: [`context-budget.md`](context-budget.md) |
 | `compaction.idleEnabled` | `true` | 사용자가 자리를 비운 동안 긴 세션을 줄인다. 기본값은 `false` (omp `docs/compaction.md:543`) |
@@ -134,7 +133,7 @@ omp login typesafe         # 판정 모델 Jev. 선택. 자세한 절차: judge-
 4. 확인: 아무 폴더에서 `omp`를 새로 시작하고 "나를 뭐라고 불러?"라고 묻는다. 기대: 값 표의 호칭으로 답한다.
 5. 실패 처리: 호칭을 모르면 파일 위치를 `omp config path` 아래로 다시 맞춘다(기대: `<home>\.omp\agent` 꼴. **`<사용자 이름>`은 예시일 뿐 값이 아니다**. 이 PC의 실제 출력을 쓴다).
 - 주의: 이 파일은 메인 세션과 advisor에게만 간다. task 서브에이전트에게는 어떤 `AGENTS.md`도 가지 않는다
-  (`docs/context-files.md:24-27`, 교훈 L1). 서브에이전트가 지킬 규칙은 프로젝트 `.omp/RULES.md`에 둔다.
+  (`docs/context-files.md:24-27`). 서브에이전트가 지킬 규칙은 프로젝트 `.omp/RULES.md`에 둔다.
 
 ## 6. `escalation` 에이전트 설치
 
@@ -142,8 +141,8 @@ omp login typesafe         # 판정 모델 Jev. 선택. 자세한 절차: judge-
 머리말로 바꿔 `~/.omp/agent/agents/escalation.md`에 쓴다. 손으로 할 때도 같은 명령을 쓴다(`--home`, `--values` 필요).
 
 - 확인: omp에서 `/agents` → 목록에 `escalation`이 보인다.
-- 이유: 모든 프로젝트에서 "두 번 실패한 문제"를 slow 모델에 넘기는 공통 통로다. `thinking-level: high`를 파일에 적는다 (교훈 L10).
-- 프로젝트 `RULES.md`가 더 엄격하면 그것이 이긴다. 예: 에디터 수명은 Lead만 다룬다(교훈 L21). 브리프가 허락해도 서브에이전트는 에디터를 켜지 않는다.
+- 이유: 모든 프로젝트에서 "두 번 실패한 문제"를 slow 모델에 넘기는 공통 통로다. `thinking-level: high`를 파일에 적는다.
+- 프로젝트 `RULES.md`가 더 엄격하면 그것이 이긴다. 예: 에디터 수명은 Lead만 다룬다. 브리프가 허락해도 서브에이전트는 에디터를 켜지 않는다.
 
 ## 7. (선택) `models.yml`
 
@@ -166,18 +165,18 @@ omp config list --scope project          # 프로젝트 층이 쓴 키만
 |---|---|---|
 | `modelRoles` worker / heavy / heavy_high / light / review / security / advisor / vision | 역할 이름 | 에이전트 파일은 `model: "@worker"`처럼 역할만 쓴다. 모델을 바꿀 때 이 블록만 고친다 |
 | `task.agentModelOverrides.task` | `"@worker"` | 내장 `task`도 프로젝트 기본 작업 모델로 |
-| `task.maxRecursionDepth` | `1` | Lead만 위임한다. 기본값 2면 서브에이전트가 또 서브에이전트를 띄운다 (교훈 L7) |
-| `task.isolation.enabled` | `false` (Unreal) | 격리 스냅숏은 1 GiB까지(`docs/tools/task.md:202`). 큰 엔진 저장소는 넘는다. 대신 병렬 브리프의 파일 소유를 나눈다 (교훈 L11) |
-| `bash.gitGuard` | `true` | 공유 작업 트리에서 `git stash`, `reset --hard` 등을 막는다. `git clean`과 파일 삭제는 못 막으므로 destructive-guard 확장이 함께 필요하다 (교훈 L5, L6) |
-| `magicKeywords.orchestrate` | `false` | 메시지에 그 단어가 있으면 "끝날 때까지 멈추지 마라" 안내가 붙어 사용자 승인 단계를 건너뛸 위험 (교훈 L8) |
-| `advisor.enabled` | `false` | 토큰 낭비. 검토는 마지막에 다른 모델이 한다 (교훈 L9) |
-| `skills.customDirectories` + `manualSkills` | Blender 팩 경로, `["blender-*"]` | 팩 설명이 요청마다 약 10,000자. 프로젝트에만 등록하고 숨긴다 (교훈 L13, `core/art/blender-setup.md`) |
+| `task.maxRecursionDepth` | `1` | Lead만 위임한다. 기본값 2면 서브에이전트가 또 서브에이전트를 띄운다 |
+| `task.isolation.enabled` | `false` (Unreal) | 격리 스냅숏은 1 GiB까지(`docs/tools/task.md:202`). 큰 엔진 저장소는 넘는다. 대신 병렬 브리프의 파일 소유를 나눈다 |
+| `bash.gitGuard` | `true` | 공유 작업 트리에서 `git stash`, `reset --hard` 등을 막는다. `git clean`과 파일 삭제는 못 막으므로 destructive-guard 확장이 함께 필요하다 |
+| `magicKeywords.orchestrate` | `false` | 메시지에 그 단어가 있으면 "끝날 때까지 멈추지 마라" 안내가 붙어 사용자 승인 단계를 건너뛸 위험 |
+| `advisor.enabled` | `false` | 토큰 낭비. 검토는 마지막에 다른 모델이 한다 |
+| `skills.customDirectories` + `manualSkills` | Blender 팩 경로, `["blender-*"]` | 팩 설명이 요청마다 약 10,000자. 프로젝트에만 등록하고 숨긴다 (`core/art/blender-setup.md`) |
 | `ttsr.judge` | `auto` | 판정 규칙이 judge 역할(Jev)을 쓴다 |
 | `auth.accountPolicies` | 선택 | Claude 계정이 둘일 때 먼저 쓸 계정. 값 `{{ANTHROPIC_ACCOUNT_ID_PRIMARY}}`, `{{ANTHROPIC_ORG_ID_PRIMARY}}`는 `omp usage --json`에서 찾는다. 계정 선택자는 `email`도 된다 (omp `docs/auth-broker-gateway.md:353`). 실제 값은 킷 저장소에 넣지 않는다 |
 
 ### 8.1 킷 도구 연결 (`{{TOOLS_DIR}}`에 복사한 뒤)
 
-`{{BUG_INDEX_CMD}}`의 엔진별 값은 각 엔진 `adapter.md` 값 표 한 곳에만 있다(교훈 L12: 두 곳에 쓰면 한쪽이 낡는다).
+`{{BUG_INDEX_CMD}}`의 엔진별 값은 각 엔진 `adapter.md` 값 표 한 곳에만 있다(두 곳에 쓰면 한쪽이 낡는다).
 
 | 엔진 | 값이 있는 곳 | 모양 |
 |---|---|---|
@@ -197,24 +196,23 @@ omp config list --scope project          # 프로젝트 층이 쓴 키만
 
 1. `omp models`로 쓸 수 있는 모델 id를 본다.
 2. 없는 provider의 줄만 바꾼다. 예: OpenAI가 없으면 `task.agentModelOverrides`의 reviewer를 Claude 모델로 바꾸고,
-   `retry.fallbackChains`를 지운다. 이 경우 "다른 회사 모델이 검토" 이점(교훈 L9)은 없어진다. 사용자에게 알린다.
+   `retry.fallbackChains`를 지운다. 이 경우 "다른 회사 모델이 검토" 이점은 없어진다. 사용자에게 알린다.
 3. 새 모델의 창이 500k 이상이면 `compaction.modelThresholds`에 그 id로 `"f250000"` 줄을 더한다. 100k~200k 창 모델은 넣지 않는다.
 4. `modelRoles`, `task.agentModelOverrides`, `auth.accountPolicies` 변경은 재시작 없이 다음 서브에이전트부터 적용된다 (`docs/settings.md:111`).
 5. 확인: `omp config get modelRoles` → 바꾼 값이 보인다.
 
 ## 9.1 (선택) `better-pi-rewind` 플러그인: 파일 되돌리기
 
-omp 전용 선택 사항이다. 모델이 고친 파일을 턴 단위로 되돌리는 omp 플러그인(npm 패키지 `better-pi-rewind`)이다. 원본 프로젝트의
-`~/.omp/plugins/package.json`에 `"better-pi-rewind": "^0.4.0"`이 있다.
+omp 전용 선택 사항이다. 모델이 고친 파일을 턴 단위로 되돌리는 omp 플러그인(npm 패키지 `better-pi-rewind`)이다. `0.4.0`에서 확인했다.
 
-- 설치(사용자 범위, 기본): `omp plugin install better-pi-rewind` (먼저 `--dry-run`으로 무엇을 하는지 본다). 확인: `omp plugin list`. 플러그인은 링크하지 않고 설치한다(교훈 L14).
+- 설치(사용자 범위, 기본): `omp plugin install better-pi-rewind` (먼저 `--dry-run`으로 무엇을 하는지 본다). 확인: `omp plugin list`. 플러그인은 링크하지 않고 설치한다.
 - 쓰는 법: 되돌리고 싶은 지점으로 가서 **"Restore code only"** 를 고른다(대화는 두고 코드만 되돌림).
 - 한계: **셸(`bash`)로 바꾼 파일과 `ast_edit`로 바꾼 파일은 추적하지 못한다.** `edit`/`write`로 바꾼 것만 되돌린다. git 대체가 아니다.
 - 백업은 자동으로 지워지지 않는다. 디스크가 차면 사용자가 정리한다(위치는 설치한 판의 플러그인 문서로 확인, **미확인**).
 
 ## 10. 업그레이드
 
-- Tern 사용자: Tern이 omp를 올린다. `update.auto`는 Tern 아래에서 무시된다. Tern 업데이트는 작업 사이에만 한다 ([`tern-setup.md`](tern-setup.md), 교훈 L45).
+- Tern 사용자: Tern이 omp를 올린다. `update.auto`는 Tern 아래에서 무시된다. Tern 업데이트는 작업 사이에만 한다 ([`tern-setup.md`](tern-setup.md)).
 - 단독 설치: `omp update`.
 - 올린 뒤:
   1. `omp --version`을 적는다.

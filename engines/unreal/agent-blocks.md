@@ -6,7 +6,7 @@ Lead `AGENTS.md`의 엔진 자리를 채운다. 형식은 `engines/README.md` §
 
 - 표시 줄 사이만 렌더러가 가져간다. 각 절의 한국어 설명과 출처는 사람용이다.
 - 블록 안의 `{{...}}`는 `adapter.md` 「자리표시자 값」 표에서 부트스트랩 5단계에 채운다.
-- 블록은 하위 에이전트용이라 영어다(교훈 L2). 틀이 이미 말하는 일반 자세(읽기 전용, 보고 형식, 재시도 1회 등)는
+- 블록은 하위 에이전트용이라 영어다. 틀이 이미 말하는 일반 자세(읽기 전용, 보고 형식, 재시도 1회 등)는
   다시 쓰지 않았다. 두 곳에 쓰면 어긋난다.
 
 프로젝트별 물리 설정, 콘솔 명령과 QA 절차는 해당 프로젝트의 계획과 지침에 기록한다.
@@ -88,7 +88,7 @@ Lead `AGENTS.md`의 엔진 자리를 채운다. 형식은 `engines/README.md` §
 ## ENGINE_BLOCK_QA
 
 QA 에이전트만 열린 에디터에서 PIE와 MCP를 쓴다. 자동 시험 명령, PIE 시작·정지, 여러 플레이어, 지연 모의,
-배경 스로틀(교훈 L20, 엔진 소스 `EditorEngine.cpp` `ShouldThrottleCPUUsage`), 마커 yaw(교훈 L25).
+배경 스로틀(엔진 소스 `EditorEngine.cpp` `ShouldThrottleCPUUsage`), 마커 yaw.
 자세한 설명은 `testing.md`, `qa-quirks.md`.
 
 <!-- ENGINE_BLOCK_QA:BEGIN -->
@@ -173,8 +173,8 @@ QA 에이전트만 열린 에디터에서 PIE와 MCP를 쓴다. 자동 시험 �
 
 ## ENGINE_RULE_LINES
 
-`RULES.md`에 들어가 **모든 하위 에이전트가 매 요청** 받는다(교훈 L1). 그래서 짧게, 엔진 사실만.
-에디터 수명 줄은 교훈 L21(재빌드가 MCP 세션을 끊고, 배경 에이전트는 재연결 못 하며, 규칙을 도구로 막을 수 없음).
+`RULES.md`에 들어가 **모든 하위 에이전트가 매 요청** 받는다. 그래서 짧게, 엔진 사실만.
+에디터 수명 줄의 이유는 `editor-lifecycle.md` §1에 있다(재빌드가 MCP 세션을 끊고, 배경 에이전트는 재연결 못 하며, 규칙을 도구로 막을 수 없음).
 
 <!-- ENGINE_RULE_LINES:BEGIN -->
 - Data containers: items, prices, probabilities and tuning live in DataTable/DataAsset assets, never in C++.

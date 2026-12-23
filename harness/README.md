@@ -11,7 +11,7 @@ project's AI setup is (roles, rules, skills, the destructive-command guard, work
 | Codex CLI | [`codex/`](codex/README.md) | `codex` | skeleton: target list, slots |
 | Mixdog (Desktop app) | [`mixdog/`](mixdog/README.md) | `mixdog` | skeleton: target list, slots |
 
-`BOOTSTRAP.md` step 0 routes the user to one adapter. Every adapter must follow this file. When this file and an
+`setup.py --harness` routes the user to one adapter. Every adapter must follow this file. When this file and an
 adapter disagree, this file wins; change it here first.
 
 Language: this contract and every rendered agent/rule text are English. Adapter READMEs are setup docs for the
@@ -268,7 +268,7 @@ python harness/<name>/install.py user --home <home> --values <file> [--git-bash 
   private copy only, never in the zip), then `--address` / `--answer-language`, then `DOC_LANGUAGE` from `--values`.
   It also writes the `escalation` role and the harness's user settings.
 - `--check` writes nothing; prints `same` / `differs` / `missing` per file and `check OK: every file matches`
-  or `check FAIL: ...`; exit 0 only when all match. BOOTSTRAP 9.1 runs it.
+  or `check FAIL: ...`; exit 0 only when all match. `setup.py --verify` runs it.
 
 What `project` must produce (the adapter README lists the exact paths, "설치되는 파일"). A harness whose agents
 or skills live outside the project (machine-wide) may install items 1-6 through a generated setup prompt that its
@@ -296,7 +296,7 @@ The adapter owns these files. `BOOTSTRAP.md` owns `DOCS/`, `.gitignore`, `.gitat
 
 Each adapter README has these sections (Korean): 처음부터 (zero state to signed-in harness), 준비물, 사용자 층,
 설치되는 파일, 역할과 모델, 로그인, MCP (incl. agent-audio and optional ElevenLabs), MCP 다시 붙이기, LSP, 엔진 문서 용어
-(§5.2), 가드, 확인 (the harness part of BOOTSTRAP 9.1/9.2), 알려진 차이 (features the harness lacks and the fallback used).
+(§5.2), 가드, 확인 (the harness part of the checks), 알려진 차이 (features the harness lacks and the fallback used).
 
 ## 8. Destructive-command guard
 
@@ -362,12 +362,12 @@ python tools/make_release_zip.py [--root <kit dir>] [--out-dir <dir>] [--date YY
 | `--dry-run` | List what would be packed and excluded; write no zip |
 | `--strict-links` | A broken link in the entry docs is an error (exit 1) |
 
-- Output: `GameDevHub-<YYYYMMDD>.zip` with one top folder `GameDevHub/`.
+- Output: `GameDevKit-<YYYYMMDD>.zip` with one top folder `GameDevKit/`.
 - Excluded folders: `.git/`, `_work/`, `personal/` (the owner's values; the neutral user preferences are
   `core/rules/user.md`), caches (`__pycache__`, `.pytest_cache`,
-  `.mypy_cache`, `.ruff_cache`), virtual environments (`.venv`, `venv`), `node_modules`. `examples/sample-project/README.md` is packed
-  (user decision 167, 2026-11-10); it holds only project-relative paths and no private data.
-- Excluded files: `*.pyc`, `.env`, `.env.*`, `*.local.*`, `agent.db*`, OS junk, earlier `GameDevHub-*.zip`, every glob
+  `.mypy_cache`, `.ruff_cache`), virtual environments (`.venv`, `venv`), `node_modules`. `examples/sample-project/README.md` is packed;
+  it holds only project-relative paths and no private data.
+- Excluded files: `*.pyc`, `.env`, `.env.*`, `*.local.*`, `agent.db*`, OS junk, earlier `GameDevKit-*.zip`, every glob
   in `tools/release-exclude` (one per line, `#` comments), and anything that looks secret by name (`*.pem`, `*.key`,
   `id_rsa*`, `credentials*.json`, ...) or by content (provider token shapes, private-key headers; text files up to 1 MB).
   The excluded list is printed at the end.
@@ -383,10 +383,10 @@ python tools/make_release_zip.py --dry-run --strict-links
 ## 11. Checks every adapter must keep green
 
 1. Core and engine neutrality: `LC_ALL=C.UTF-8 grep -rnP '\.omp|(?<![A-Za-z0-9_-])omp(?![A-Za-z0-9_])|skill://|rule://|agent://|TTSR|ttsr|thinking-level|autoloadSkills|modelRoles' core engines`
-   prints nothing (`docs/lessons.md` is kit history and lives outside `core/`). Use the lookarounds, not `\b`:
+   prints nothing. Use the lookarounds, not `\b`:
    with a UTF-8 locale `\b` sees no boundary in `omp는`, so Korean particles hide hits.
 2. `python harness/<name>/install.py project ... --check` after a fresh install: `check OK`.
 3. The guard implementation passes every case of `core/guards/destructive.spec.json`.
 4. `PLACEHOLDERS.md` §6 check: no name used but not defined.
-5. omp: rendering the three engines with all sections on and all off gives the same files as before the
-   restructure except the differences listed in `CHANGELOG.md`.
+5. omp: rendering the three engines with all sections on and all off gives the same files as before the change
+   under review, except for intended differences.

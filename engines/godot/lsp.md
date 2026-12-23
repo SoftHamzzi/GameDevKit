@@ -16,7 +16,7 @@
 `python godot_lsp_bridge.py --port 6005 --root <Godot 프로젝트 폴더>`
 
 1. `127.0.0.1:6005`에 연결한다. 실패하면 stderr에 "Is the Godot editor open on this project? Only the Lead starts it."를
-   쓰고 exit 1. LSP 클라이언트는 서버를 쓸 수 없는 것으로 본다(에디터를 대신 띄우지 않는다: 수명 주기는 Lead 몫, 교훈 L21).
+   쓰고 exit 1. LSP 클라이언트는 서버를 쓸 수 없는 것으로 본다(에디터를 대신 띄우지 않는다: 수명 주기는 Lead 몫).
 2. LSP 클라이언트가 보낸 첫 메시지(`initialize`)의 `rootUri`, `rootPath`, `workspaceFolders`를 `--root` 폴더로 바꾼다. 이유: AI 도구의 작업
    폴더는 저장소 루트인데 Godot은 자기 프로젝트 폴더만 다룬다(다른 루트면 경고하고 잘 동작하지 않을 수 있다, 미확인).
 3. 그 뒤로는 바이트를 양쪽으로 그대로 복사한다. 에디터가 닫히면 다리도 끝난다.
@@ -43,7 +43,7 @@
 ```
 
 - `{{LSP_EXE}}`: Python 3.11+의 **실제 실행 파일 절대 경로**. WinGet이나 Microsoft Store의 `python.exe` 링크는 Tern
-  PowerShell에서 실패할 수 있다(교훈 L15). 확인: `"{{LSP_EXE}}" --version` → `Python 3.11.x` 이상.
+  PowerShell에서 실패할 수 있다. 확인: `"{{LSP_EXE}}" --version` → `Python 3.11.x` 이상.
 - `--root`의 상대 경로는 AI 도구의 작업 폴더(저장소 루트) 기준으로 풀린다.
 - `rootMarkers`: 하네스가 이 서버를 켤지 정할 때 보는 파일(미확인: 작업 폴더에서만 찾는지, 하위 폴더 경로를 받는지.
   안 켜지면 `["project.godot"]`이나 하네스 폴더 이름으로 바꿔 본다).

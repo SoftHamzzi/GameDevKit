@@ -42,7 +42,7 @@ Unity(유니티)는 Unity Technologies의 게임 엔진이다. 이 키트의 Uni
 - **사람 멈춤(UAC)**: AI가 Hub CLI(`"Unity Hub.exe" -- --headless install ...`)나 `unity install`로 설치해도, 내려받기가 끝나고 `C:/Program Files/Unity/Hub/Editor/`에
   설치를 시작하는 순간 Windows UAC 창이 뜬다(게시자 Unity Technologies). 약 2분 안에 사람이 「예」를 눌러야 한다. 시간이 지나면 Hub 로그(`%APPDATA%/UnityHub/logs/info-log.json`)에
   `Error: 1223 - 사용자가 작업을 취소했습니다`, CLI 출력에 `failed to install. Error given: Validation Failed`가 나오고 **Hub가 내려받은 파일을 지운다**
-  (2026-11-10 SampleUnityProject 설치에서 확인). 그래서 AI는 먼저 `unity install <판> -c <changeset> -m <모듈> --accept-eula --download-only`로 받아 두고,
+  (2026-11-10 실제 프로젝트에서 확인). 그래서 AI는 먼저 `unity install <판> -c <changeset> -m <모듈> --accept-eula --download-only`로 받아 두고,
   사람이 PC 앞에 있다고 말한 뒤에 실제 설치를 시작한다(`unity install <판> -c <changeset> --accept-eula --resume`).
   CLI 1.0.0-beta.17에서 이 실제 설치는 **에디터만** 넣고 모듈은 건너뛰었다(결과 `completedUids`에 에디터 하나). 그러면 이어서
   `unity install-modules --editor-version <판> -m <모듈> --accept-eula`를 돌린다(UAC 한 번 더). 확인: `unity editors -i --long`의 modules 칸.
@@ -147,7 +147,7 @@ Unity Technologies가 AI 도구용으로 내는 스킬이다(`unity-cli`, `unity
 | Claude Code | `claude-code` | 프로젝트 `.claude/skills/` | 새 세션 `/skills`에 `unity-cli` |
 | Codex CLI | `codex` | 프로젝트 `.agents/skills/` | 새 세션 `/skills`에 `unity-cli` |
 | omp | `omp` | 프로젝트 `.omp/skills/` | 새 세션 `read skill://unity-cli` |
-| Mixdog | `mixdog` | **사용자 폴더** `~/.GameDevHub/unity-official-skills/skills/`(옆에 `plugin.json`). Mixdog는 추가 스킬을 플러그인으로만 읽기 때문이다. 이어서 Mixdog에 `add_plugin`, `set_extension_scope`로 이 프로젝트에만 켠다 | `status skills`에 `unity-cli` |
+| Mixdog | `mixdog` | **사용자 폴더** `~/.GameDevKit/unity-official-skills/skills/`(옆에 `plugin.json`). Mixdog는 추가 스킬을 플러그인으로만 읽기 때문이다. 이어서 Mixdog에 `add_plugin`, `set_extension_scope`로 이 프로젝트에만 켠다 | `status skills`에 `unity-cli` |
 
 - 확인 방법: 같은 명령 끝에 `--verify`를 붙이면 `official-skills OK (N skills, commit fb5e63e2f3, ...)`가 나온다. 그리고 위 표의 「도구 안에서 확인」.
   둘 다 맞아야 「통과」다. 확인 기록: [`engines/unity/official-skills.md`](../../engines/unity/official-skills.md) 6절.
@@ -169,5 +169,5 @@ Unity Technologies가 AI 도구용으로 내는 스킬이다(`unity-cli`, `unity
 | Unity 6.3 LTS가 현재 권장 LTS | 키트 어댑터(2026-11-08 작성) | 이번에 `미확인` |
 | 라이선스 메뉴 이름과 무료 조건, 에디터 용량, CoplayDev 설치 | | `미확인` |
 | Unity 공식 스킬 저장소, 라이선스, 고정 커밋 `fb5e63e2f3`, 설치 명령(플러그인, `npx skills`) | https://github.com/Unity-Technologies/unity-agent-plugin , https://github.com/Unity-Technologies/skills (2026-11-10 읽음) | 문서 확인. GitHub API는 403이라 커밋은 피드로 읽음 |
-| 설치기 `install_official_skills.py`(받기, 복사, 표시 파일, 프로젝트 `.gitignore`) | `engines/unity/tools/test_install_official_skills.py` 시험 10개(네트워크 없이 가짜 zip), 실제 설치(SampleUnityProject, omp, 2026-11-10) | 시험 통과. omp는 실제 다운로드와 스킬 목록까지 확인(`engines/unity/official-skills.md` 6절). Claude Code, Codex, Mixdog가 스킬을 읽는지는 `미확인` |
+| 설치기 `install_official_skills.py`(받기, 복사, 표시 파일, 프로젝트 `.gitignore`) | `engines/unity/tools/test_install_official_skills.py` 시험 10개(네트워크 없이 가짜 zip), 실제 설치(실제 프로젝트, omp, 2026-11-10) | 시험 통과. omp는 실제 다운로드와 스킬 목록까지 확인(`engines/unity/official-skills.md` 6절). Claude Code, Codex, Mixdog가 스킬을 읽는지는 `미확인` |
 | Claude Code 마켓에서 커밋 고정, `npx skills add`의 버전 고정 | | `미확인` |

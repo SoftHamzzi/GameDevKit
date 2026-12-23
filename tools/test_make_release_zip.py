@@ -47,19 +47,19 @@ class ReleaseZipTest(unittest.TestCase):
         return code, buf.getvalue()
 
     def names(self):
-        with zipfile.ZipFile(self.out / "GameDevHub-20261110.zip") as z:
+        with zipfile.ZipFile(self.out / "GameDevKit-20261110.zip") as z:
             return set(z.namelist())
 
     def test_default_build(self):
         code, out = self.run_tool()
         self.assertEqual(code, 0)
         names = self.names()
-        self.assertTrue(all(n.startswith("GameDevHub/") for n in names))
+        self.assertTrue(all(n.startswith("GameDevKit/") for n in names))
         for keep in ["BOOTSTRAP.md", "README.md", "core/a.md", "docs/install/README.md", "examples/kit-values/v.json", "examples/sample-project/README.mdf.md", "doc.md"]:
-            self.assertIn("GameDevHub/" + keep, names)
+            self.assertIn("GameDevKit/" + keep, names)
         for drop in [".git/HEAD", "_work/plan.md", "personal/USER.md", "tools/__pycache__/a.pyc",
                      ".env", "x.local.json", "key.pem", "leak.md", "notes-1.txt"]:
-            self.assertNotIn("GameDevHub/" + drop, names)
+            self.assertNotIn("GameDevKit/" + drop, names)
         self.assertIn(f"files: {len(names)}", out)
         for listed in [".git/", "_work/", "personal/", "leak.md", "key.pem"]:
             self.assertIn(listed, out)

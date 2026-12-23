@@ -103,7 +103,7 @@ LLVM 최소 18.1.8 / 권장 20.1.8, VS 2026은 .NET 10.0.
 ## 4. 프로젝트 만들기 (사람이 한다)
 
 엔진 프로젝트는 **사람이** 만든다. 시점은 BOOTSTRAP **0.2 「엔진 프로젝트」 멈춤**(프로젝트에 키트를 설치하는 4단계 **전**)이다. AI가 이 멈춤에서
-「Unreal 프로젝트를 만들어 주세요」라고 말하면 다음을 한다([`BOOTSTRAP.md`](../../BOOTSTRAP.md) 0.2 표). Lead(AI)는 에디터를 시작하지 않는다.
+「Unreal 프로젝트를 만들어 주세요」라고 말하면 다음을 한다([`BOOTSTRAP.md`](../../BOOTSTRAP.md) 0절). Lead(AI)는 에디터를 시작하지 않는다.
 
 - 누가: **사람**(에디터의 새 프로젝트 마법사)
 - 할 일: Epic Games Launcher → 「Unreal Engine」 → 5.8 엔진 「실행(Launch)」 → 프로젝트 브라우저에서 「게임」 → 「빈 프로젝트」 → **프로젝트 기본값에서
@@ -161,7 +161,7 @@ Epic이 낸 「에디터를 MCP로 조종하는 방법」 스킬 묶음이다(MI
 | UE 5.8 ↔ VS 2022 17.14+ / VS 2026 18.0+, MSVC·SDK 최소 | UE 5.8 문서(위 주소) 2026-11-10 | 문서 확인 |
 | 필요한 VS 작업 부하와 구성 요소 | 같은 문서 | 문서 확인. 이 PC에서 설치해 보지 않음 |
 | 하드웨어 권장 | UE 5.8 하드웨어 문서 | 문서 확인 |
-| MCP 플러그인 위치·포트 8000·플래그 | `engines/unreal/mcp.md`(UE 5.8 설치 폴더, 예시 프로젝트에서 실사용) | 키트가 직접 확인(2026-11-08) |
+| MCP 플러그인 위치·포트 8000·플래그 | `engines/unreal/mcp.md`(UE 5.8 설치 폴더, 실제 프로젝트에서 사용) | 키트가 직접 확인(2026-11-08) |
 | Epic 런처 winget ID | winstall.app 2026-11-10 | 목록 확인 |
 | 런처 버튼 이름, 엔진 설치 용량, VS 워크로드 ID | | `미확인` |
 | Epic Claude Code 플러그인(MIT, 설치 명령, 훅의 bash 요구, `.mcp.json` 없음) | https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin README (2026-11-10 읽음) | 문서 확인. 설치해 보지 않음 `미확인` |

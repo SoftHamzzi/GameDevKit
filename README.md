@@ -1,85 +1,105 @@
-# GameDevHub
+<div align="center">
+
+<img src="docs/icon.png" width="112" alt="GameDevKit icon: a white toolbox on green">
+
+# GameDevKit
+
+**Set up a game project so that AI agents can work on it and you keep the decisions.**
+
+It adds agent roles, rules, a plan-to-QA workflow and document templates to an Unreal, Unity or Godot project you already have.
+
+**English** · [한국어](README.ko.md)
+
+[Install](#install) · [With the two hubs](#gamedevhub-and-gameassethub) · [Engines and AI tools](#engines-and-ai-tools) · [Safeguards](#safeguards) · [Folders](#folders) · [Changes](CHANGELOG.md)
 
 [![AGPL-3.0 License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/downloads/)
-**English** · [한국어](README.ko.md)
 
-Set up a game project for AI-assisted development without handing the AI control of your design, editor, or release. GameDevHub installs scoped agent roles, a plan-to-QA workflow, and local tools in your existing game repository.
+</div>
 
-```mermaid
-flowchart LR
-    Hub[GameDevHub] --> Flow[Workflow and agent roles]
-    Hub --> Guard[Architecture and hygiene guards]
-    Hub --> Asset[GameAssetHub MCP]
-    Hub --> Map[ProjectMap dashboard]
-```
+## Install
 
-## Visual Overview
+You need **Python 3.11 or later**, **Git**, and a game project already created in your engine.
 
-**ProjectMap** reads your repository to show source dependencies, design and plan progress, and which roles can use which tools.
+### Ask your AI agent
 
-| Source architecture | Agent roles and permissions |
-| --- | --- |
-| ![ProjectMap dashboard with project metrics and an interactive source dependency graph](docs/screenshots/project-map-overview.png) | ![ProjectMap organization chart and the selected agent's permissions](docs/screenshots/project-map-agents.png) |
-
-**GameAssetHub** is included in the default setup. Inspect assets and hand saved reviews to your AI agent from the local studio.
-
-| 3D studio | Audio waveform |
-| --- | --- |
-| ![Lantern in a shaded quad-style wireframe with asset folders and model details](docs/screenshots/assethub-studio.png) | ![Audio playback with a waveform, seek bar, and loop controls](docs/screenshots/assethub-audio.png) |
-| **Image sketch and crop** | **One-click AI delivery and MCP** |
-| ![Annotated character concept in the image sketch studio](docs/screenshots/assethub-sketch.png) | ![Queued reviews, a live AI target, and MCP client setup](docs/screenshots/assethub-ai-delivery.png) |
-
-## Quick Start
-
-### Option 1 (Recommended): Ask your AI agent
+Paste this in the game project's folder:
 
 ```text
-Clone https://github.com/SoftHamzzi/GameDevHub.git, read its BOOTSTRAP.md, and set up this game project with GameDevHub (workflow, GameAssetHub MCP, and ProjectMap). Ask me only for choices you cannot auto-detect.
+Clone https://github.com/SoftHamzzi/GameDevKit.git outside this project, read its BOOTSTRAP.md, and set up this game project with GameDevKit (workflow, GameAssetHub MCP, and the GameDevHub dashboard). Ask me only for choices you cannot detect.
 ```
 
-### Option 2: Run it from the terminal
-
-Install **Python 3.11+** and **Git**. Create the game in your engine first and run the following from the GameDevHub checkout:
+### Or run it yourself
 
 ```sh
+git clone https://github.com/SoftHamzzi/GameDevKit.git
+cd GameDevKit
 python setup.py --project "/path/to/game" --harness omp
 ```
 
+On Windows, `bootstrap.ps1` finds Python for you and takes the same options:
+
 ```powershell
-.\bootstrap.ps1 --project 'C:/Projects/ExampleGame' --engine unreal --harness claude-code
+.\bootstrap.ps1 --project "C:/Projects/ExampleGame" --engine unreal --harness claude-code
 ```
 
-Omit `--engine` to detect it or run `python setup.py` for the interactive wizard. The setup enables [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) and [ProjectMap](tools/project_map/README.md) by default. Use `--skip-asset-hub-clone` to render offline, and `--verify` with the same options to check without writing. For AI-led setup, direct your agent to [BOOTSTRAP.md](BOOTSTRAP.md). Start a new engine project with the [Unreal day-one checklist](docs/ue-day1-checklist.md).
+`--harness` is the AI tool you use: `omp`, `claude-code`, `codex` or `mixdog`. The engine is detected when you leave out `--engine`. `python setup.py` without options asks its questions one by one.
 
-## Engines and harnesses
+| Option | What it does |
+| --- | --- |
+| `--verify` | With the same options as before, compares the files and writes nothing |
+| `--offline` | Writes the configuration without using the network |
+| `--asset-hub-dir`, `--dashboard-dir` | Uses a GameAssetHub or GameDevHub folder you already have |
+| `--no-install-asset-hub`, `--no-install-dashboard` | Leaves that tool out |
+| `--values` | Reads your own names and paths from a JSON file, see [PLACEHOLDERS.md](PLACEHOLDERS.md) |
 
-| Engines | Supported harnesses |
+Setup stops before writing if a file it would create already exists with other contents. At the end it prints the command that opens the dashboard. [BOOTSTRAP.md](BOOTSTRAP.md) has every step, and [installation references](docs/install/README.md) cover the engines, Blender and audio. Starting a new Unreal project? Use the [day-one checklist](docs/ue-day1-checklist.md).
+
+## GameDevHub and GameAssetHub
+
+The kit writes files into your project. The two hubs are separate programs you look at while you work. Each also runs without the kit.
+
+| | What it is for | What the kit does with it |
+| --- | --- | --- |
+| [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | A dashboard of your project: open questions, failed checks, plans, agent roles | Fetches the latest release and writes `gamedevhub.json`, so it finds your folders |
+| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | Fetches the latest release and connects it to your AI tool through MCP |
+
+Both are placed in `.hub/vendor/`, which Git ignores. Running setup again moves them to a newer release.
+
+This installer used to be part of the GameDevHub repository. If you set up a project with it then, see [what to remove by hand](BOOTSTRAP.md#1-choose-what-to-install).
+
+## Engines and AI tools
+
+| Engines | AI tools |
 | --- | --- |
 | [Unreal Engine](engines/unreal/adapter.md) · C++ and editor Python | [omp](harness/omp/README.md) · [Claude Code](harness/claude-code/README.md) |
 | [Unity](engines/unity/adapter.md) · C# | [Codex](harness/codex/README.md) · [Mixdog](harness/mixdog/README.md) |
 | [Godot](engines/godot/adapter.md) · GDScript and C# guidance | All four work with all three engines |
 
-omp and Claude Code get project MCP registration. Codex and Mixdog get explicit Lead-only setup snippets because their project/session-level MCP controls are not subagent isolation boundaries. See [permission details](BOOTSTRAP.md#4-connect-live-tools).
+omp and Claude Code get the MCP registration in the project. Codex and Mixdog get a separate snippet for the main agent only, because their settings cannot keep an MCP server away from subagents. See [permission details](BOOTSTRAP.md#4-connect-live-tools).
 
-## Key safeguards
+The agent files are in English. Most of the guides in `core/`, `engines/` and `docs/install/` are in Korean.
 
-- **Humans own decisions.** Keep design approval, editor lifecycle, and release actions with the Lead. Plans define what QA can verify and what still needs a human.
-- **Least privilege.** Use explicit role tool lists and server allowlists where enforceable. One `heavy-worker` handles complex engine and non-engine work. Don't delegate from a session whose MCP grants carry into child agents.
-- **Check expensive mistakes early.** Gate broad include growth, friend sprawl, unregistered runtime asset paths, and numbered Content folders. Use `-AgentMode` only in an isolated Unreal generator copy.
-- **Keep operations local.** The ProjectMap server binds to loopback. Bootstrap does not start an editor, change global harness settings, stage changes, or commit. Review generated files before sharing them, particularly machine-local configs.
+## Safeguards
 
-## Directory map
+- **You decide.** Design approval, starting and closing the editor, and release stay with you and the main agent. Plans separate what QA can check from what a person must look at.
+- **Limited permissions.** Each role lists its own tools and servers where the AI tool can enforce that. Do not delegate from a session whose MCP access passes on to subagents.
+- **Early checks.** Scripts look for growing includes, new `friend` declarations, unregistered runtime asset paths and numbered Content folders. Use `-AgentMode` only in an isolated copy of an Unreal generator.
+- **Local.** The dashboard and the asset hub run on your computer. Setup does not start an editor, change global settings of your AI tool, stage files or commit. Look through the generated files before you share them, above all the ones with paths of your computer.
 
-| Path | What's inside |
+## Folders
+
+| Path | What is inside |
 | --- | --- |
 | [`core/`](core/) | Workflows, skills, rules, roles, art/audio guidance, destructive-command guard |
 | [`engines/`](engines/) | Engine adapters, code constraints, and tooling |
 | [`harness/`](harness/) | Four installers and harness-specific configuration |
 | [`templates/project/`](templates/project/) | Project rules, status, design, plan, and art templates |
-| [`tools/`](tools/) | Renderer, architecture and hygiene checks, ProjectMap, and tests |
+| [`tools/`](tools/) | Renderer, architecture and hygiene checks, and tests |
 | [`docs/`](docs/) | Installation guidance and workflow safeguards |
 | [`examples/`](examples/) | Editable values and a small fictional project example |
+
+[Verification](docs/verification.md) lists the kit's own tests.
 
 ## License
 

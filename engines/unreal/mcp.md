@@ -14,10 +14,10 @@ Epic이 엔진에 넣어 주는 공식 플러그인이고 **Experimental**이다
 | 명령줄 `-ModelContextProtocolStartServer`가 설정보다 우선해 서버를 켠다. 포트는 `-ModelContextProtocolPort=<n>` | `ModelContextProtocolSettings.cpp:20,34` |
 | 커맨들릿에서는 자동 시작을 건너뛴다(명령줄 플래그로만 켜짐) | 같은 파일 :53-56 |
 | `bEnableToolSearch=true`면 `tools/list`에 메타 도구 셋만 보인다: `list_toolsets`, `describe_toolset`, `call_tool` | 같은 헤더 주석, 실제 연결에서 확인 |
-| 도구 호출은 게임 스레드에서 **한 번에 하나씩** 실행된다. 겹쳐 보내지 않는다 | 예시 프로젝트에서 `DOCS/art/VFX_Niagara_파이프라인.md` §7.1(Epic 문서 인용), QA 경험(M4a 계획 :284) |
-| 에디터를 닫거나 다시 빌드하면 MCP 세션이 끊긴다. 배경 에이전트는 다시 연결하지 못한다. Lead가 에디터가 뜬 뒤 첫 호출(`list_toolsets`)을 한다. 다시 붙는 방식은 하네스마다 다르다 | 교훈 L21, 하네스 README 「MCP 다시 붙이기」, 하네스 슬롯 `HARNESS_MCP_AFTER_RESTART` |
+| 도구 호출은 게임 스레드에서 **한 번에 하나씩** 실행된다. 겹쳐 보내지 않는다 | Epic 문서, QA 경험 |
+| 에디터를 닫거나 다시 빌드하면 MCP 세션이 끊긴다. 배경 에이전트는 다시 연결하지 못한다. Lead가 에디터가 뜬 뒤 첫 호출(`list_toolsets`)을 한다. 다시 붙는 방식은 하네스마다 다르다 | 실제 연결에서 확인, 하네스 README 「MCP 다시 붙이기」, 하네스 슬롯 `HARNESS_MCP_AFTER_RESTART` |
 
-교훈 L22: 예시 프로젝트에서 처음에 프로젝트 설정에서 `bAutoStartServer`를 켜 두었는데, 헤드리스 커맨들릿·시험 실행이 사람별
+처음에 프로젝트 설정에서 `bAutoStartServer`를 켜 두었는데, 헤드리스 커맨들릿·시험 실행이 사람별
 설정 파일을 `bAutoStartServer` 없이 다시 써서 다음 시작에 서버가 뜨지 않았다. 그래서 `rebuild_editor.ps1`은 늘
 `-ModelContextProtocolStartServer`를 붙인다. 손으로 에디터를 켤 때도 이 플래그를 붙이는 바로가기를 쓴다.
 
@@ -80,7 +80,7 @@ call_tool {
 모드는 뷰포트 안 모드로 바뀐다. 여러 플레이어는 `testing.md` §4.
 
 `LiveCodingToolset`도 엔진 폴더에 있다. Live Coding 컴파일을 MCP로 부를 수 있는지는 `미확인`이다. 쓰더라도 빌드는
-Lead 몫이라는 규칙(교훈 L21)은 그대로다.
+Lead 몫이라는 규칙은 그대로다.
 
 ## 5. 확인 절차 (설치 9단계, 버전이 바뀔 때마다)
 
@@ -88,7 +88,7 @@ Lead 몫이라는 규칙(교훈 L21)은 그대로다.
    `ConfigSettingsToolset.ConfigSettingsToolset`, `SlateInspectorToolset.SlateInspectorToolset`이 있어야 한다.
 2. `call_tool EditorToolset.EditorAppToolset IsPIERunning {}` → `false`류 응답.
 3. 이름이 다르면 이 문서 §4와 `agent-blocks.md` `ENGINE_BLOCK_QA`, `qa-quirks.md`의 이름을 새 이름으로 고친다
-   (프로젝트 쪽 설치된 `ue-qa` 에이전트 파일도). 키트 쪽 수정은 `예시 프로젝트에서`처럼 예시 프로젝트 경험이 쌓일 때 한다.
+   (프로젝트 쪽 설치된 `ue-qa` 에이전트 파일도).
 
 ## 6. 도구를 늘리기 (필요할 때만)
 
@@ -101,7 +101,7 @@ Lead 몫이라는 규칙(교훈 L21)은 그대로다.
 
 ## 7. 하지 않는 것
 
-- 하위 에이전트가 MCP를 다시 연결하거나 에디터를 시작하는 것(교훈 L21). 세션이 끊기면 멈추고 보고한다.
+- 하위 에이전트가 MCP를 다시 연결하거나 에디터를 시작하는 것. 세션이 끊기면 멈추고 보고한다.
 - 호출을 겹쳐 보내는 것(병렬 `call_tool`). 한 에디터를 쓰는 에이전트는 한 번에 하나다.
 - 에이전트 파일의 도구 목록으로 MCP를 에이전트별로 막을 수 있다고 믿는 것. MCP 도구는 항상 붙는다
-  (하네스 제한 기록). 그래서 "어떤 호출을 해도 되나"는 에이전트 블록 문장으로 정한다.
+  그래서 "어떤 호출을 해도 되나"는 에이전트 블록 문장으로 정한다.

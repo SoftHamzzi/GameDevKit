@@ -1,7 +1,7 @@
 {
-  "schema": "GameDevHub.inventory/1",
+  "schema": "GameDevKit.inventory/1",
   "asset": "<Asset>",
-  "note": "복사해서 쓰는 템플릿: DOCS/art/3D/inventory/<Asset>.inventory.json. 필드 뜻은 GameDevHub core/art/detail-inventory.md §3, 13 카테고리는 DOCS/art/3D/README.md §3. 채운 뒤 python <tools>/check_inventory.py --lint <복사본> --tokens <style_tokens.py> 로 서식 검사(이 템플릿 자체는 자리표시자라 lint에 실패한다). priority/confidence 값은 검사기가 한국어 낱말 그대로 비교한다. 쓰지 않는 spec 종류는 지운다.",
+  "note": "복사해서 쓰는 템플릿: DOCS/art/3D/inventory/<Asset>.inventory.json. 필드 뜻은 GameDevKit core/art/detail-inventory.md §3, 13 카테고리는 DOCS/art/3D/README.md §3. 채운 뒤 python <tools>/check_inventory.py --lint <복사본> --tokens <style_tokens.py> 로 서식 검사(이 템플릿 자체는 자리표시자라 lint에 실패한다). priority/confidence 값은 검사기가 한국어 낱말 그대로 비교한다. 쓰지 않는 spec 종류는 지운다.",
   "reference": {
     "images": ["<승인된 레퍼런스 시트 경로>"],
     "closeups": [],

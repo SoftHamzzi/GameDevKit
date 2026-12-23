@@ -1,4 +1,4 @@
-# GameDevHub bootstrap. Arguments are forwarded unchanged to setup.py.
+# GameDevKit bootstrap. Arguments are forwarded unchanged to setup.py.
 $ErrorActionPreference = 'Stop'
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {

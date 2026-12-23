@@ -20,10 +20,10 @@
 
 | 항목 | 상태 | 이유와 대신 하는 일 |
 |---|---|---|
-| `{{ENGINE_MCP_BLOCK}}`, `{{ENGINE_ROOT_MCP_JSON}}` | 빈 블록(기본) | 공식 Godot MCP가 없다. 커뮤니티 서버는 명령줄을 감쌀 뿐이고 에디터를 띄울 수 있어 Lead 전용 수명 주기(교훈 L21)를 깬다. 대신 `tools/*.py`. 자세히 `mcp.md` |
+| `{{ENGINE_MCP_BLOCK}}`, `{{ENGINE_ROOT_MCP_JSON}}` | 빈 블록(기본) | 공식 Godot MCP가 없다. 커뮤니티 서버는 명령줄을 감쌀 뿐이고 에디터를 띄울 수 있어 Lead 전용 수명 주기를 깬다. 대신 `tools/*.py`. 자세히 `mcp.md` |
 | `{{EDITOR_TARGET}}` | `해당 없음` | Godot은 에디터를 빌드하지 않는다(배포된 실행 파일을 쓴다). C#도 솔루션 빌드이지 에디터 대상이 아니다 |
 | F7 `qa-quirks.md`의 함정 목록 | 「기록 없음」 | 실제 QA를 아직 안 돌렸다. 기록 방법만 있다 |
-| F11 규칙 파일의 「반복 빌드 실수」 | 빈 절 + 기록 규칙 | 교훈 L23의 목록은 실제 실수에서만 생긴다. 지어내지 않는다 |
+| F11 규칙 파일의 「반복 빌드 실수」 | 빈 절 + 기록 규칙 | 이 목록은 실제 실수에서만 생긴다. 지어내지 않는다 |
 | C# 언어 서버 | 기본 없음 | Godot 에디터 LSP는 GDScript 전용. C#은 선택 사항(`lsp.md` §5) |
 
 ## 한눈에 보기
@@ -35,7 +35,7 @@
 | 문법 검사 | `godot_check.py` = `--check-only --script` | 하위 에이전트가 돌려도 되는 "컴파일 확인" | `build.md` §3 |
 | 시험 | gdUnit4, 헤드리스, JUnit XML → `run_tests.py`가 판정 | 종료 코드가 구분되고 C#도 같은 틀 | `testing.md` |
 | MCP | 없음(선택: 커뮤니티 서버) | 공식 없음, 명령줄이 더 안전 | `mcp.md` |
-| 수명 주기 | 에디터 열기·닫기·새로 고침·내보내기·LSP 재시작은 Lead만 | 교훈 L21 + `.godot/` 캐시 경합 | `editor-lifecycle.md` |
+| 수명 주기 | 에디터 열기·닫기·새로 고침·내보내기·LSP 재시작은 Lead만 | 에디터 수명은 한 사람(Lead)이 맡는다 + `.godot/` 캐시 경합 | `editor-lifecycle.md` |
 | 다인 플레이 | `run_instances.py`(서버 1 + 클라이언트 N−1, 창 바둑판) | 에디터의 Customize Run Instances를 명령줄로 | `testing.md` §5 |
 | 가져오기 | glTF 2.0(`.glb`), 1 단위 = 1 m, Y 위, 모델 앞 = +Z | Godot 권장 형식 | `import.md`, `blender-export.md` |
 | 데이터 | `class_name X extends Resource` + `.tres` | 텍스트라 diff·병합 가능, 서버·클라이언트 같은 파일 | `data-driven.md` |
@@ -123,7 +123,7 @@
 | `{{TEXT_LITERAL_REGEX}}` | `"[^"\n]*—[^"\n]*"\|\x27[^\x27\n]*—[^\x27\n]*\x27\|,[^,"\n]*—` (표 안이라 `\|`; 실제 값은 `text-regex.md`) | `text-regex.md` |
 | `{{GAME_TEXT_GLOBS}}` | `"{{GODOT_PROJECT_DIR}}/**/*.gd", "{{GODOT_PROJECT_DIR}}/**/*.cs", "{{GODOT_PROJECT_DIR}}/**/*.tscn", "{{GODOT_PROJECT_DIR}}/**/*.tres", "{{GODOT_PROJECT_DIR}}/locale/**/*.csv", "{{GODOT_PROJECT_DIR}}/locale/**/*.po"` | `text-regex.md` §2 |
 | `{{ENGINE_MCP_URL}}` | `해당 없음`(기본). 선택 서버를 켜면 `npx -y @coding-solo/godot-mcp` | `mcp.md` |
-| `{{LSP_EXE}}` | Python 3.11+ 실행 파일 절대 경로(다리 스크립트를 돌린다). 예 `python`. 확인: `"{{LSP_EXE}}" --version` → `Python 3.11.x` 이상 | `lsp.md`. WinGet 링크 금지(교훈 L15) |
+| `{{LSP_EXE}}` | Python 3.11+ 실행 파일 절대 경로(다리 스크립트를 돌린다). 예 `python`. 확인: `"{{LSP_EXE}}" --version` → `Python 3.11.x` 이상 | `lsp.md`. WinGet 링크 금지 |
 | `{{EDITOR_TARGET}}` | `해당 없음` | 빈 항목 표 |
 | `{{ENGINE_TEST_FILTER}}` | `res://test` — 이 게임 시험만 두는 뿌리 폴더(`{{GODOT_PROJECT_DIR}}/test/`). 구역별 실행은 `--add res://test/<area>` | gdUnit4는 이름 접두사가 아니라 폴더로 고른다. 애드온 자체 시험(`addons/`)과 섞이지 않는다. `testing.md` §2 |
 | `{{PERF_TARGET}}` | 프로젝트 값(사용자 답). Godot 측정 방법: 게임 실행에 `--print-fps`(초당 한 번 FPS 출력), 에디터 디버거 Profiler·Monitors 탭, `Performance.get_monitor(Performance.TIME_FPS)`를 시나리오가 기록 | 엔진 폴더는 측정 방법만 |
@@ -132,7 +132,7 @@
 | `{{STATUS_CHECK_CMD}}` | `python "{{TOOLS_DIR}}/status_check.py"` (`--check` 없이) | `core/workflow/status-board.md` §4 |
 | `{{ENGINE_CODE_RULE}}` | `` `{{rule:godot-gdscript}}` `` | F11 |
 | `{{DATA_ASSET_KINDS}}` | `Resource (.tres) files` | `data-driven.md` |
-| `{{TASK_ISOLATION_ENABLED}}` | `false` — 병렬 작업은 파일 소유를 나눠서 한다. `.tscn`/`.tres`는 텍스트지만 `[ext_resource]` id와 `load_steps`가 얽혀 자동 병합이 자주 깨지고, 격리 사본마다 `.godot/` 캐시를 새로 만들어야 한다(교훈 L11; 텍스트라 격리가 될 수도 있다는 L11의 추정은 미확인으로 남김) | 렌더 때 `false`만 넣는다 |
+| `{{TASK_ISOLATION_ENABLED}}` | `false` — 병렬 작업은 파일 소유를 나눠서 한다. `.tscn`/`.tres`는 텍스트지만 `[ext_resource]` id와 `load_steps`가 얽혀 자동 병합이 자주 깨지고, 격리 사본마다 `.godot/` 캐시를 새로 만들어야 한다(텍스트라 격리가 될 수도 있다는 L11의 추정은 미확인으로 남김) | 렌더 때 `false`만 넣는다 |
 
 **두 언어를 섞을 때(GDScript + C#)**: `SOURCE_EXT` = `.gd,.cs`, `COMMENT_PREFIX` = `#`. BUG 회귀 시험은 **GDScript 시험(gdUnit4
 `.gd`)에만** 둔다. C# 파일에 단 `// BUG:` 태그는 `#`로 찾는 도구에 보이지 않아, `통과` 행이 태그 없음으로 `--check`에서 걸린다.
@@ -190,7 +190,7 @@ builds/
 .mono/
 mono_crash.*.json
 data_*/
-# GameDevHub Godot tools: test reports, instance logs, editor PID state
+# GameDevKit Godot tools: test reports, instance logs, editor PID state
 .qa/
 .godot-agent/
 <!-- ENGINE_GITIGNORE_BLOCK:END -->
@@ -289,7 +289,7 @@ python "{{TOOLS_DIR}}/godot/run_instances.py" --godot "{{GODOT_EXE}}" --project 
      (애드온 버전 불일치가 흔하다: `testing.md` §1). READY가 안 뜸 → Editor Settings > Network > Language Server
      에서 포트 6005와 "Enable" 확인(미확인 메뉴 이름).
 7. **MCP** (7단계): 기본 없음. `mcp.json`의 `{{ENGINE_MCP_BLOCK}}` 줄은 빈 블록이라 지워진다. agent-audio는 그대로
-   (교훈 L16: 엔진 MCP가 없다고 다른 서버까지 지우지 않는다).
+   (엔진 MCP가 없다고 다른 서버까지 지우지 않는다).
 8. **LSP** (7단계): `lsp.md` §3. 확인: 에디터가 열린 상태에서 LSP 상태 확인 → `godot-gdscript` 연결됨.
 9. **확인** (9단계):
    - `python "{{TOOLS_DIR}}/godot/godot_check.py" --godot "{{GODOT_EXE}}" --project "{{GODOT_PROJECT_DIR}}"` → 스크립트가 아직

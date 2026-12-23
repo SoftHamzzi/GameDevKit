@@ -52,7 +52,7 @@
 | `{{TEXT_LITERAL_REGEX}}` | `` TEXT\([^)]*—\|LOCTEXT\([^)]*—\|FText::FromString\([^)]*— `` (표 안이라 `\|`; 실제 값은 `text-regex.md` §1. `LOCTEXT\(`가 `NSLOCTEXT(`도 잡는다. 한계는 같은 문서 §2) | | 5 |
 | `{{GAME_TEXT_GLOBS}}` | `"{{UE_PROJECT_DIR}}/Source/**"`(따옴표 포함) | `"MyGame/Source/**"` | 5 |
 | `{{ENGINE_MCP_URL}}` | `http://127.0.0.1:8000/mcp`(플러그인 기본 포트 8000. 바꿨으면 그 포트) | | 7 |
-| `{{LSP_EXE}}` | clangd zip을 푼 곳의 `bin/clangd.exe` 절대 경로, 슬래시 `/`. WinGet 링크 금지(교훈 L15). 기계 경로 | `C:/Tools/clangd/clangd_23.1.0/bin/clangd.exe` | 7 |
+| `{{LSP_EXE}}` | clangd zip을 푼 곳의 `bin/clangd.exe` 절대 경로, 슬래시 `/`. WinGet 링크 금지. 기계 경로 | `C:/Tools/clangd/clangd_23.1.0/bin/clangd.exe` | 7 |
 | `{{MSVC_COMPAT_VERSION}}` | 설치된 MSVC `cl.exe` 버전의 앞 두 자리(`19.xx`). 확인: VS Developer 명령창에서 `cl` → 첫 줄 `Version 19.50.…` | `19.50` | 7 |
 | `{{VS_COMPILER}}` | UBT `-Compiler=` 값. 설치된 Visual Studio 주 버전 이름 | `VisualStudio2026` | 7 |
 | `{{ENGINE_TEST_FILTER}}` | 자동 시험 이름의 첫 마디 = 게임 모듈 이름(점 없음). 시험 이름은 `{{ENGINE_TEST_FILTER}}.<Area>.<Sub>.<Name>` | `MyGame` | 5 |
@@ -76,7 +76,7 @@
 ### ENGINE_MCP_BLOCK
 
 Unreal MCP는 하네스 MCP 설정이 아니라 루트 `.mcp.json`에 둔다(아래 `ENGINE_ROOT_MCP_JSON`). 그래서 빈 블록이다.
-이유: 예시 프로젝트에서 `.mcp.json`은 여러 AI 도구가 같이 읽는 공용 파일이었고,
+이유: `.mcp.json`은 여러 AI 도구가 같이 읽는 공용 파일이고,
 MCP 다시 붙이기 뒤 `unreal-mcp`는 루트 파일에서 온다. 두 곳에 쓰면 같은 이름의 서버가
 두 번 생긴다.
 
@@ -101,10 +101,9 @@ MCP 다시 붙이기 뒤 `unreal-mcp`는 루트 파일에서 온다. 두 곳에 
 ### LSP_BLOCK
 
 하네스 LSP 설정의 서버 목록 안(형식 `harness/README.md` §5.1). `--clang-tidy`는 넣지 않는다(설정 파일이 없고, 켜면 UE 코드 잡음이 진단에 붙음).
-`-j=4`는 메모리 때문(첫 색인 약 7분·최대 2.5 GB, 교훈 L24, `tern/06_중복_점검과_플러그인.md` 5장). 10분 쉬면 끄는
+`-j=4`는 메모리 때문(첫 색인 약 7분·최대 2.5 GB). 10분 쉬면 끄는
 쉬는 시간 설정은 서버 안이 아니라 하네스 LSP 설정 틀에 있다(있을 때). `{{LSP_EXE}}`는 기계 경로라 하네스 LSP 설정을
-커밋할지는 사용자가 정한다(`lsp-clangd.md` §6). 모양은 예시 프로젝트에서 LSP 설정에서 그대로 가져왔다(이 모양으로 clangd가 뜨는 것을
-확인함, `tern/06` 5장).
+커밋할지는 사용자가 정한다(`lsp-clangd.md` §6). 이 모양으로 clangd가 뜨는 것을 확인했다.
 
 <!-- LSP_BLOCK:BEGIN -->
     "clangd": {
@@ -161,7 +160,7 @@ compile_commands.json
 ### ENGINE_LFS_BLOCK
 
 `.uasset`/`.umap`은 바이너리이고 병합할 수 없다. 큰 저장소를 피하려면 LFS에 넣는다. 사용자가 2단계 질문 9에서
-LFS를 켜면 이 줄을 쓴다. 예: 예시 프로젝트에서 원본 아트 폴더만 LFS였고 `Content/`는 일반 git이었다. 나중에 옮기려면
+LFS를 켜면 이 줄을 쓴다. 나중에 옮기려면
 `git lfs migrate`로 기록을 다시 써야 하니, 처음에 정한다.
 
 <!-- ENGINE_LFS_BLOCK:BEGIN -->
@@ -212,7 +211,7 @@ Unreal은 기본으로 설치하는 외부 스킬이 없다. Epic이 내는 **Cl
   MCP 도구는 그대로 된다. 확인: `where bash`.
 - 키트 규칙이 먼저인 곳: 이 스킬은 「Live Coding 컴파일을 에디터에서 직접 돌려라」, 「여러 에이전트가 한 에디터를 써도 된다」, 「`ModelContextProtocol.StartServer`나
   `GenerateClientConfig`를 실행하라」, 「`execute_tool_script`로 파이썬을 돌려라」라고 안내한다. 키트는 빌드·에디터 시작·재시작을 Lead만 하고(MCP 서버는
-  `-ModelContextProtocolStartServer`로 켠다, 교훈 L22), 한 에디터는 한 번에 한 에이전트만 쓰며, **`GenerateClientConfig`는 실행하지 않는다**(키트 `.mcp.json`에는
+  `-ModelContextProtocolStartServer`로 켠다), 한 에디터는 한 번에 한 에이전트만 쓰며, **`GenerateClientConfig`는 실행하지 않는다**(키트 `.mcp.json`에는
   agent-audio 항목도 있어 덮어쓰면 잃는다). explorer는 읽기 도구만, 쓰기·파이썬 실행은 Lead가 승인한 범위에서만이다([mcp.md](mcp.md) 4, 7절).
 - 설치와 확인(하네스마다 다르다):
 
@@ -226,7 +225,7 @@ Unreal은 기본으로 설치하는 외부 스킬이 없다. Epic이 내는 **Cl
 - `.uasset`/`.umap`은 바이너리라 두 사람이(두 에이전트가) 같은 에셋을 고치면 한쪽을 버려야 한다. 그래서 병렬 작업은
   **파일 소유를 나눈다**: 한 지시서가 한 에셋 묶음을 갖고, 같은 에셋을 두 에이전트에게 주지 않는다. 에셋 변경은
   스크립트(`import.md`)로 하므로, 같은 에셋을 다시 만들어야 할 때도 스크립트를 다시 돌리면 된다.
-- 작업 트리 격리 끔(`{{TASK_ISOLATION_ENABLED}}` = `false`). 이유(교훈 L11): 하네스의 격리 작업 공간은 저장소
+- 작업 트리 격리 끔(`{{TASK_ISOLATION_ENABLED}}` = `false`). 이유: 하네스의 격리 작업 공간은 저장소
   스냅숏을 만드는데, UE 저장소는 LFS 원본 아트와 `Content/`로 1 GiB 한도를 넘었다.
   게다가 격리해도 `.uasset`은 병합이 안 돼 이득이 없다. 대신 지시서마다 겹치지 않는 파일 목록을 준다.
 - 에디터가 연 에셋은 에디터가 잠그고 저장할 때 덮어쓴다. 헤드리스 에셋 스크립트와 현지화 명령은 **에디터를 닫고**
@@ -272,7 +271,7 @@ Unreal 몫 없음(엔진 MCP는 인증 없는 로컬 서버).
 | MCP 연결 | 첫 `list_toolsets`(실패하면 MCP 다시 붙이기 뒤 다시) | 위 세 도구 모음이 보인다 |
 | 자동 시험 실행 | `ue-qa`에게 지시: `DiscoverTests` → `ListTests {nameFilter: "{{ENGINE_TEST_FILTER}}"}` | 목록이 나온다(시험이 아직 없으면 0개, 오류 아님) |
 | 규칙 전달 | `ue-explorer` 시험 실행: "`ue-cpp` 규칙의 첫 줄과 공통 규칙의 Editor lifecycle 줄을 그대로 인용하라" | 영어로 두 줄을 인용한다 |
-| 글자 규칙 | 설치된 `no-em-dash-in-game-text` 규칙의 정규식이 `{{TEXT_LITERAL_REGEX}}` 값으로 채워졌다 | `BOOTSTRAP.md` 9.1의 1번(자리표시자 없음)과 어댑터 `--check` |
+| 글자 규칙 | 설치된 `no-em-dash-in-game-text` 규칙의 정규식이 `{{TEXT_LITERAL_REGEX}}` 값으로 채워졌다 | `setup.py --verify`(자리표시자 없음)과 어댑터 `--check` |
 | clangd | `lsp-clangd.md` §5 | 정의 위치가 `grep` 결과와 같다 |
 
 ## (f) 빈 항목
@@ -284,5 +283,5 @@ Unreal 몫 없음(엔진 MCP는 인증 없는 로컬 서버).
 | `ENGINE_MCP_BLOCK` | 비움 | 루트 `.mcp.json`(`ENGINE_ROOT_MCP_JSON`)에 둔다 |
 | 여러 플레이어 PIE를 MCP로 시작 | 없음 | `StartPIE`는 한 세션만. 여러 플레이어는 C++ 자동 시험이 `ULevelEditorPlaySettings`를 바꿔 시작한다(`testing.md` §4) |
 | 지정 시간 VFX 캡처 도구 | 없음 | `CaptureViewport`는 현재 화면만. 필요하면 만든다(`vfx-niagara.md` §5) |
-| 데디케이티드 서버 빌드 | 다루지 않음 | 예시 프로젝트에서 리슨 서버만 썼다. 필요하면 `<Game>Server.Target.cs`와 소스 빌드 엔진이 필요하다. `미확인`: https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine |
+| 데디케이티드 서버 빌드 | 다루지 않음 | 리슨 서버만 확인했다. 필요하면 `<Game>Server.Target.cs`와 소스 빌드 엔진이 필요하다. `미확인`: https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine |
 | macOS·Linux | 다루지 않음 | 모든 명령은 Windows에서만 확인했다 |

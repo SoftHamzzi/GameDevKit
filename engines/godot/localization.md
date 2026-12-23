@@ -28,7 +28,7 @@ SHOP_CLOSED,,상점 닫힘,Shop closed
 
 - 첫 줄: `keys`, 그 뒤 언어 열(`ko`, `en`, ...: Godot이 아는 로캘 코드). `_`로 시작하는 열(`_note`)은 설명용이라 가져오지 않는다.
 - 쉼표·줄바꿈·큰따옴표가 든 칸은 큰따옴표로 감싸고, 칸 안 큰따옴표는 `""`로 쓴다.
-- 화면 글자에 em dash를 쓰지 않는다. 두 문장은 칸 안 줄바꿈으로 나눈다(교훈 L48, `text-regex.md`).
+- 화면 글자에 em dash를 쓰지 않는다. 두 문장은 칸 안 줄바꿈으로 나눈다(`text-regex.md`).
 - Excel은 CSV를 UTF-8로 저장하지 않는다. LibreOffice나 Google Sheets를 쓴다(출처 문서 경고).
 - 복수형(`?plural` 열)과 문맥(`?context` 열)은 Godot 4.6부터. 그런 줄은 자동 번역이 안 되고 `tr_n()`/`tr()`로 직접 부른다.
 

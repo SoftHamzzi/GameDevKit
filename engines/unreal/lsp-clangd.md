@@ -1,8 +1,8 @@
 # clangd로 UE C++ 언어 서버 켜기
 
 하네스의 LSP 도구가 C++에 clangd를 쓰면, 에이전트가 정의·참조를 정확히 찾고 고친 뒤 컴파일 오류를 **빌드 전에** 본다.
-UE 프로젝트는 빌드가 Lead 몫이라(교훈 L21) 작업자가 빌드로 확인할 수 없으므로 효과가 크다. 예시 프로젝트에서 2026-11-08 시험
-설치하고 유지하기로 했다(`tern/06_중복_점검과_플러그인.md` 5장, 교훈 L24).
+UE 프로젝트는 빌드가 Lead 몫이라 작업자가 빌드로 확인할 수 없으므로 효과가 크다. 2026-11-08에
+설치해 확인했다.
 
 비용: 첫 색인 약 7분(`-j=4`, CPU 4코어), 최대 메모리 2.5 GB, 색인 캐시 약 8 MB. 색인이 있으면 다시
 켤 때 약 3초·최대 940 MB. 10분 쉬면 꺼진다.
@@ -13,8 +13,8 @@ UE 프로젝트는 빌드가 Lead 몫이라(교훈 L21) 작업자가 빌드로 �
 2. 압축을 푼다. 예: `C:/Tools/clangd/clangd_<버전>/bin/clangd.exe`. 이 경로가 `{{LSP_EXE}}`다(슬래시 `/`).
 3. 확인: `"<경로>/clangd.exe" --version` → `clangd version <버전>`.
 
-WinGet으로 설치하지 않는 이유(교훈 L15): WinGet은 실행 파일 링크를 만드는데, Tern 안의 PowerShell은 그 링크를 따라가지
-못해 실행이 실패한다(예시 프로젝트에서 하네스 이슈 #15395, `wontfix`, 하네스 제한 기록). 실제 exe 경로를 쓴다.
+WinGet으로 설치하지 않는 이유: WinGet은 실행 파일 링크를 만드는데, Tern 안의 PowerShell은 그 링크를 따라가지
+못해 실행이 실패한다(하네스 이슈 #15395, `wontfix`). 실제 exe 경로를 쓴다.
 
 ## 2. 컴파일 DB 만들기 (`compile_commands.json`)
 
@@ -26,12 +26,12 @@ clangd는 파일마다 컴파일 옵션이 필요하다. UBT가 만든다. 빌�
   -Compiler={{VS_COMPILER}} -OutputDir="{{PROJECT_ROOT}}"
 ```
 
-- 예시 프로젝트에서 같은 명령을 엔진 동봉 dotnet으로 돌렸다:
+- 같은 명령을 엔진 동봉 dotnet으로 돌려도 된다:
   `"{{UE_ROOT}}/Engine/Binaries/ThirdParty/DotNet/10.0/win-x64/dotnet.exe" "{{UE_ROOT}}/Engine/Binaries/DotNET/UnrealBuildTool/UnrealBuildTool.dll" -mode=...`
   (UE 5.8의 dotnet 폴더 이름이 `10.0`. 엔진 버전마다 다르니 그 폴더를 열어 본다). `UnrealBuildTool.exe`는 같은 dll의 실행
   파일 포장이다.
-- `-Compiler=`가 꼭 필요하다: 이 모드는 기본 컴파일러를 Clang으로 잡는다. 설치된 Visual Studio 이름을 준다(예시 프로젝트에서 PC는
-  VS 18 → `VisualStudio2026`. `VisualStudio2022`는 실패했다).
+- `-Compiler=`가 꼭 필요하다: 이 모드는 기본 컴파일러를 Clang으로 잡는다. 설치된 Visual Studio 이름을 준다(예:
+  VS 18이면 `VisualStudio2026`).
 - 기대: 저장소 루트에 `compile_commands.json`. 항목 수 ≈ 게임 모듈 `.cpp` 수 + 생성 파일 몇 개.
 - 각 항목은 `cl.exe @<...>.rsp` 형태라 `Intermediate/`의 rsp 파일이 있어야 한다. 한 번도 빌드하지 않았거나 `Intermediate/`를
   지웠으면 먼저 빌드한다.
@@ -46,7 +46,7 @@ CompileFlags:
   Add: [-U_MSVC_TRADITIONAL, -fms-compatibility-version={{MSVC_COMPAT_VERSION}}]
 ```
 
-왜 이 두 줄인가(교훈 L24, 하네스 제한 기록): 이것이 없으면 UE 파일마다 수십 개의 **가짜 오류**가 났다.
+왜 이 두 줄인가: 이것이 없으면 UE 파일마다 수십 개의 **가짜 오류**가 났다.
 
 1. clang-cl이 `_MSVC_TRADITIONAL=1`을 정의해 UE `PreprocessorHelpers.h`가 옛 전처리기 경로로 가서 깨진다
    (`UE_PRIVATE_APPEND_VA_ARG_COUNT` 토큰 붙이기 오류). 그 뒤 `UCLASS` 상속이 깨지고 `GetOwner` 등 가짜 오류가 연쇄로 난다.
@@ -104,7 +104,7 @@ CompileFlags:
 | `static_assert ... MSVC` | `{{MSVC_COMPAT_VERSION}}`이 설치된 `cl` 버전과 같은지 |
 | `compile_commands.json`이 없다 / 파일이 "no compile command" | §2를 다시. 새 `.cpp`면 DB 재생성 |
 | `.rsp` 파일 없음 | 한 번 빌드(`{{LEAD_BUILD_CMD}}`) 뒤 DB 재생성 |
-| AI 도구가 clangd를 못 띄움 | `{{LSP_EXE}}`가 WinGet 링크가 아닌 실제 exe인지(교훈 L15), 경로 슬래시 |
+| AI 도구가 clangd를 못 띄움 | `{{LSP_EXE}}`가 WinGet 링크가 아닌 실제 exe인지, 경로 슬래시 |
 
 ## 6. 저장소에 넣을 것
 

@@ -24,28 +24,27 @@ bool FMyGameWalletSpendTest::RunTest(const FString& Parameters)
 #endif
 ```
 
-- 이름 규칙: `{{ENGINE_TEST_FILTER}}.<Area>.<Sub>.<Name>`(예: 예시 프로젝트에서 `예시 프로젝트에서.Coop.Server.SaleCommit`,
-  `예시 프로젝트에서.Physics.GrabMath.AxisCaps`). 앞부분이 같아야 `RunTestsByFilter {filterExpression: "StartsWith:MyGame.Economy"}`처럼
+- 이름 규칙: `{{ENGINE_TEST_FILTER}}.<Area>.<Sub>.<Name>`(예: `MyGame.Coop.Server.SaleCommit`,
+  `MyGame.Physics.GrabMath.AxisCaps`). 앞부분이 같아야 `RunTestsByFilter {filterExpression: "StartsWith:MyGame.Economy"}`처럼
   묶어서 돌릴 수 있다.
 - 가드: `#if WITH_DEV_AUTOMATION_TESTS && !UE_BUILD_SHIPPING`(에디터 전용 API를 쓰면 `&& WITH_EDITOR`도). 출시 빌드에 시험이
   들어가지 않게 한다.
-- 플래그: 예시 프로젝트에서 모두 `EditorContext | EngineFilter`를 썼다. 에디터 안과 `UnrealEditor-Cmd` 헤드리스 둘 다에서 돈다.
-- `TestTrue`·`TestNotNull`·`TestFalse`는 (설명, 값) 두 인자다(교훈 L23, 빌드 오류 C2660).
+- 플래그: `EditorContext | EngineFilter`. 에디터 안과 `UnrealEditor-Cmd` 헤드리스 둘 다에서 돈다.
+- `TestTrue`·`TestNotNull`·`TestFalse`는 (설명, 값) 두 인자다(빌드 오류 C2660).
 - 플레이테스트 버그 회귀 시험에는 첫 줄 위에 `// BUG: BUG-YYYYMMDD-N | 증상 | 원인 | 날짜` 주석을 단다(core 규칙).
 - 여러 프레임이 필요한 시험은 `IMPLEMENT_COMPLEX_AUTOMATION_TEST` 또는 `ADD_LATENT_AUTOMATION_COMMAND`의 잠복(latent) 명령을 쓴다.
-  잠복 명령의 `Update()`는 끝났으면 `true`, 아니면 `false`를 돌려주고, 시간 제한을 직접 둔다(예: 예시 프로젝트에서
-  `Tests/VendM5cNetworkTestBase.cpp`의 `Deadline`).
+  잠복 명령의 `Update()`는 끝났으면 `true`, 아니면 `false`를 돌려주고, 시간 제한을 직접 둔다.
 
 ### 1.1 서버 세계 픽스처
 
 게임 규칙(경제, 상태 전이)은 PIE 없이 시험한다. 시험 안에서 게임 세계를 만들고 게임 모드·플레이어 컨트롤러를 넣는 픽스처를
-하나 두고 모든 규칙 시험이 그것을 쓴다(예: 예시 프로젝트에서 `Tests/GameCoopFixture.h`, 4인 서버 세계, `Join(TEXT("Name"))`).
+하나 두고 모든 규칙 시험이 그것을 쓴다(예: 4인 서버 세계와 `Join(TEXT("Name"))` 함수).
 
-**픽스처 한계(교훈 L26):** 이렇게 만든 컨트롤러에는 `ULocalPlayer`가 없다. 로컬 플레이어가 필요한 코드(입력 하위 시스템,
+**픽스처 한계:** 이렇게 만든 컨트롤러에는 `ULocalPlayer`가 없다. 로컬 플레이어가 필요한 코드(입력 하위 시스템,
 HUD, 뷰포트)를 부르는 시험은 실패한다. 이것은 규칙이 틀린 것이 아니라 픽스처 한계다. 시험을 고친다(그 부분을 시험에서
 빼거나 로컬 플레이어가 필요 없는 함수로 나눔). 규칙 단언을 약하게 하지 않는다.
 
-### 1.2 엔진 내부를 단언하지 않는다 (교훈 L26)
+### 1.2 엔진 내부를 단언하지 않는다
 
 나쁜 예(실제로 깨졌던 것): GC가 언제 객체를 지우는지, NetGUID 캐시 내용, 액터 이름(`MyActor_C_3`), Tick 순서. 엔진이
 바뀌거나 시험 순서가 바뀌면 깨진다. 대신 플레이어가 보는 결과(잔액, 물건 개수, 화면에 보이는 상태 값, 복제된 값이 모든
@@ -63,12 +62,12 @@ HUD, 뷰포트)를 부르는 시험은 실패한다. 이것은 규칙이 틀린 
 6. 다음 묶음은 앞 묶음이 끝난 뒤에.
 
 열린 에디터에서 안 되는 시험: 다른 설정(`-CustomConfig=`)이 필요한 네트워크 시험, 특정 맵을 열어야 하는 시험(에디터가 다른
-맵을 열고 있음). 예시 프로젝트에서 F1 계획 :93: MCP `RunTests`로 돌린 네트워크 시험이 `-CustomConfig=Null`이 없어 실패했고, 별도
-헤드리스 프로세스로 돌렸다. → §3.
+맵을 열고 있음). 예: MCP `RunTests`로 돌린 네트워크 시험은 `-CustomConfig=Null`이 없어 실패한다. 별도
+헤드리스 프로세스로 돌린다. → §3.
 
 ## 3. 헤드리스로 돌리기 (Lead가 실행)
 
-`UnrealEditor-Cmd.exe`는 에디터 바이너리이므로 Lead가 띄운다(교훈 L21). QA는 명령을 만들어 Lead에게 주고 로그를 읽는다.
+`UnrealEditor-Cmd.exe`는 에디터 바이너리이므로 Lead가 띄운다. QA는 명령을 만들어 Lead에게 주고 로그를 읽는다.
 
 ```bash
 "{{UE_ROOT}}/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "{{PROJECT_ROOT}}/{{ENGINE_PROJECT_FILE}}" \
@@ -79,10 +78,9 @@ HUD, 뷰포트)를 부르는 시험은 실패한다. 이것은 규칙이 틀린 
 ```
 
 - 여러 이름은 `+`로 잇는다. 이름은 앞부분 일치로 묶인다.
-- 맵이 필요한 시험은 `.uproject` 다음에 맵 경로를 위치 인자로 준다(예: `"<uproject>" /Game/Maps/Lvl_Test ...`, 예시 프로젝트에서
-  `Scripts/QA/m5c_scenarios.py:100`).
-- `-CustomConfig=<Name>`: `Config/Custom/<Name>/*.ini`를 위에 얹는다. 예: 예시 프로젝트에서 `Config/Custom/Null/DefaultEngine.ini`에
-  Steam 대신 Null 온라인 서브시스템을 두고 로컬 네트워크 시험을 `-CustomConfig=Null -nosteam`으로 돌렸다.
+- 맵이 필요한 시험은 `.uproject` 다음에 맵 경로를 위치 인자로 준다(예: `"<uproject>" /Game/Maps/Lvl_Test ...`).
+- `-CustomConfig=<Name>`: `Config/Custom/<Name>/*.ini`를 위에 얹는다. 예: `Config/Custom/Null/DefaultEngine.ini`에
+  Steam 대신 Null 온라인 서브시스템을 두고 로컬 네트워크 시험을 `-CustomConfig=Null -nosteam`으로 돌린다.
 - `-NullRHI`: 화면 없이. 렌더 결과를 보는 시험(캡처)은 `-NullRHI` 없이 돌린다.
 - 에디터가 열려 있어도 돌릴 수 있다. 다만 같은 `Saved/` 파일(설정, 로그)을 다투지 않게 `-abslog`로 다른 로그 파일을 준다.
 
@@ -114,8 +112,7 @@ ADD_LATENT_AUTOMATION_COMMAND(FStartPIECommand(false));
 ADD_LATENT_AUTOMATION_COMMAND(FMyRestorePlaySettingsCommand(Saved));      // 시작 직후 사용자 설정 되돌림
 ```
 
-- 사용자의 PIE 설정을 반드시 되돌린다. 안 그러면 사람이 다음에 Play를 누를 때 4인 PIE가 뜬다(예: 예시 프로젝트에서
-  `Tests/GamePlaySettingsRestore.h`의 스냅숏 구조체).
+- 사용자의 PIE 설정을 반드시 되돌린다. 안 그러면 사람이 다음에 Play를 누를 때 4인 PIE가 뜬다.
 - 그 뒤 잠복 명령이 `GEngine->GetWorldContexts()`에서 `EWorldType::PIE` 세계를 모아 서버(`NM_ListenServer`)와 클라이언트를 찾는다.
 - 끝날 때 `GEditor->RequestEndPlayMap()`과 PIE 종료 대기(시간 제한 포함).
 - 사람이 눈으로 보는 2창 시험(메뉴로 방 만들기·참여 같은 실제 입력 경로)은 독립 실행 두 개:

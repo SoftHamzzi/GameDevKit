@@ -89,7 +89,7 @@ Independent scopes may proceed, including other parts of the same feature.
 
 ## Rigor tiers
 Details, triggers and the spike procedure: `core/workflow/six-phases.md` 「엄격도 등급」 and 「시험판」. Evidence:
-`docs/lessons.md` L51, analysis `docs/rigor-analysis.md`.
+`docs/rigor-analysis.md`.
 
 | id | When (all must hold) | Path | Reviewer | User approval |
 |---|---|---|---|---|

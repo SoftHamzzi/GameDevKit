@@ -131,7 +131,7 @@ MCP를 쓸 때의 포트일 수 있어 일부러 피한다.
 키트 템플릿에는 Blender MCP 서버 항목이 **없다.** 에이전트는 쓰지 않는다(위 §0). 사용자가 자기 Blender를 다른 MCP
 클라이언트로 조종하고 싶다면 같은 venv의 `blender-mcp` 실행 파일(`{{BLENDER_VENV_DIR}}/Scripts/blender-mcp.exe`,
 환경 변수 `BLENDER_PATH`)을 그 클라이언트에 등록한다. 이것은 프로젝트 설정이 아니라 개인 설정이고, 프로젝트의
-MCP 설정에 넣지 않는다. 이유: 예시 프로젝트에서 꺼진 채 둔 항목을 아무도 쓰지 않아 지웠다(키트 작성 때 사용자 결정).
+MCP 설정에 넣지 않는다. 이유: 꺼진 채 둔 항목은 아무도 쓰지 않는다.
 
 ## 4. EL4CTEO Blender 스킬 팩 (복사 설치, 숨김)
 
@@ -155,15 +155,15 @@ Copy-Item $env:TEMP/el4cteo/LICENSE {{BLENDER_SKILLS_DIR}}/../LICENSE
 
 - `{{BLENDER_SKILLS_DIR}}` 예: `C:/Tools/skills-packs/EL4CTEO-blender-skills/skills` (저장소 밖, 모든
   프로젝트가 같은 복사본을 쓴다).
-- **복사만. 정션·심볼릭 링크 금지**(교훈 L14). 원본 프로젝트에서 링크된 플러그인·팩 때문에 AI 도구가 시작하다
-  죽은 일과 링크된 플러그인 업그레이드가 EPERM으로 실패한 일이 있었다(`docs/lessons.md` L14).
+- **복사만. 정션·심볼릭 링크 금지**. 원본 프로젝트에서 링크된 플러그인·팩 때문에 AI 도구가 시작하다
+  죽은 일과 링크된 플러그인 업그레이드가 EPERM으로 실패한 일이 있었다.
 - 팩의 `install/` 스크립트와 `pip install` 은 실행하지 않는다. 필요한 것은 `skills/` 와 `LICENSE` 뿐이다.
 - 복사가 끝나면 받은 커밋 해시(`git -C $env:TEMP/el4cteo rev-parse HEAD`)를 팩 폴더의 `LOCAL_CHANGES.md` 첫 줄에 적는다.
 
 ### 4.2 Roblox 전용 내용 지우기 (선택, 사용자 허락 뒤)
 
-Roblox를 대상으로 하지 않는 프로젝트라면 Roblox 전용 문장을 지워 모델러가 엉뚱한 프리셋을 고르지 않게 한다. 예시 프로젝트에서
-지운 목록(같은 커밋 기준):
+Roblox를 대상으로 하지 않는 프로젝트라면 Roblox 전용 문장을 지워 모델러가 엉뚱한 프리셋을 고르지 않게 한다.
+지울 목록(같은 커밋 기준):
 
 - `skills/blender-export-pipelines/references/roblox.md` 파일 전체
 - `blender-workflow-recipes`: 「## 4. Roblox」 절 전체, 설명의 "Roblox props/accessories/avatars"
@@ -189,7 +189,7 @@ Roblox를 대상으로 하지 않는 프로젝트라면 Roblox 전용 문장을 
 하네스 README 「설치되는 파일」이 정한다(설정 틀의 `optional:art` 절).
 
 - **프로젝트 설정에만** 등록한다. 전역 설정에 두면 Blender를 안 쓰는 프로젝트에도 붙는다.
-- 스킬 목록에서 숨긴다(교훈 L13). 이유: 28개 스킬의 설명이 매 요청에 약 10,000자씩 붙는다. 숨겨도 모델러는 이름으로 읽을
+- 스킬 목록에서 숨긴다. 이유: 28개 스킬의 설명이 매 요청에 약 10,000자씩 붙는다. 숨겨도 모델러는 이름으로 읽을
   수 있고, 모델러는 `blender-core` 를 미리 읽은 채로 시작한다(역할 머리말 `preload-skills`).
 
 확인: 새 세션의 스킬 목록 화면에서 `blender-core` 등이 숨김(수동)으로 보인다. Lead의 시스템 프롬프트 스킬 목록에는

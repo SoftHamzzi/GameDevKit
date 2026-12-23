@@ -76,4 +76,4 @@ Facts marked (unverified) were not checked on a real install.
 (None recorded yet.) Rule for adding one: when `godot_check.py`, a test run or the editor fails because
 of a coding mistake that could repeat, the Lead (or the agent that fixed it, in its report) adds one line
 here: the mistake, the exact error text, the fix. Only mistakes that actually happened; keep each line short
-because every agent editing Godot code reads this file. (Kit lesson L23.)
+because every agent editing Godot code reads this file.
