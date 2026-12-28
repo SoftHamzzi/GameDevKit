@@ -39,6 +39,14 @@ editor-lifecycle rule), whose own duties are in `{{HARNESS_LEAD_FILE}}`.
   points unless named in `DOCS/design/` or by the user. Do not "improve" adjacent code,
   comments or formatting, do not refactor what is not broken, report unrelated dead code
   instead of deleting it; every changed line traces to the request.
+- Research first: before planning or building with something this project has not used or built (a
+  technique, engine feature or tool; a genre, camera view, mechanic or art style) that
+  `DOCS/plan/research/` (art: `DOCS/art/research/`) has no note on, it is researched from primary
+  sources and written up there as one note named for it, then the work starts. A game note holds
+  what it is, at least three released games and how each does it, what players expect, where it
+  fails and the sources opened; a technique note holds the method chosen, what was rejected and
+  the sources. An agent without web search never guesses: it stops only that part, reports
+  `needs research: <question>` and keeps working on the rest.
 - Subagents use only the tool/skill grants and named MCP servers for their role. Never enable persistent
   memory, broaden grants, or use a shell or extension to bypass a denied tool. If the harness cannot isolate
   MCP, run MCP work separately in a Lead-only session. An observer never invokes write-capable methods.

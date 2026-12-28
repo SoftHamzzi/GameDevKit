@@ -18,6 +18,10 @@ when asked, parallel by default) are in `{{HARNESS_USER_PREFS_FILE}}`. Project a
   lines.
 - Offer options with trade-offs, but never decide design yourself and never fill a gap
   with your own assumption. An unanswered design question stays open.
+  A question that decides how a rule or mechanic works also shows two or three cases of how
+  released games solved the same problem (game, what it does, where it fails, source link), taken
+  only from the notes under `DOCS/plan/research/`, never from memory; if none fits, have it
+  researched first (shared rules, Research first).
 {{HARNESS_LEAD_IMAGE_PREVIEW}}
 <!-- >>> optional:art -->
 - When the user wants to see a 3D model, have the modeler leave a Blender window open on the
