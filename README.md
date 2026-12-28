@@ -4,7 +4,7 @@
 
 # GameDevKit
 
-**Set up a game project so that AI agents can work on it and you keep the decisions.**
+**The files that let AI agents work on your game while you keep the decisions.**
 
 It adds agent roles, rules, a plan-to-QA workflow and document templates to an Unreal, Unity or Godot project you already have.
 
@@ -19,54 +19,54 @@ It adds agent roles, rules, a plan-to-QA workflow and document templates to an U
 
 ## Install
 
+This repository is the pack of files. The place to install and update them is **GameDevHub**.
+
+1. Get [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) and open your project in it.
+2. Open the **Setup** page. It finds your engine and AI tool, and shows what it would write before it writes.
+3. Come back to the same page later. When this kit has a new version, one button updates the project.
+
+Files you changed yourself stay as you wrote them. When you and the kit both changed a file, you choose. The last change can be taken back.
+
 You need **Python 3.11 or later**, **Git**, and a game project already created in your engine.
 
-### Ask your AI agent
+### Or on the command line
 
-Paste this in the game project's folder:
-
-```text
-Clone https://github.com/SoftHamzzi/GameDevKit.git outside this project, read its BOOTSTRAP.md, and set up this game project with GameDevKit (workflow, GameAssetHub MCP, and the GameDevHub dashboard). Ask me only for choices you cannot detect.
-```
-
-### Or run it yourself
+The same steps, without the page:
 
 ```sh
 git clone https://github.com/SoftHamzzi/GameDevKit.git
 cd GameDevKit
-python setup.py --project "/path/to/game" --harness omp
+python setup.py --project "/path/to/game"
 ```
 
-On Windows, `bootstrap.ps1` finds Python for you and takes the same options:
-
-```powershell
-.\bootstrap.ps1 --project "C:/Projects/ExampleGame" --engine unreal --harness claude-code
-```
-
-`--harness` is the AI tool you use: `omp`, `claude-code`, `codex` or `mixdog`. The engine is detected when you leave out `--engine`. `python setup.py` without options asks its questions one by one.
+To update later, run `git pull` here and then the same command again. `python setup.py` without options asks for the folder. On Windows, `bootstrap.ps1` finds Python for you and takes the same options.
 
 | Option | What it does |
 | --- | --- |
-| `--verify` | With the same options as before, compares the files and writes nothing |
-| `--offline` | Writes the configuration without using the network |
-| `--asset-hub-dir`, `--dashboard-dir` | Uses a GameAssetHub or GameDevHub folder you already have |
-| `--no-install-asset-hub`, `--no-install-dashboard` | Leaves that tool out |
+| `--plan` | Shows what would change and writes nothing |
+| `--take PATH` | Uses the kit's version of a file you both changed |
+| `--undo` | Takes the last change back |
+| `--on`, `--off` | Adds or leaves out parts: `art`, `audio`, `lfs`, `asset-hub`, `dashboard`, `multi-account` |
+| `--harness` | Your AI tool: `omp`, `claude-code`, `codex` or `mixdog`. Found by itself when left out |
 | `--values` | Reads your own names and paths from a JSON file, see [PLACEHOLDERS.md](PLACEHOLDERS.md) |
+| `--own-values` | Uses the names, paths and commands that came with the project in `.hub/values.json`. Setup lists them first |
+| `--asset-hub-dir` | Uses a GameAssetHub folder you already have, in GameDevHub only. Your AI tool is connected only to the copy in your own folder; name that one, `~/.gamedevhub/tools/GameAssetHub`, to go back to it. One that only the project's files name is not used by itself |
+| `--update-tools` | Updates only GameAssetHub and GameDevHub in your own folder |
+| `--state DIR` | Your own folder for the two hubs, what setup wrote and the copies for `--undo`. `~/.gamedevhub` when left out |
+| `--fetch never` | Does not use the network |
 
-Setup stops before writing if a file it would create already exists with other contents. At the end it prints the command that opens the dashboard. [BOOTSTRAP.md](BOOTSTRAP.md) has every step, and [installation references](docs/install/README.md) cover the engines, Blender and audio. Starting a new Unreal project? Use the [day-one checklist](docs/ue-day1-checklist.md).
+An AI agent can run it for you: ask it to follow [BOOTSTRAP.md](BOOTSTRAP.md), which has every step. [Installation references](docs/install/README.md) cover the engines, Blender and audio. Starting a new Unreal project? Use the [day-one checklist](docs/ue-day1-checklist.md).
 
 ## GameDevHub and GameAssetHub
 
-The kit writes files into your project. The two hubs are separate programs you look at while you work. Each also runs without the kit.
+The kit is files for your project. The two hubs are programs you look at while you work. Each also runs without the kit.
 
-| | What it is for | What the kit does with it |
+| | What it is for | What it has to do with the kit |
 | --- | --- | --- |
-| [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | A dashboard of your project: open questions, failed checks, plans, agent roles | Fetches the latest release and writes `gamedevhub.json`, so it finds your folders |
-| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | Fetches the latest release and connects it to your AI tool through MCP |
+| [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | The place to see your project: open questions, checks, plans, agent roles | Installs and updates the kit on its Setup page. The kit writes `gamedevhub.json`, so it finds your folders |
+| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | The kit downloads it to your own folder, outside the project, and connects it to your AI tool through MCP |
 
-Both are placed in `.hub/vendor/`, which Git ignores. Running setup again moves them to a newer release.
-
-This installer used to be part of the GameDevHub repository. If you set up a project with it then, see [what to remove by hand](BOOTSTRAP.md#1-choose-what-to-install).
+The kit used to be part of the GameDevHub repository. If you set up a project with it then, see [what to remove by hand](BOOTSTRAP.md#1-choose-what-to-install).
 
 ## Engines and AI tools
 

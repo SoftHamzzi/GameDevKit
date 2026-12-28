@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.1.0] - 2026-12-28
+
+The kit is now the pack of files that **GameDevHub installs and updates**. Open the Setup page in GameDevHub 1.3.0 or later, or use the command line as before.
+
+- Running setup again updates a project. It remembers what it wrote, so it can tell a file you changed from one you did not: yours stay, the rest is updated, and a file you both changed waits for your choice.
+- Projects set up with 1.0.0 are recognised. Their untouched files are updated like any other.
+- `--plan` shows what would change, `--take PATH` uses the kit's version of a file, `--undo` takes the last change back. They replace `--verify` and `--force`.
+- What setup wrote and the copies for `--undo` are kept in your own folder (`~/.gamedevhub`, or `--state DIR`), not in the project. A record that came with a project removes and restores nothing.
+- Only the GameAssetHub in your own folder is connected to your AI tool. One you name with `--asset-hub-dir` is used by GameDevHub alone, because an AI tool would run a changed program without asking; setup says so, and how to go back to your own copy. A connection to another one that is already in the project is left alone and named. `--undo` does not bring one back: the rest of the file returns, and setup names what it left out.
+- An asset hub that only the project names is not used. You name it once with `--asset-hub-dir`, and again when it changed. `--undo` does not bring back one that changed either, and a folder with a link in it is refused.
+- Names, paths and commands that came with the project in `.hub/values.json` are listed and wait for `--own-values`. A value is one line and cannot become code in the files it is written into.
+- GameAssetHub and GameDevHub are kept in your own folder, one copy for all your projects. A release is downloaded beside the old one, checked, and then takes its place. `--update-tools` updates only them. The `.hub/vendor/` folder of 1.0.0 is not used any more, and you can delete it.
+- `--on` and `--off` turn parts on and off, now including the asset hub and the dashboard. They replace `--install-...` and `--no-install-...`, and the choice is remembered. Files of a part you leave out are removed when you did not change them.
+- The AI tool is found by itself. `--fetch never` replaces `--offline`.
+- A default of the kit, such as which model a role uses, follows the kit when it changes. A value you chose stays.
+- `--json` and `--apply ID` are for other programs, such as GameDevHub.
+- `tools/pack.py` installs and updates one folder that is released in a repository of its own, by the same rules. GameDevHub uses it for optional skills.
+- Rules: research first. Before work on a technique, genre, view, mechanic or art style the project has no note on, it is researched and written up under `DOCS/plan/research/`; design questions about a rule or mechanic show two or three cases from other games.
+
 ## [1.0.0] - 2026-12-24
 
 First version under its own name. The installer (`setup.py`, `bootstrap.ps1`, `BOOTSTRAP.md`), agent roles, skills, rules, engine guides and templates moved here from [GameDevHub](https://github.com/SoftHamzzi/GameDevHub), which is now the dashboard alone.

@@ -4,7 +4,7 @@
 
 # GameDevKit
 
-**결정은 내가 하고 작업은 AI 에이전트가 하도록 게임 프로젝트를 준비합니다.**
+**결정은 내가 하고 작업은 AI 에이전트가 하게 해 주는 파일 묶음입니다.**
 
 이미 있는 언리얼, 유니티, 고도 프로젝트에 에이전트 역할, 규칙, 계획부터 QA까지의 작업 흐름, 문서 양식을 넣어 줍니다.
 
@@ -19,54 +19,54 @@
 
 ## 설치
 
+이 저장소는 파일 묶음입니다. 설치하고 업데이트하는 곳은 **GameDevHub**입니다.
+
+1. [GameDevHub](https://github.com/SoftHamzzi/GameDevHub)를 받아 내 프로젝트를 엽니다.
+2. **세팅** 화면을 엽니다. 엔진과 AI 도구를 스스로 찾고, 쓰기 전에 무엇이 바뀌는지 먼저 보여 줍니다.
+3. 나중에도 같은 화면을 보면 됩니다. 키트 새 버전이 나오면 버튼 하나로 프로젝트를 업데이트합니다.
+
+내가 고친 파일은 그대로 둡니다. 나와 키트가 모두 고친 파일은 어느 쪽을 쓸지 물어봅니다. 마지막 변경은 되돌릴 수 있습니다.
+
 **Python 3.11 이상**과 **Git**, 그리고 엔진에서 이미 만든 게임 프로젝트가 필요합니다.
 
-### AI 에이전트에게 맡기기
+### 명령으로 하기
 
-게임 프로젝트 폴더에서 아래 문장을 붙여 넣으세요.
-
-```text
-https://github.com/SoftHamzzi/GameDevKit.git 저장소를 이 프로젝트 바깥에 클론하고 BOOTSTRAP.md를 읽어서 이 게임 프로젝트에 GameDevKit(작업 흐름, GameAssetHub MCP, GameDevHub 대시보드 포함)을 설치해 줘. 스스로 알아낼 수 없는 것만 나에게 물어봐 줘.
-```
-
-### 직접 실행하기
+화면 없이 같은 일을 합니다.
 
 ```sh
 git clone https://github.com/SoftHamzzi/GameDevKit.git
 cd GameDevKit
-python setup.py --project "/path/to/game" --harness omp
+python setup.py --project "/path/to/game"
 ```
 
-윈도우에서는 `bootstrap.ps1`이 Python을 찾아 줍니다. 옵션은 같습니다.
-
-```powershell
-.\bootstrap.ps1 --project "C:/Projects/ExampleGame" --engine unreal --harness claude-code
-```
-
-`--harness`에는 쓰는 AI 도구를 적습니다. `omp`, `claude-code`, `codex`, `mixdog` 중 하나입니다. `--engine`을 빼면 엔진을 스스로 찾습니다. 옵션 없이 `python setup.py`만 실행하면 하나씩 물어봅니다.
+업데이트할 때는 여기서 `git pull`을 하고 같은 명령을 다시 실행합니다. 옵션 없이 `python setup.py`만 실행하면 폴더를 물어봅니다. 윈도우에서는 `bootstrap.ps1`이 Python을 찾아 주고, 옵션은 같습니다.
 
 | 옵션 | 하는 일 |
 | --- | --- |
-| `--verify` | 설치할 때와 같은 옵션에 붙이면 파일을 비교만 하고 쓰지 않습니다 |
-| `--offline` | 네트워크를 쓰지 않고 설정만 만듭니다 |
-| `--asset-hub-dir`, `--dashboard-dir` | 이미 있는 GameAssetHub, GameDevHub 폴더를 씁니다 |
-| `--no-install-asset-hub`, `--no-install-dashboard` | 그 도구를 빼고 설치합니다 |
+| `--plan` | 무엇이 바뀌는지 보여 주기만 하고 쓰지 않습니다 |
+| `--take 경로` | 나와 키트가 모두 고친 파일을 키트 것으로 바꿉니다 |
+| `--undo` | 마지막 변경을 되돌립니다 |
+| `--on`, `--off` | 기능을 넣거나 뺍니다: `art`, `audio`, `lfs`, `asset-hub`, `dashboard`, `multi-account` |
+| `--harness` | 쓰는 AI 도구: `omp`, `claude-code`, `codex`, `mixdog`. 빼면 스스로 찾습니다 |
 | `--values` | 이름과 경로를 JSON 파일에서 읽습니다. [PLACEHOLDERS.md](PLACEHOLDERS.md) 참고 |
+| `--own-values` | 프로젝트에 딸려 온 `.hub/values.json`의 이름, 경로, 명령을 씁니다. 먼저 목록을 보여 줍니다 |
+| `--asset-hub-dir` | 이미 있는 GameAssetHub 폴더를 GameDevHub에서만 씁니다. AI 도구에는 내 폴더에 있는 것만 연결합니다. 다시 그것을 쓰려면 `~/.gamedevhub/tools/GameAssetHub`를 적으세요. 프로젝트 파일에만 적힌 폴더는 저절로 쓰지 않습니다 |
+| `--update-tools` | 내 폴더의 GameAssetHub와 GameDevHub만 업데이트합니다 |
+| `--state 폴더` | 두 허브, 무엇을 썼는지, `--undo`용 사본을 두는 내 폴더. 빼면 `~/.gamedevhub`입니다 |
+| `--fetch never` | 네트워크를 쓰지 않습니다 |
 
-만들 파일이 다른 내용으로 이미 있으면 아무것도 쓰지 않고 멈춥니다. 끝나면 대시보드를 여는 명령을 보여 줍니다. 전체 단계는 [BOOTSTRAP.md](BOOTSTRAP.md)에, 엔진과 Blender, 소리 도구 설치는 [설치 안내](docs/install/README.md)에 있습니다. 언리얼 프로젝트를 새로 시작한다면 [첫날 체크리스트](docs/ue-day1-checklist.md)를 보세요.
+AI 에이전트에게 맡겨도 됩니다. 모든 단계가 적힌 [BOOTSTRAP.md](BOOTSTRAP.md)를 따라 달라고 하세요. 엔진과 Blender, 소리 도구 설치는 [설치 안내](docs/install/README.md)에 있습니다. 언리얼 프로젝트를 새로 시작한다면 [첫날 체크리스트](docs/ue-day1-checklist.md)를 보세요.
 
 ## GameDevHub와 GameAssetHub
 
-이 키트는 프로젝트에 파일을 넣는 도구이고, 두 허브는 작업하면서 열어 보는 별도 프로그램입니다. 허브는 키트 없이도 쓸 수 있습니다.
+이 키트는 프로젝트에 들어가는 파일이고, 두 허브는 작업하면서 열어 보는 프로그램입니다. 허브는 키트 없이도 쓸 수 있습니다.
 
-| | 쓰임새 | 키트가 하는 일 |
+| | 쓰임새 | 키트와의 관계 |
 | --- | --- | --- |
-| [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | 답을 기다리는 질문, 실패한 확인, 계획, 에이전트 역할을 보는 대시보드 | 최신 릴리스를 받고, 폴더를 찾을 수 있게 `gamedevhub.json`을 만듭니다 |
-| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | 모델, 이미지, 소리를 살펴보고 검수하는 도구 | 최신 릴리스를 받고, MCP로 AI 도구에 연결합니다 |
+| [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | 답을 기다리는 질문, 확인 결과, 계획, 에이전트 역할을 보는 곳 | 세팅 화면에서 키트를 설치하고 업데이트합니다. 키트는 폴더를 찾을 수 있게 `gamedevhub.json`을 만듭니다 |
+| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | 모델, 이미지, 소리를 살펴보고 검수하는 도구 | 키트가 프로젝트 밖의 내 폴더에 받고, MCP로 AI 도구에 연결합니다 |
 
-둘 다 Git이 무시하는 `.hub/vendor/`에 들어갑니다. 설치를 다시 실행하면 새 릴리스로 바뀝니다.
-
-이 설치 도구는 원래 GameDevHub 저장소에 있었습니다. 그때 설치한 프로젝트라면 [직접 지울 파일](BOOTSTRAP.md#1-choose-what-to-install)을 확인하세요.
+이 키트는 원래 GameDevHub 저장소에 있었습니다. 그때 설치한 프로젝트라면 [직접 지울 파일](BOOTSTRAP.md#1-choose-what-to-install)을 확인하세요.
 
 ## 엔진과 AI 도구
 

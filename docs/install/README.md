@@ -18,13 +18,13 @@ The Korean pages here and in `core/`, `engines/` and `harness/` number the setup
 | --- | --- | --- |
 | 0 | Python, Git, engine project | [BOOTSTRAP.md](../../BOOTSTRAP.md) section 0 |
 | 1 | Engine adapter | Section 1, `--engine` |
-| 2 | Project values and optional parts | Section 2, `--values` and `--off` |
+| 2 | Project values and optional parts | Sections 1 and 2, `--on`, `--off` and `--values` |
 | 3 | Personal preferences for the harness | Optional and by hand: `harness/<name>/install.py user` |
 | 4, 5 | Agent files, rules, templates, values | Section 3, `setup.py` |
 | 6 | Project tools; Blender and audio software | `setup.py` copies the tools; install the software from the pages above |
 | 7 | MCP and language server | Section 4 and the harness README |
 | 8 | Sign-in | The harness README |
-| 9 | Checks | Section 3, `--verify`, and the harness README |
-| 10, 11 | First status card, later changes | `DOCS/STATUS.md`; run `setup.py` again with new values |
+| 9 | Checks | Section 3, `--plan`, and the harness README |
+| 10, 11 | First status card, later changes | `DOCS/STATUS.md`; run `setup.py` again, or use the Setup page of GameDevHub |
 
 Engine and dependency docs are reference material for the Lead. The one-command installer does not install the engine, change app permissions, authorize accounts, or run editor tests. GameDevHub dashboard and GameAssetHub installation and wiring are covered under [BOOTSTRAP.md](../../BOOTSTRAP.md).
