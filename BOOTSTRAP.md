@@ -64,7 +64,7 @@ Setup keeps a record of what it wrote in your own folder, `~/.gamedevhub` (or `G
 | Yours | You changed it, the kit did not | Left alone |
 | Changed by you and by the kit | Both changed | Yours stays. `--take PATH` uses the kit's |
 
-In `.gitignore`, `.gitattributes`, the MCP files, `gamedevhub.json` and `hub_config.json` only the kit's own lines and entries are compared, so everything you added stays. Documents you fill in, such as `DOCS/STATUS.md`, are yours from the first word you write in them.
+In `.gitignore`, `.gitattributes`, the MCP files, `gamedevhub.json` and `hub_config.json` only the kit's own lines and entries are compared, so everything you added stays, such as a plugin of yours in `gamedevhub.json`. An `asset_hub` entry from before GameDevHub 2.0 becomes `plugins.asset-hub` with the same content. Documents you fill in, such as `DOCS/STATUS.md`, are yours from the first word you write in them.
 
 The files as they were before the last change are kept beside that record. `--undo` puts them back once, except files changed again since then and a `game-asset-hub` registration that starts another copy than the one in your own folder. A project set up with 1.0.0 has no record; setup works it out from the 1.0.0 files in this repository's history, so use a full clone.
 

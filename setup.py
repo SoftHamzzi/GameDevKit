@@ -360,7 +360,7 @@ def other_hubs(project, kept, rows=(), take=()):
             continue
         servers = (settings or {}).get(key)
         if isinstance(servers, dict) and ASSET_NAME in servers and (runs := started(project, kept, servers[ASSET_NAME])):
-            found.append({"path": path, "runs": runs})
+            found.append({"path": path, "server": ASSET_NAME, "runs": runs})
     return found
 
 
@@ -462,15 +462,17 @@ def put_back_rule(project, kept):
     def bring(path, saved, now):
         data, runs = may_return(project, kept, path, saved, now)
         if runs:
-            withheld.append({"path": path, "runs": runs})
+            withheld.append({"path": path, "server": ASSET_NAME, "runs": runs})
         return data
     return bring, withheld
 
 
 def asset_hub_folder(project):
     """The GameAssetHub that a file of the project names. Nothing there is opened: the project is not the one to decide."""
-    config = read_object(path) if (path := sync.found(project, "gamedevhub.json")) else {}
-    hub = config.get("asset_hub")
+    config = read_object(path) if (path := sync.found(project, sync.PLUGINS)) else {}
+    if renamed := sync.renamed(sync.PLUGINS, sync.json_data(config)):
+        config = sync.json_object(renamed)
+    hub = plugins.get("asset-hub") if isinstance(plugins := config.get("plugins"), dict) else None
     if isinstance(hub, dict) and isinstance(hub.get("server"), str):
         return Path(os.path.normpath(project / hub["server"])).parent
     return None
@@ -555,7 +557,7 @@ class Plan:
                 "parts": [{"id": part, "on": part not in self.off, "text": PARTS[part]} for part in self.parts],
                 "files": [{"path": row["path"], "state": row["state"], "group": group_of(row["path"]),
                            **({"diff": sync.difference(row["now"], row["new"])} if row["state"] == "both" else {})} for row in self.rows],
-                "not_connected": self.custom and self.custom.as_posix(), "left": other_hubs(self.project, self.kept, self.rows),
+                "not_connected": self.custom and {"plugin": "asset-hub", "server": ASSET_NAME, "path": self.custom.as_posix()}, "left": other_hubs(self.project, self.kept, self.rows),
                 "downloads": self.downloads, "undo": undo and {"from": undo.get("from"), "to": undo.get("to")}}
 
 
@@ -643,8 +645,8 @@ def make_plan(args):
         settings = {"name": vals["GAME_TITLE"], "engine": engine, "engine_dir": engine_root.relative_to(project).as_posix(), "docs": "DOCS"}
         if "asset-hub" not in off:
             server = checkout / "server.py"  # GameDevHub knows the copy setup keeps. Only one the person chose has to be named.
-            settings["asset_hub"] = {**({"server": (server.relative_to(project) if server.is_relative_to(project) else server).as_posix()} if asset_dir else {}),
-                                     "config": "hub_config.json"}
+            settings["plugins"] = {"asset-hub": {**({"server": (server.relative_to(project) if server.is_relative_to(project) else server).as_posix()} if asset_dir else {}),
+                                                 "config": "hub_config.json"}}
         files["gamedevhub.json"] = json_data(settings)
         tools.append(("GameDevHub", DASHBOARD_URL, dashboard, dashboard_dir, "server.py"))
     if unresolved := [name for name, data in files.items() if LEFTOVER.search(data)]:

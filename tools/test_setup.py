@@ -129,7 +129,7 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(server['args'], ['-X', f"pycache_prefix={(Path(STATE.name).resolve() / 'pycache').as_posix()}", (checkout / 'mcp_server.py').as_posix(), '--config', config.as_posix()])
             self.assertEqual(read_json(project / 'gamedevhub.json'),
                              {'name': 'Observatory', 'engine': engine, 'engine_dir': '.' if engine == 'unity' else 'Game', 'docs': 'DOCS',
-                              'asset_hub': {'config': 'hub_config.json'}})
+                              'plugins': {'asset-hub': {'config': 'hub_config.json'}}})
             self.assertIn(f'"{dashboard / "server.py"}" --project "{project.resolve()}"', outcome.stdout)
             self.assertTrue(list(project.rglob(f'{data["AGENT_PREFIX"]}-reviewer.*')))
             if harness == 'omp':
@@ -192,7 +192,7 @@ class SetupTests(unittest.TestCase):
             (dashboard / 'server.py').write_text('', encoding='utf-8')
             installed = command(*args)
             self.assertEqual(installed.returncode, 0, installed.stderr)
-            self.assertNotIn('asset_hub', read_json(project / 'gamedevhub.json'))
+            self.assertNotIn('plugins', read_json(project / 'gamedevhub.json'))
 
     def test_without_a_network_the_project_stays_as_it_was(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -399,7 +399,7 @@ class UpdateTests(unittest.TestCase):
         self.assertFalse((self.project / 'hub_config.json').exists())
         self.assertNotIn('game-asset-hub', (self.project / '.mcp.json').read_text(encoding='utf-8') if (self.project / '.mcp.json').exists() else '')
         self.assertEqual(read_json(path)['taste'], 'DOCS/TASTE.md')
-        self.assertNotIn('asset_hub', read_json(path))
+        self.assertNotIn('plugins', read_json(path))
         self.assertEqual(set(self.states().values()), {'same'})  # The choice is remembered.
         large = self.project / '.gitattributes'
         append(large, '*.mine binary\n')
@@ -409,6 +409,52 @@ class UpdateTests(unittest.TestCase):
         self.run_kit('--undo')
         self.assertIn('filter=lfs', large.read_text(encoding='utf-8'))
         self.assertIn('Unknown part', self.run_kit('--on', 'sounds', code=1)['problem']['text'])
+
+    def test_the_old_name_of_the_asset_hub_becomes_a_plugin(self):
+        path, kits = self.project / 'gamedevhub.json', {'config': 'hub_config.json'}
+        self.run_kit('--harness', 'claude-code')
+        written = read_json(path)
+        plain = {name: value for name, value in written.items() if name != 'plugins'}
+        record = store(self.project) / sync.RECORD
+        def before(value, **more):
+            """The file and the record as setup kept them until GameDevHub 2.0."""
+            path.write_bytes(sync.json_data(plain | {'asset_hub': value} | more))
+            kept = read_json(record)
+            kept['files']['gamedevhub.json'] = sync.note('gamedevhub.json', sync.json_data(plain | {'asset_hub': kits}))
+            record.write_bytes(sync.json_data(kept))
+        url = {'url': 'http://127.0.0.1:8770'}
+        for value, more, plugins in ((kits, {}, {'asset-hub': kits}), (url, {}, {'asset-hub': url}), (False, {}, {'asset-hub': False}),
+                                     (kits, {'plugins': {'sounds': url}}, {'asset-hub': kits, 'sounds': url}), (kits, {'plugins': {'asset-hub': url}}, {'asset-hub': url})):
+            with self.subTest(value=value, more=more):
+                before(value, **more)
+                self.run_kit()
+                self.assertEqual(read_json(path), plain | {'plugins': plugins})
+                self.assertIn(self.states()['gamedevhub.json'], ('same', 'yours'))
+        before(kits)
+        self.run_kit('--off', 'asset-hub')
+        self.assertEqual(read_json(path), plain)
+        self.run_kit('--on', 'asset-hub')
+        # A file the kit knows nothing about: the person's version is kept, with the new name.
+        mine = {'name': 'Mine', 'asset_hub': url}
+        path.write_bytes(sync.json_data(mine))
+        record.unlink()
+        self.assertEqual(self.states()['gamedevhub.json'], 'both')
+        self.run_kit()
+        self.assertEqual(read_json(path), {'name': 'Mine', 'plugins': {'asset-hub': url}})
+        self.run_kit('--undo')
+        self.assertEqual(read_json(path), mine)
+
+    def test_a_plugin_the_person_added_stays(self):
+        path, sounds = self.project / 'gamedevhub.json', {'url': 'http://127.0.0.1:8780'}
+        self.run_kit('--harness', 'claude-code')
+        settings = read_json(path)
+        settings['plugins']['sounds'] = sounds
+        path.write_bytes(sync.json_data(settings))
+        self.assertEqual(self.states()['gamedevhub.json'], 'same')
+        self.run_kit('--off', 'asset-hub')
+        self.assertEqual(read_json(path)['plugins'], {'sounds': sounds})
+        self.run_kit('--on', 'asset-hub')
+        self.assertEqual(read_json(path)['plugins'], {'sounds': sounds, 'asset-hub': {'config': 'hub_config.json'}})
 
     def test_a_default_follows_the_kit_and_a_chosen_value_does_not(self):
         options = self.home / 'values.json'
@@ -439,13 +485,13 @@ class UpdateTests(unittest.TestCase):
                     self.run_kit('--apply', plan['id'], '--asset-hub-dir', folder)
                     self.assertIsNone(registered(self.project, harness))
                     self.assertEqual([name for name, data in contents(self.project).items() if b'Hub/mcp_server.py' in data], [])
-                    self.assertEqual((plan['not_connected'], plan['left']), (folder.as_posix(), []))
-                    self.assertEqual((self.project / read_json(self.project / 'gamedevhub.json')['asset_hub']['server']).resolve(), folder / 'server.py')
+                    self.assertEqual((plan['not_connected'], plan['left']), ({'plugin': 'asset-hub', 'server': 'game-asset-hub', 'path': folder.as_posix()}, []))
+                    self.assertEqual((self.project / read_json(self.project / 'gamedevhub.json')['plugins']['asset-hub']['server']).resolve(), folder / 'server.py')
                     self.assertEqual(set(self.states().values()), {'same'})
                     # Naming the copy in the person's own folder goes back to it, for good.
                     self.run_kit('--asset-hub-dir', OWN_HUB)
                     self.assertEqual(registered(self.project, harness)['args'][2], (OWN_HUB / 'mcp_server.py').as_posix())
-                    self.assertEqual(read_json(self.project / 'gamedevhub.json')['asset_hub'], {'config': 'hub_config.json'})
+                    self.assertEqual(read_json(self.project / 'gamedevhub.json')['plugins'], {'asset-hub': {'config': 'hub_config.json'}})
                     plan = self.run_kit('--plan')
                     self.assertEqual(({row['state'] for row in plan['files']}, plan['not_connected'], plan['left']), ({'same'}, None, []))
 
@@ -468,7 +514,7 @@ class UpdateTests(unittest.TestCase):
                         record.write_text(json.dumps(value), encoding='utf-8')
                     path.parent.mkdir(exist_ok=True)
                     path.write_bytes(sync.json_data(theirs))
-                    left = [{'path': HARNESSES[harness], 'runs': 'python ' + runs}]
+                    left = [{'path': HARNESSES[harness], 'server': 'game-asset-hub', 'runs': 'python ' + runs}]
                     self.assertEqual(self.run_kit('--plan', '--harness', harness, '--asset-hub-dir', folder)['left'], left)
                     done = command(ROOT / 'setup.py', '--project', self.project, '--fetch', 'never', '--harness', harness, '--asset-hub-dir', folder)
                     self.assertEqual(done.returncode, 0, done.stderr)
@@ -551,7 +597,7 @@ class UpdateTests(unittest.TestCase):
         bring, withheld = setup.put_back_rule(self.project, OWN_HUB)
         with self.assertRaises(sync.Refused):
             sync.write(self.project, kept, rows, ['.mcp.json'], bring=bring)
-        self.assertEqual((read_json(self.project / '.mcp.json'), withheld), ({'mcpServers': {}}, [{'path': '.mcp.json', 'runs': 'python Hub/mcp_server.py'}]))
+        self.assertEqual((read_json(self.project / '.mcp.json'), withheld), ({'mcpServers': {}}, [{'path': '.mcp.json', 'server': 'game-asset-hub', 'runs': 'python Hub/mcp_server.py'}]))
 
     def test_other_registrations_are_read_as_they_are_written(self):
         path = self.project / '.codex/config.toml'
@@ -568,7 +614,7 @@ class UpdateTests(unittest.TestCase):
         for folder in (self.home / 'elsewhere', self.project / 'Scripts/Hub'):
             folder.mkdir(parents=True)
             (folder / 'mcp_server.py').write_text('', encoding='utf-8')
-            (self.project / 'gamedevhub.json').write_text(json.dumps({'asset_hub': {'server': (folder / 'server.py').as_posix()}}), encoding='utf-8')
+            (self.project / 'gamedevhub.json').write_text(json.dumps({'plugins': {'asset-hub': {'server': (folder / 'server.py').as_posix()}}}), encoding='utf-8')
             before = contents(self.project)
             for args in ((), ('--plan',)):
                 self.assertEqual(self.run_kit(*args, '--harness', 'omp', code=1)['problem']['code'], 'names_a_tool')
@@ -596,7 +642,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(self.run_kit('--undo', code=1)['problem']['code'], 'not_a_tool')
         (folder / 'more').rmdir() if os.name == 'nt' else (folder / 'more').unlink()
         self.run_kit('--undo')
-        self.assertEqual(read_json(self.project / 'gamedevhub.json')['asset_hub']['server'], 'Scripts/Hub/server.py')
+        self.assertEqual(read_json(self.project / 'gamedevhub.json')['plugins']['asset-hub']['server'], 'Scripts/Hub/server.py')
         self.assertIsNone(registered(self.project, 'omp'))
 
     def test_a_program_folder_with_a_link_in_it_is_not_connected(self):
@@ -654,7 +700,7 @@ class UpdateTests(unittest.TestCase):
         self.run_kit('--harness', 'omp', '--off', 'asset-hub')
         shutil.rmtree(store(self.project))  # As if it came from another PC.
         path = self.project / 'gamedevhub.json'
-        path.write_text(json.dumps(read_json(path) | {'asset_hub': {'server': away + '/server.py'}}), encoding='utf-8')
+        path.write_text(json.dumps(read_json(path) | {'plugins': {'asset-hub': {'server': away + '/server.py'}}}), encoding='utf-8')
         looked, real = [], os.path.realpath
         with mock.patch.object(os.path, 'realpath', lambda path, **more: (looked.append(str(path)), real(path, **more))[1]), mock.patch('builtins.print') as said:
             setup.main(['--project', str(self.project), '--fetch', 'never', '--json', '--plan', '--on', 'asset-hub'])
@@ -745,7 +791,7 @@ class UpdateTests(unittest.TestCase):
                 self.assertEqual({**after, row['path']: b''}, {**before, row['path']: b''})
                 before = after
                 self.run_kit('--off', 'asset-hub')
-                self.assertNotIn('asset_hub', read_json(self.project / 'gamedevhub.json'))
+                self.assertNotIn('plugins', read_json(self.project / 'gamedevhub.json'))
                 self.run_kit('--undo')
         # The program 1.0.0 put inside the project is connected again only as it was.
         program = self.project / setup.OLD_ASSET_HUB / '__pycache__/mcp_server.pyc'
@@ -816,7 +862,7 @@ class ToolTests(unittest.TestCase):
         self.run_kit()
         self.assertEqual((self.body(), self.body('GameDevHub')), ('# 1.10.0\n', '# 1.10.0\n'))
         self.assertFalse((self.project / '.hub/vendor').exists())
-        self.assertEqual(read_json(self.project / 'gamedevhub.json')['asset_hub'], {'config': 'hub_config.json'})
+        self.assertEqual(read_json(self.project / 'gamedevhub.json')['plugins'], {'asset-hub': {'config': 'hub_config.json'}})
         self.assertEqual(self.run_kit('--plan')['downloads'], [])
         self.online.release('GameAssetHub', '1.11.0')
         self.run_kit('--fetch', 'missing')

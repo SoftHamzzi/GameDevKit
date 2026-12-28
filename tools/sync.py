@@ -23,6 +23,7 @@ CHANGES = ("add", "update", "remove")
 # Files the project writes in too. Only the kit's own lines or entries are compared and written.
 LINES = {".gitignore", ".gitattributes"}
 ENTRIES = {".mcp.json": "mcpServers", ".omp/mcp.json": "mcpServers", "gamedevhub.json": "", "hub_config.json": ""}
+PLUGINS = "gamedevhub.json"  # Each plugin in it is an entry of its own, so a person can add others.
 DIFF_LINES = 300
 # In a tool's folder: Git's own data, and what Python and GameAssetHub keep there while they run.
 NOT_THE_TOOL = {".git", "__pycache__", ".assethub"}
@@ -145,8 +146,31 @@ def note(path, data, now=None, had=None):
     if path in ENTRIES:
         inside = json_object(data)
         inside = inside[ENTRIES[path]] if ENTRIES[path] else inside
-        return {"entries": {name: digest(json_data(value)) for name, value in inside.items()}}
+        return {"entries": {name: digest(json_data(value)) for name, value in spread(path, inside).items()}}
     return digest(data)
+
+
+def renamed(path, data):
+    """The project's `gamedevhub.json` with `asset_hub`, its name until GameDevHub 2.0, written as the plugin it is now. None when there is nothing to rename."""
+    whole = json_object(data) if path == PLUGINS and data is not None else None
+    if not whole or "asset_hub" not in whole or not isinstance(whole.get("plugins", {}), dict):
+        return None
+    old = whole.pop("asset_hub")
+    whole["plugins"] = {"asset-hub": old, **whole.get("plugins", {})}
+    return json_data(whole)
+
+
+def spread(path, entries):
+    if path != PLUGINS or not isinstance(entries.get("plugins"), dict):
+        return entries
+    return {name: value for name, value in entries.items() if name != "plugins"} | {f"plugins/{name}": value for name, value in entries["plugins"].items()}
+
+
+def gather(path, entries):
+    if path != PLUGINS:
+        return entries
+    plugins = {name.removeprefix("plugins/"): value for name, value in entries.items() if name.startswith("plugins/")}
+    return {name: value for name, value in entries.items() if not name.startswith("plugins/")} | ({"plugins": plugins} if plugins else {})
 
 
 def join(states):
@@ -177,13 +201,15 @@ def compare_lines(now, new, had):
 
 def compare_entries(path, now, new, had):
     """`new` is None when the kit no longer writes this file: its untouched entries go, the project's stay."""
-    inside, had, dropped = ENTRIES[path], had.get("entries", {}), new is None
+    inside, dropped = ENTRIES[path], new is None
+    had = {"plugins/asset-hub" if path == PLUGINS and name == "asset_hub" else name: mark for name, mark in had.get("entries", {}).items()}
     new = {} if dropped else json_object(new)
     new = new.get(inside, {}) if inside else new
     whole = {} if now is None else json_object(now)
     here = whole if not inside or whole is None else whole.setdefault(inside, {})
-    if not isinstance(here, dict):  # Somebody's unfinished edit. Only the person can say what to do with it.
+    if not isinstance(here, dict) or path == PLUGINS and not isinstance(here.get("plugins", {}), dict):  # Somebody's unfinished edit. Only the person can say what to do with it.
         return ("yours", None) if dropped else ("both", json_data({inside: new} if inside else new))
+    here, new = spread(path, here), spread(path, new)
     states = {name: settle(had.get(name), digest(json_data(here[name])) if name in here else None,
                            digest(json_data(new[name])) if name in new else None) for name in {**new, **had}}
     for name, state in states.items():
@@ -191,6 +217,8 @@ def compare_entries(path, now, new, had):
             here[name] = new[name]
         elif state == "remove":
             del here[name]
+    if not inside:
+        whole = here = gather(path, here)
     state = join(states.values())
     if state in CHANGES:
         state = "add" if now is None else "update" if here or len(whole) > bool(inside) else "remove"
@@ -226,9 +254,12 @@ def look(project, wanted, had, starters=()):
     rows = []
     for path in sorted({**wanted, **had}):
         now, new = read(under(project, path)), wanted.get(path)
-        state, data = compare(path, now, new, had.get(path), path in starters)
-        if new is not None or state != "same":
-            rows.append({"path": path, "state": state, "now": now, "new": data})
+        moved = renamed(path, now)
+        state, data = compare(path, moved or now, new, had.get(path), path in starters)
+        if moved and state in ("same", "yours"):
+            state, data = "update", moved
+        if new is not None or state != "same":  # `kept` is written when the person keeps their own version.
+            rows.append({"path": path, "state": state, "now": now, "new": data, **({"kept": moved} if moved and state == "both" else {})})
     return rows
 
 
@@ -285,7 +316,7 @@ def write(project, store, rows, take, notes=(), record=None, folders=(), version
     if place.exists():
         put_back(project, store, place, bring=bring)
         raise Refused("stale", "An earlier change was cut short. It was taken back now. Look at the changes again.")
-    jobs = [row for row in rows if row["state"] in CHANGES or row["path"] in chosen]
+    jobs = [row if row["state"] in CHANGES or row["path"] in chosen else {**row, "new": row["kept"]} for row in rows if row["state"] in CHANGES or row["path"] in chosen or "kept" in row]
     every = jobs + [row for row in notes if row["now"] != row["new"]]
     if any(read(under(project, row["path"])) != row["now"] for row in (*jobs, *notes)) or record and read(store / RECORD) != record[0]:
         raise Refused("stale", "Files changed while preparing. Look at the changes again.")

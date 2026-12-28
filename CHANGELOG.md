@@ -2,7 +2,7 @@
 
 ## [1.1.0] - 2026-12-28
 
-The kit is now the pack of files that **GameDevHub installs and updates**. Open the Setup page in GameDevHub 1.3.0 or later, or use the command line as before.
+The kit is now the pack of files that **GameDevHub installs and updates**. Open the Setup page in GameDevHub 2.0.0 or later, or use the command line as before.
 
 - Running setup again updates a project. It remembers what it wrote, so it can tell a file you changed from one you did not: yours stay, the rest is updated, and a file you both changed waits for your choice.
 - Projects set up with 1.0.0 are recognised. Their untouched files are updated like any other.
@@ -16,6 +16,7 @@ The kit is now the pack of files that **GameDevHub installs and updates**. Open 
 - The AI tool is found by itself. `--fetch never` replaces `--offline`.
 - A default of the kit, such as which model a role uses, follows the kit when it changes. A value you chose stays.
 - `--json` and `--apply ID` are for other programs, such as GameDevHub.
+- The hubs GameDevHub shows are plugins in `gamedevhub.json`. Setup writes `"plugins": {"asset-hub": {...}}` where it wrote `"asset_hub": {...}`, and changes a line that is already there, also one you wrote yourself, without changing what it says. Other plugins you add are left alone.
 - `tools/pack.py` installs and updates one folder that is released in a repository of its own, by the same rules. GameDevHub uses it for optional skills.
 - Rules: research first. Before work on a technique, genre, view, mechanic or art style the project has no note on, it is researched and written up under `DOCS/plan/research/`; design questions about a rule or mechanic show two or three cases from other games.
 
