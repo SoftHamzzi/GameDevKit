@@ -1,4 +1,5 @@
 """Tests for render.py example-value guard: python -B -m unittest discover -s tools -p "test_*.py"."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,6 +26,36 @@ class UnsetValueTests(unittest.TestCase):
     def test_regex_lookbehind_value_is_not_a_marker(self):
         vals = {"TEXT_LITERAL_REGEX": r'(?<![A-Za-z])TEXT\("'}
         self.assertEqual(render.fill_values("r={{TEXT_LITERAL_REGEX}}", vals, set()), r'r=(?<![A-Za-z])TEXT\("')
+
+
+class DataTests(unittest.TestCase):
+    """A value can come with a project, so it must not become anything but a value."""
+    EVIL = 'C:/x"; calc \'’ $(calc) \\'
+
+    def fill(self, text, source, value=EVIL):
+        return render.fill_values(text, {"VALUE": value}, set(), source)
+
+    def test_it_stays_one_text_in_what_programs_read(self):
+        self.assertEqual(json.loads(self.fill('{"a": "{{VALUE}}", "b": "x {{VALUE}}"}', "mcp.json.tmpl")), {"a": self.EVIL, "b": "x " + self.EVIL})
+        self.assertEqual(json.loads(self.fill('{"a": {{VALUE}}}', "mcp.json.tmpl")), {"a": self.EVIL})
+        self.assertEqual(self.fill("$a = '{{VALUE}}'", "x.ps1"), "$a = '" + self.EVIL.replace("'", "''").replace("’", "’’") + "'")
+        self.assertEqual(self.fill("a: {{VALUE}}", "config.yml.tmpl", "x: [b]"), 'a: "x: [b]"')
+        self.assertEqual(self.fill("a: {{VALUE}}", "config.yml.tmpl", "x # b"), 'a: "x # b"')
+        for source in ("tool.py", Path("guard.ts"), "Tests.cs"):
+            with self.assertRaises(render.ContractError):
+                self.fill("a = '{{VALUE}}'", source)
+
+    def test_an_ordinary_value_is_written_as_before(self):
+        for source, text, value in (("a.json", '"{{VALUE}}"', "C:/My Game"), ("a.json", "{{VALUE}}", "false"), ("a.yml.tmpl", "{{VALUE}}", "vendor/model-5.1:high"),
+                                    ("a.yml", "{{VALUE}}", "D:/Tools (x64)/a"), ("a.ps1", "'{{VALUE}}'", "C:/Program Files/UE"), ("a.cs", "{{VALUE}}", "My.Game"), ("a.md", "{{VALUE}}", self.EVIL)):
+            with self.subTest(source=source, value=value):
+                self.assertEqual(self.fill(text, source, value), text.replace("{{VALUE}}", value))
+
+    def test_a_value_is_one_line(self):
+        for end in "\n\r\x00\u2028":
+            with self.assertRaises(render.ContractError) as problem:
+                render.resolve_values({"GAME_TITLE": f"a{end}b"})
+            self.assertIn("GAME_TITLE", str(problem.exception))
 
 
 class UnityProjectPathTests(unittest.TestCase):

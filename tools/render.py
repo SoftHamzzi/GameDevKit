@@ -226,10 +226,27 @@ def cmd_fill(a) -> None:
     write_all([(out, text)], out.parent, a.force, a.append)
 
 
+def as_data(value: str, source: object, quoted: bool) -> str:
+    """A value as it may stand in a file that a program reads, so that it stays one value there whatever it says."""
+    kind = Path(str(source).removesuffix(".tmpl")).suffix
+    if kind in (".py", ".ts", ".js", ".cs") and not re.fullmatch(r"[\w.]*", value):
+        raise ContractError(f"{source}: only a plain name can go into a program: {value}")
+    if kind == ".ps1":  # PowerShell ends a quoted text at any of these.
+        return re.sub("(['\u2018\u2019\u201a\u201b])", r"\1\1", value)
+    if kind not in (".json", ".yml", ".asmdef"):
+        return value
+    if quoted:
+        return json.dumps(value, ensure_ascii=False)[1:-1]
+    plain = value in ("true", "false") or kind == ".yml" and re.fullmatch(r"[\w./\\](?:[\w./\\@+()~-]|:(?=\S)| (?=[\w./\\(]))*", value)
+    return value if plain else json.dumps(value, ensure_ascii=False)
+
+
 def resolve_values(raw: dict) -> dict[str, str]:
     bad = [k for k, v in raw.items() if not PLACEHOLDER.fullmatch("{{" + str(k) + "}}") or not isinstance(v, str)]
     if bad:
-        raise ContractError(f"values: names must be A-Z0-9_ and values strings: {', '.join(map(str, bad))}")
+        raise ContractError(f"values: names must be A-Z0-9_ and values strings: {', '.join(map(repr, bad))}")
+    if bad := [k for k, v in raw.items() if re.search("[\x00-\x1f\x7f-\x9f\u2028\u2029]", v)]:
+        raise ContractError(f"values: a value is one line of text: {', '.join(bad)}")
     vals = {**DEFAULT_VALUES, **raw}
     # Derived: the absolute Unity project folder, without a trailing "/." when the project is the repo root.
     if "UNITY_PROJECT_DIR" in vals and "UNITY_PROJECT_PATH" not in vals:
@@ -287,7 +304,12 @@ def fill_values(text: str, vals: dict[str, str], off: set[str], source: object =
     unset = {n for n in PLACEHOLDER.findall(text) if n in vals and UNSET.search(vals[n])}
     if unset:
         raise unset_error(unset, vals, source)
-    return PLACEHOLDER.sub(lambda m: vals.get(m.group(1), m.group(0)), text)
+
+    def put(m):
+        if m.group(1) not in vals:
+            return m.group(0)
+        return as_data(vals[m.group(1)], source, text.count('"', text.rfind("\n", 0, m.start()) + 1, m.start()) % 2 == 1)
+    return PLACEHOLDER.sub(put, text)
 
 
 def cmd_values(a) -> int:

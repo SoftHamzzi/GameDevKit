@@ -189,7 +189,7 @@ def project_files(vals: dict[str, str], off: set[str]) -> dict[str, str]:
     root_mcp = fill(read(t / "root.mcp.json.tmpl"), "root.mcp.json.tmpl")
     mcp = json.loads(root_mcp) if root_mcp.strip() else {}
     servers = mcp.setdefault("mcpServers", {})
-    block = fill("{{ENGINE_MCP_BLOCK}}", "ENGINE_MCP_BLOCK")
+    block = fill("{{ENGINE_MCP_BLOCK}}", "ENGINE_MCP_BLOCK.json")
     disabled = []
     if block.strip():  # members in the omp/Codex shape; Claude Code has no `cwd` or `enabled` key
         for name, member in json.loads("{" + block + '"_": {}}').items():

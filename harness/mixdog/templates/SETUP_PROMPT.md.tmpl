@@ -45,8 +45,9 @@ conflict and request that the owner disable it in settings before delegating. Do
 
 Skip this group unless specifically requested for a separate Lead-only project. Mixdog's project scoping is
 not per-agent isolation; do not delegate from the project in which these servers are enabled. The GameDevKit
-CLI writes `.hub/mixdog/game-asset-hub.json`; pass its contents to `add_mcp_server` only in that Lead-only
-project after verifying the command and both file paths.
+CLI writes `.hub/mixdog/game-asset-hub.json` when the project uses the GameAssetHub in the person's own folder;
+pass its contents to `add_mcp_server` only in that Lead-only project after verifying the command and both file
+paths. If the file is not there, skip GameAssetHub.
 
 2.1 Engine MCP ({{ENGINE}}). `status mcp` first; skip a server that is already listed.
 

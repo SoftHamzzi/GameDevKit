@@ -268,7 +268,7 @@ python harness/<name>/install.py user --home <home> --values <file> [--git-bash 
   private copy only, never in the zip), then `--address` / `--answer-language`, then `DOC_LANGUAGE` from `--values`.
   It also writes the `escalation` role and the harness's user settings.
 - `--check` writes nothing; prints `same` / `differs` / `missing` per file and `check OK: every file matches`
-  or `check FAIL: ...`; exit 0 only when all match. `setup.py --verify` runs it.
+  or `check FAIL: ...`; exit 0 only when all match.
 
 What `project` must produce (the adapter README lists the exact paths, "설치되는 파일"). A harness whose agents
 or skills live outside the project (machine-wide) may install items 1-6 through a generated setup prompt that its

@@ -1,6 +1,6 @@
-"""{{GAME_TITLE}} 3D prop style tokens (data only). Human-readable table: DOCS/art/3D/README.md §4 (same values).
+"""3D prop style tokens (data only). Human-readable table: DOCS/art/3D/README.md §4 (same values).
 
-Kit: templates/project/art/style_tokens.py.tmpl -> {{STYLE_TOKENS_PATH}} (bootstrap step 4).
+The same file in every project: nothing of the project is written into it, because check_inventory.py runs it.
 Why and how: GameDevKit core/art/style-tokens.md. Every number here is decided by the user; until then it is None.
 While values are None, `check_inventory.py --style` FAILs every bevel and spacing value ("spacing 표가 비어 있다",
 "... bevel 표 [0.0] 밖"): pass 2 (style pass) cannot start before the user has chosen the values. Pass 1 (match the
@@ -11,7 +11,7 @@ Use: a new prop's *_params.py never writes a shape number directly; it takes it 
     PANEL_R = BEVEL["M"]
     DOOR_GAP = GAP["FINE"]
 A value that must be off-table goes into STYLE_EXCEPTIONS in the same params file, with reason and approval (below).
-Check: python {{BLENDER_TOOLS_DIR}}/check_inventory.py --style <params.py> --tokens {{STYLE_TOKENS_PATH}}
+Check: python check_inventory.py --style <params.py> --tokens <this file> (in the Blender tools folder)
 All units cm. Gameplay sizes (slots, cells, door openings) never go here: they live in design data and are never snapped.
 """
 
@@ -55,7 +55,7 @@ MATERIAL_CANDIDATES = {
 # Roughness ladder per slot: new candidate values are picked from here. Dense where the look changes most.
 ROUGHNESS_LADDER = {}
 
-TEXEL_DENSITY_PX_PER_CM = None   # decided after measuring at {{CAMERA_VIEW}} distance
+TEXEL_DENSITY_PX_PER_CM = None   # decided after measuring at the distance of the game camera
 
 # ---- Exception format, written in each *_params.py:
 #   STYLE_EXCEPTIONS = {"FRAME_R": ("bevel", "<why the reference needs it>", "<approver, YYYY-MM-DD>")}

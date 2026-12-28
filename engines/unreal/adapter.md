@@ -271,7 +271,7 @@ Unreal 몫 없음(엔진 MCP는 인증 없는 로컬 서버).
 | MCP 연결 | 첫 `list_toolsets`(실패하면 MCP 다시 붙이기 뒤 다시) | 위 세 도구 모음이 보인다 |
 | 자동 시험 실행 | `ue-qa`에게 지시: `DiscoverTests` → `ListTests {nameFilter: "{{ENGINE_TEST_FILTER}}"}` | 목록이 나온다(시험이 아직 없으면 0개, 오류 아님) |
 | 규칙 전달 | `ue-explorer` 시험 실행: "`ue-cpp` 규칙의 첫 줄과 공통 규칙의 Editor lifecycle 줄을 그대로 인용하라" | 영어로 두 줄을 인용한다 |
-| 글자 규칙 | 설치된 `no-em-dash-in-game-text` 규칙의 정규식이 `{{TEXT_LITERAL_REGEX}}` 값으로 채워졌다 | `setup.py --verify`(자리표시자 없음)과 어댑터 `--check` |
+| 글자 규칙 | 설치된 `no-em-dash-in-game-text` 규칙의 정규식이 `{{TEXT_LITERAL_REGEX}}` 값으로 채워졌다 | `setup.py`가 끝까지 돈다(자리표시자가 남으면 멈춘다). 어댑터 `--check` |
 | clangd | `lsp-clangd.md` §5 | 정의 위치가 `grep` 결과와 같다 |
 
 ## (f) 빈 항목

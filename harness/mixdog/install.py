@@ -280,7 +280,7 @@ def project_files(vals: dict[str, str], off: set[str], proj: Path) -> dict[str, 
     servers = []
     root_text = finish(read(KIT / "templates/project/root.mcp.json.tmpl"), "root.mcp.json.tmpl")
     root = json.loads(root_text)["mcpServers"] if root_text.strip() else {}
-    members = parse_members(finish(blocks.get("ENGINE_MCP_BLOCK", ""), "ENGINE_MCP_BLOCK"), "ENGINE_MCP_BLOCK")
+    members = parse_members(finish(blocks.get("ENGINE_MCP_BLOCK", ""), "ENGINE_MCP_BLOCK.json"), "ENGINE_MCP_BLOCK")
     dup = set(root) & set(members)
     if dup:
         raise ContractError(f"engine MCP servers in both ENGINE_MCP_BLOCK and ENGINE_ROOT_MCP_JSON: {sorted(dup)}")

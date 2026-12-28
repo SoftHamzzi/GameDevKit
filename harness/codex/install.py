@@ -384,7 +384,7 @@ def project_files(vals: dict[str, str], off: set[str]) -> dict[str, str]:
     root_mcp = finish(read(t / "root.mcp.json.tmpl"), "root.mcp.json.tmpl")
     files[".mcp.json"] = root_mcp if root_mcp.strip() else ""
     servers = mcp_servers_from(root_mcp, "root .mcp.json", True)
-    for name, s in mcp_servers_from(finish(blocks.get("ENGINE_MCP_BLOCK", ""), "ENGINE_MCP_BLOCK"), "ENGINE_MCP_BLOCK", False).items():
+    for name, s in mcp_servers_from(finish(blocks.get("ENGINE_MCP_BLOCK", ""), "ENGINE_MCP_BLOCK.json"), "ENGINE_MCP_BLOCK", False).items():
         if name in servers:
             raise ContractError(f"engine MCP server {name} is defined twice")
         servers[name] = s

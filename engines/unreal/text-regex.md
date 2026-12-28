@@ -58,7 +58,7 @@ Unreal 화면 글자는 C++에서 `TEXT("...")`, `LOCTEXT("Key", "...")`, `NSLOC
    python -c "import re;R=r'TEXT\([^)]*—|LOCTEXT\([^)]*—|FText::FromString\([^)]*—';print(bool(re.search(R,'TEXT(\"a — b\")')), bool(re.search(R,'TEXT(\"a\\nb\")')))"
    ```
    기대: `True False`.
-2. 설치된 규칙 파일에 자리표시자가 남지 않았는지: 하네스 어댑터의 `--check`와 `setup.py --verify` → 남은 것 없음.
+2. 설치된 규칙 파일에 자리표시자가 남지 않았는지: 하네스 어댑터의 `--check` → 남은 것 없음(`setup.py`는 하나라도 남으면 쓰기 전에 멈춘다).
 3. 실제 동작(선택): AI 도구 세션에서 작업자에게 시험 파일 `{{UE_PROJECT_DIR}}/Source/{{UE_GAME_MODULE}}/EmDashProbe.cpp`에
    `TEXT("a — b")` 한 줄을 쓰게 하면 규칙 본문이 끼어들어 줄바꿈으로 고치라고 해야 한다. 끝나면 그 파일을 지운다
    (빌드에 들어가지 않게).
