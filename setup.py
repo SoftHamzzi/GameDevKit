@@ -51,6 +51,7 @@ OLD_ASSET_HUB = ".hub/vendor/GameAssetHub"  # Where 1.0.0 put it, inside the pro
 FIRST_RELEASE = "1.0.0"  # The only one that kept no record of what it wrote.
 FIRST_COMMIT = "ed02df2f97a1fff01cb2f64a0d846bb79059aa78"
 ASSET_NAME = "game-asset-hub"
+OMP_ADDON = "static/omp/game-asset-hub.js"  # Inside the GameAssetHub folder.
 REGISTERED = {".omp/mcp.json": "mcpServers", ".mcp.json": "mcpServers", ".codex/config.toml": "mcp_servers"}  # Where a project tells an AI tool what to start.
 CODEX_SNIPPET, MIXDOG_SNIPPET = ".hub/codex/lead-mcp.toml", ".hub/mixdog/game-asset-hub.json"  # What the person gives those two tools.
 HUB_TABLE = re.compile(rf"""\s*\[\s*mcp_servers\s*\.\s*(["']?){ASSET_NAME}\1\s*[.\]]""")
@@ -209,6 +210,8 @@ def rendered_files(harness, vals, off, project, engine_root, tools):
     ignore = fill(ignore_source.read_text(encoding="utf-8"), ignore_source, ignore_values)
     ignore += "\n# Local GameDevKit data\n/.hub/vendor/\n/.hub/values.json\n/.hub/codex/\n/.hub/mixdog/game-asset-hub.json\n"
     ignore += "/hub_config.json\n/.assethub/\n"
+    if harness == "omp":  # The add-on names a folder of this PC.
+        ignore += f"/.omp/extensions/{ASSET_NAME}.js\n"
     files[".gitignore"] = ignore.encode("utf-8")
     for name in SHARED_TOOLS:
         files[(tools / name).relative_to(project).as_posix()] = (ROOT / "tools" / name).read_bytes()
@@ -302,7 +305,7 @@ def own_hub(project, kept):
                                           "--config", (project / "hub_config.json").as_posix()]}
 
 
-def connect_asset_hub(files, project, engine, engine_root, vals, harness, kept):
+def connect_asset_hub(files, project, engine, engine_root, vals, harness, kept, fetch="newest"):
     """Add what GameAssetHub needs to the kit's files. Returns the folders it looks into.
 
     `kept` is the copy setup keeps in the person's own folder, or None when the project uses another one. Only that copy is
@@ -323,6 +326,10 @@ def connect_asset_hub(files, project, engine, engine_root, vals, harness, kept):
     if not kept:
         return directories
     server = own_hub(project, kept)
+    # The hub's add-on for omp takes an answer to the running session, not through its input line. It ships with GameAssetHub
+    # 1.7, so an older copy that will not be updated gets no line that names a missing file.
+    if harness == "omp" and (fetch != "never" or (kept / OMP_ADDON).is_file()):
+        files[f".omp/extensions/{ASSET_NAME}.js"] = f"export {{default}} from {json.dumps((kept / OMP_ADDON).as_posix(), ensure_ascii=False)};\n".encode("utf-8")
     if harness in {"omp", "claude-code"}:
         path = ".omp/mcp.json" if harness == "omp" else ".mcp.json"
         generated = json.loads(files.get(path, b"{}"))
@@ -639,7 +646,7 @@ def make_plan(args):
             raise Refused("names_a_tool", f'The GameAssetHub in {checkout} changed since you named it. Name it again with --asset-hub-dir "{checkout}".')
     tools, directories = [], []
     if "asset-hub" not in off:
-        directories = connect_asset_hub(files, project, engine, engine_root, vals, harness, None if custom else kept)
+        directories = connect_asset_hub(files, project, engine, engine_root, vals, harness, None if custom else kept, args.fetch)
         tools.append(("GameAssetHub", ASSET_URL, checkout, asset_dir, "mcp_server.py"))
     if "dashboard" not in off:
         settings = {"name": vals["GAME_TITLE"], "engine": engine, "engine_dir": engine_root.relative_to(project).as_posix(), "docs": "DOCS"}

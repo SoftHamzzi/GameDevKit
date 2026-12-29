@@ -32,6 +32,8 @@
       30줄까지 보여 준다.
    3. `UnrealEditor.exe "<uproject>" -ModelContextProtocolStartServer`로 시작한다(커맨들릿이 사람별 MCP
       설정을 다시 써서 자동 시작이 꺼질 수 있으므로 늘 플래그로 켠다).
+   창 없이 켜려면 `-Windowless`를 붙인다(`-RenderOffScreen`: OS 창과 커서가 없고 PIE도 같다). 화면을 차지하면 안 되는 작업에
+   쓴다. 대화 상자가 보이지 않고 닫을 창도 없으므로, 다음 빌드 전에 남길 것을 저장하고 MCP로 콘솔 명령 `QUIT_EDITOR`를 실행한다.
    4. MCP 포트(기본 8000)가 TCP 연결을 받을 때까지 2초마다 확인한다(최대 420초). 창 제목으로 확인하지 않는 이유:
       창 제목은 에디터 언어에 따라 바뀐다(예: 한국어 UI는 `언리얼 에디터`).
    5. `-QaDir`가 있으면 `Saved/Logs/<Project>.log`의 현재 길이(바이트)를 `<QaDir>/log_offset.txt`에 쓴다. QA 스크립트가

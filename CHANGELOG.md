@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+Review goes on less, and your AI asks you through the asset hub.
+
+- omp: setup adds the add-on of GameAssetHub 1.7 (`.omp/extensions/game-asset-hub.js`, kept out of Git), so an answer you give in the hub reaches the running session and what you are typing stays. Run setup again to get it.
+- With the asset hub on, the lead rules send decisions to the hub's question page instead of the chat.
+- Review fails only for what matters: lasting harm, a conflict with 확정 design, a plan that would build the wrong thing, a wrong result seen in ordinary play, or a broken rule or build. Weak tests and small gaps are notes. After two rounds, one confirm round may check fixes that were already named; there is never a fourth.
+- Workers read source in small ranges and report `partial` instead of waiting on each other. A long-idle agent is not woken for work the files already describe.
+- 3D: ornament that does not change the outline goes into normal and AO maps, and a part that opens in the game shows a modelled inside. Custom normals are triangulated on the export copy.
+- Unreal: `rebuild_editor.ps1 -Windowless` starts the editor without a window, for work that must not take over your screen.
+
 ## [1.1.0] - 2026-12-28
 
 The kit is now the pack of files that **GameDevHub installs and updates**. Open the Setup page in GameDevHub 2.0.0 or later, or use the command line as before.

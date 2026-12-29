@@ -5,6 +5,9 @@
 # Install: copy to {{TOOLS_DIR}}/rebuild_editor.ps1 and fill the two defaults below in bootstrap step 5,
 # or pass -UeRoot / -EditorTarget on every call.
 # Run:     powershell -NoProfile -ExecutionPolicy Bypass -File {{TOOLS_DIR}}/rebuild_editor.ps1 -Uproject <path>.uproject
+# -Windowless relaunches the editor without a window (-RenderOffScreen: no OS window and no OS cursor, PIE included),
+# for work that must not take over the screen. No dialog can be seen there, and there is no window to close: save what
+# must be kept and run the console command QUIT_EDITOR through MCP before the next rebuild.
 # Exit:    0 = built and the MCP port answers; 1 = editor would not close or did not come up; other = Build.bat's code.
 param(
     [string]$UeRoot = '{{UE_ROOT}}',              # folder that contains Engine\ (e.g. C:\Program Files\Epic Games\UE_5.8)
@@ -14,6 +17,7 @@ param(
     [int]$CloseTimeout = 180,                     # seconds to wait for a graceful close (unsaved-changes dialogs block it)
     [int]$StartTimeout = 420,                     # seconds to wait for the MCP port after launch (shader compiles are slow)
     [string]$QaDir = '',                          # optional: write the byte length of Saved\Logs\<Project>.log here as log_offset.txt
+    [switch]$Windowless,                          # relaunch without a window, see above
     [string]$ExtraArgs = '{{UE_EDITOR_EXTRA_ARGS}}' # optional: extra editor command-line arguments, e.g. '-CustomConfig=Null -nosteam' (network tests that need the Null online subsystem)
 )
 # No $ErrorActionPreference = 'Stop': Windows PowerShell 5.1 turns Build.bat's stderr lines (2>&1) into terminating errors.
@@ -38,9 +42,10 @@ function Get-ProjectEditor {
 
 $open = Get-ProjectEditor
 if ($open.Count -gt 0) {
-    $open | ForEach-Object { $_.CloseMainWindow() | Out-Null }
-    $open | Wait-Process -Timeout $CloseTimeout -ErrorAction SilentlyContinue
-    if ((Get-ProjectEditor).Count -gt 0) { 'EDITOR STILL OPEN (save or dismiss its dialogs, then rerun)'; exit 1 }
+    # A windowless editor has no window to ask, so there is nothing to wait for.
+    $asked = @($open | Where-Object { $_.CloseMainWindow() })
+    if ($asked.Count -gt 0) { $asked | Wait-Process -Timeout $CloseTimeout -ErrorAction SilentlyContinue }
+    if ((Get-ProjectEditor).Count -gt 0) { 'EDITOR STILL OPEN (save or dismiss its dialogs; a windowless one is quit with QUIT_EDITOR through MCP; then rerun)'; exit 1 }
 }
 
 # Build.bat prints thousands of lines; keep the errors and the final Result line.
@@ -53,7 +58,13 @@ if ($code -ne 0) { "BUILD FAILED exit=$code"; exit $code }
 # so the server is forced on by the command line every time.
 $editorArgs = "`"$Uproject`" -ModelContextProtocolStartServer"
 if ($ExtraArgs) { $editorArgs += " $ExtraArgs" }
-$proc = Start-Process -FilePath $Editor -ArgumentList $editorArgs -PassThru
+$style = 'Normal'
+if ($Windowless) {
+    # Without a window the size has to be given, and the empty cursor list keeps the editor from loading hardware cursors.
+    $editorArgs += ' -RenderOffScreen -ResX=1600 -ResY=900 -ini:Engine:[/Script/Engine.UserInterfaceSettings]:HardwareCursors=()'
+    $style = 'Hidden'
+}
+$proc = Start-Process -FilePath $Editor -ArgumentList $editorArgs -WindowStyle $style -PassThru
 
 # Ready = the MCP port accepts a TCP connection. Window titles are localized, so they are not used.
 $deadline = (Get-Date).AddSeconds($StartTimeout)

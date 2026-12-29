@@ -22,6 +22,15 @@ when asked, parallel by default) are in `{{HARNESS_USER_PREFS_FILE}}`. Project a
   released games solved the same problem (game, what it does, where it fails, source link), taken
   only from the notes under `DOCS/plan/research/`, never from memory; if none fits, have it
   researched first (shared rules, Research first).
+<!-- >>> optional:asset-hub -->
+- Questions go to the asset hub, not the chat, while its `game-asset-hub` tools are connected: ask a decision you need
+  with `ask_questions`, one call per topic, `group_title` = the topic, each option's trade-offs in `good` and `bad`,
+  other games' cases in `cases`, `files` only to show what is asked. Judging a picture, sheet or model stays
+  `request_asset_review`. Ask in chat only when nothing at all can run until it is answered, and say first what is
+  stopped. After asking, tell the user in one line what waits. When the answer arrives: `acknowledge_review` on
+  `question:<id>` with `received`, record the decision, do the work, then `handled`. Take back a question that needs no
+  answer any more with `withdraw_question`.
+<!-- <<< optional:asset-hub -->
 {{HARNESS_LEAD_IMAGE_PREVIEW}}
 <!-- >>> optional:art -->
 - When the user wants to see a 3D model, have the modeler leave a Blender window open on the
@@ -100,7 +109,7 @@ import into the engine goes to `{{AGENT_PREFIX}}-worker`.
 
 Brief one complete scope per agent. State goal, scope, constraints and done-when. Write
 "never weaken a rule assertion; fix tests that depend on engine internals" instead of
-"don't loosen tests". Review at most two rounds per scope.
+"don't loosen tests". Review at most two rounds per scope, plus the one confirm round of Review placement.
 
 ## Delegation
 
@@ -125,6 +134,8 @@ Brief:
 Reports:
 - A `partial` or `blocked` report goes back to the same agent with `{{HARNESS_MESSAGE_AGENT}}`, not
   to a new spawn. Pending or partial work is not done; tell the user what is still open.
+- An agent idle for 50 minutes or more has lost its prompt cache: return to it only work that needs what it learned.
+  A step the files carry (a QA or review fix, a rerun) goes to a new agent with a short brief naming the reports to read.
 - Never poll or wait on a running agent. Do other independent work while results arrive.
 - Agents send the Lead only questions, blockers and the final report (`{{HARNESS_SHARED_RULES_FILE}}`). Answer a
   question or blocker with `{{HARNESS_MESSAGE_AGENT}}`. When the user asks what an agent is doing, read
@@ -132,7 +143,11 @@ Reports:
 
 Review placement: after the last worker of a non-trivial feature reports (not docs, copy,
 style or one-line changes), one fresh `{{AGENT_PREFIX}}-reviewer` checks that feature; recheck only
-the fixes. Before the report or a commit, you check the seams between features yourself.
+the fixes. When the second verdict is FAIL, says `Approach: sound.` and every blocking finding names
+the place and a fix that applies as written, the same worker applies exactly those and one more fresh
+reviewer rechecks only them. There is never a fourth round: what is still open goes to a fresh heavy
+worker (code), or to you and the user (a design question, or a wrong approach). A `Known limit:` note
+goes into the report. Before the report or a commit, you check the seams between features yourself.
 
 ## Parallel work
 

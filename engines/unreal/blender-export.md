@@ -36,6 +36,8 @@
 - 3 Format and settings: FBX via the pack exporter `export_asset.run(preset="unreal")` with scale, axes and output path set
   explicitly (its defaults of 1 m units, -Y forward and `//export/` do not apply). `mesh_smooth_type="FACE"`, triangulate,
   `use_tspace=True`, `add_leaf_bones=False`, modifiers applied, textures not embedded. One asset per file, at the world origin.
+  A mesh with custom or weighted normals is triangulated on the export copy, with a Triangulate modifier last in the stack
+  and `keep_custom_normals=True`, never by the exporter's `use_triangles` or by bmesh, which turn those normals.
 - 4 Pivots: body origin at the bottom centre; doors, lids and flaps at their hinge axis; a part mounted on another part (a handle
   on a door) at its mount point. Moving parts are separate meshes.
 - 5 Names: English, PascalCase, ASCII. Static mesh `SM_<Asset>_<Part>`, skeletal mesh `SK_<Asset>`, texture `T_<Asset>_<Map>`,

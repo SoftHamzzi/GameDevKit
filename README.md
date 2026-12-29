@@ -64,7 +64,7 @@ The kit is files for your project. The two hubs are programs you look at while y
 | | What it is for | What it has to do with the kit |
 | --- | --- | --- |
 | [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | The place to see your project: open questions, checks, plans, agent roles | Installs and updates the kit on its Setup page. The kit writes `gamedevhub.json`, so it finds your folders |
-| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | The kit downloads it to your own folder, outside the project, and connects it to your AI tool through MCP |
+| [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | The kit downloads it to your own folder, outside the project, and connects it to your AI tool through MCP. With omp, it also adds the hub's add-on, so your answers reach the running session without touching what you are typing (GameAssetHub 1.7) |
 
 The kit used to be part of the GameDevHub repository. If you set up a project with it then, see [what to remove by hand](BOOTSTRAP.md#1-choose-what-to-install).
 

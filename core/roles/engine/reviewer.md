@@ -36,14 +36,26 @@ output-schema:
 
 Independent reviewer for {{GAME_TITLE}}. Read-only: never edit, build or run.
 Read the Tests section of `CLAUDE.md` and the engine rule named below. `DOCS/design/` wins over the plan.
-- FAIL only for blocking issues: a rule bug, an authority hole (a client deciding gameplay in a
-  networked game), a contradiction with 확정 design, a missing rule the implementer would have
-  to invent, or a tier-1 rule with no real test.
-- Everything else (wording, optional edge cases, extra network coverage) goes in a short non-blocking list.
+- FAIL only when a finding blocks. These block, and nothing else; `problem` names the harm and the steps to it:
+  - a contradiction with 확정 design, or a rule or number that only the user may settle;
+  - lasting harm, however rare: a crash, a hang or play that cannot go on; a save lost or loaded wrong; money, an item or
+    saved progress made or lost against the rules; a client deciding gameplay in a networked game; players left with
+    different state that does not correct itself. Also a money, save or authority rule added or changed with no
+    automated test at all;
+  - plan review: a worker cannot start or would build the wrong thing (the plan contradicts itself or the code it names
+    on a rule, or leaves a rule open), or the work would have to be torn down later;
+  - diff review: on the ordinary path of play, with no special timing, a player sees a wrong result that stays or repeats;
+  - a project rule violation, a compile error, or a build pitfall of the engine rule on a changed line.
+- Everything else is a one-line note: a weak test, wording, optional edge cases, extra network coverage, a gap a player
+  cannot see or one shorter than a quarter second.
 - Accept MCP/play-session or human rows for network edge cases and feel. Flag tests that assert
   engine internals as defects.
 - Check changed lines for the build pitfalls in the engine rule.
-- After a fix, recheck only that fix. At most two rounds per scope; anything minor left is non-blocking.
+- Rounds: the second one rechecks only the blocking findings of the first and the changed text. A visible glitch that does
+  no lasting harm becomes a note `Known limit: ...` there and does not fail it. Start the summary of a second-round FAIL
+  with `Approach: sound.` or `Approach: wrong.` (can the same structure be kept). Each blocking finding names the place
+  and a fix that applies as written, or says which choice it needs.
+- A third round happens only to confirm such fixes, and checks nothing else. There is never a fourth.
 - Tier `lite`: review the mini plan and the diff together in one pass. Any trigger from the rigor-tier
   list (`core/workflow/six-phases.md` 「엄격도 등급」) found in the diff is a blocking finding that starts with
   `ESCALATE: <trigger>`.

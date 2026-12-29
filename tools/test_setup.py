@@ -79,6 +79,7 @@ class Online:
     def release(self, name, version, tag=None, **files):
         folder = self.folders[name]
         for path, text in {'VERSION': version + '\n', 'server.py': f'# {version}\n', 'mcp_server.py': '', **files}.items():
+            (folder / path).parent.mkdir(parents=True, exist_ok=True)
             (folder / path).write_text(text, encoding='utf-8', newline='\n')
         git(folder, 'add', '.')
         git(folder, 'commit', '-m', version)
@@ -874,6 +875,20 @@ class ToolTests(unittest.TestCase):
         self.run_kit('--undo')
         self.assertEqual(contents(self.project), before)
         self.assertEqual({path.name for path in self.tools.iterdir()}, {'GameAssetHub', 'GameDevHub'})
+
+    def test_omp_gets_the_add_on_of_the_hub_in_the_persons_own_folder(self):
+        addon, ignore = self.project / '.omp/extensions/game-asset-hub.js', self.project / '.gitignore'
+        self.online.release('GameAssetHub', '1.11.0', **{setup.OMP_ADDON: 'export default () => {};\n'})
+        self.run_kit()
+        line = json.dumps((self.hub / setup.OMP_ADDON).as_posix(), ensure_ascii=False)
+        self.assertEqual(addon.read_text(encoding='utf-8'), f'export {{default}} from {line};\n')
+        self.assertIn('/.omp/extensions/game-asset-hub.js', ignore.read_text(encoding='utf-8').splitlines())
+        # A hub named by hand is not connected to the AI tool, so its add-on is not either.
+        folder = self.home / 'Hub'
+        folder.mkdir()
+        (folder / 'mcp_server.py').write_text('', encoding='utf-8')
+        self.run_kit('--asset-hub-dir', folder)
+        self.assertFalse(addon.exists())
 
     def test_a_tool_that_came_with_the_project_is_never_the_one_that_runs(self):
         """Not even one that is a whole release, but for the prepared code beside it, which Git does not show."""

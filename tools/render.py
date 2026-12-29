@@ -11,7 +11,7 @@ everything else, code fences included, is copied verbatim. Text outside markers 
       no block placeholder is left, so a block may hold another block slot).
       --append adds the result to the end of FILE (for .gitignore / .gitattributes), skipping pattern lines FILE
       already has (and comment lines that only introduced them); nothing is written when every line is present.
-  render.py values --values VALUES.json [--off art,audio,lfs,multi-account] PATH [PATH ...]
+  render.py values --values VALUES.json [--off art,audio,lfs,multi-account,asset-hub] PATH [PATH ...]
       in place, for every text file under each PATH: deletes the optional sections named in --off,
       deletes all optional-section marker lines, replaces every {{NAME}} that VALUES.json defines.
       A value may itself contain other {{NAME}} placeholders; they are resolved from the same file first.
@@ -36,7 +36,7 @@ from pathlib import Path
 MARKER = re.compile(r"^\s*<!--\s*([A-Z0-9_]+):(BEGIN|END)\s*-->\s*$")
 PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 TOKEN = re.compile(r"\{\{(skill|rule):([a-z0-9][a-z0-9-]*)\}\}")
-SECTIONS = ("art", "audio", "lfs", "multi-account")
+SECTIONS = ("art", "audio", "lfs", "multi-account", "asset-hub")
 SECTION_MARK = re.compile(r"^\s*(?:<!--|#)\s*(>>>|<<<)\s*optional:([a-z-]+)\s*(?:-->)?\s*$")
 # An example value still waiting for a real one, e.g. python or <omp only, ...>.
 UNSET = re.compile(r"<[a-z][^<>\n]*>")

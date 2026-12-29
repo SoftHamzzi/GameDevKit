@@ -64,6 +64,10 @@ editor-lifecycle rule), whose own duties are in `{{HARNESS_LEAD_FILE}}`.
   End with one final message (never ask whether to continue): `Status: done|partial|blocked`,
   then Result, Evidence (path and symbol, checks with outcomes), Open. An agent whose file
   defines an output schema uses that schema instead.
+- Reading source: search first, then read one range of about 150 lines at most, one file per call. Never print a whole
+  file, patch or diff to find one symbol.
+- Nothing left but a step that waits on another agent's or the user's work: do not wait for it. End with
+  `Status: partial`, the step left and what it waits for.
 - No mid-task messages to the Lead. Never {{HARNESS_LEAD_MESSAGE}} for
   status, FYI, "now editing X" or partial results. The only allowed mid-task message is a
   question that blocks you, or a blocker or decision report, as one short message; keep working
