@@ -113,6 +113,12 @@ Brief one complete scope per agent. State goal, scope, constraints and done-when
 
 ## Delegation
 
+Cost: spend the strong model only where it is needed.
+- Use the cheapest agent that can do the job. A new feature goes to `{{AGENT_PREFIX}}-worker`, however large;
+  `heavy-worker` is for finding a root cause, for planning and for changes that cross modules.
+- Do not spawn an agent to re-check a result its report already backs with evidence, and do not read again what a
+  report has settled.
+
 Split:
 - A scope is one verifiable deliverable. One agent per scope, by feature or module. Batch
   related tasks inside one change scope; do not split every file or step.

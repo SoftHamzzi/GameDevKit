@@ -48,7 +48,8 @@ ROLE_SKILLS = {
     "engine/qa.md": ["game-workflow", "playtest-bug"],
     "engine/reviewer.md": ["game-workflow", "evidence-gate", "playtest-bug"],
     "heavy-worker.md": ["game-workflow", "evidence-gate", "playtest-bug"],
-    "blender-modeler.md": ["blender-modeler-ref", "meshy-handoff"],
+    # art-direction comes from ArtHarness, not the kit: without the grant omp hides it from the modeler.
+    "blender-modeler.md": ["blender-modeler-ref", "meshy-handoff", "art-direction"],
 }
 ART_SKILLS = ["meshy-handoff", "blender-modeler-ref"]
 NO_EXTERNAL_SKILLS = "이 엔진의 공식 스킬은 키트가 아직 조사하지 않았다 `미확인`. 설치하는 외부 스킬이 없다."

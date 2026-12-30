@@ -66,6 +66,8 @@ The kit is files for your project. The two hubs are programs you look at while y
 | [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | The place to see your project: open questions, checks, plans, agent roles | Installs and updates the kit on its Setup page. The kit writes `gamedevhub.json`, so it finds your folders |
 | [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | A browser and review studio for models, images and sounds | The kit downloads it to your own folder, outside the project, and connects it to your AI tool through MCP. With omp, it also adds the hub's add-on, so your answers reach the running session without touching what you are typing (GameAssetHub 1.7) |
 
+**ArtHarness** is a separate, optional skill for art direction, and a trial: [ArtHarness](https://github.com/SoftHamzzi/ArtHarness). The kit does not install it. Install it from the ArtHarness tile on GameDevHub's Setup page; without the hub, follow the ArtHarness README. With it installed, its six stops lead the art work and the kit's art pages are the making detail. Without it, nothing changes.
+
 The kit used to be part of the GameDevHub repository. If you set up a project with it then, see [what to remove by hand](BOOTSTRAP.md#1-choose-what-to-install).
 
 ## Engines and AI tools

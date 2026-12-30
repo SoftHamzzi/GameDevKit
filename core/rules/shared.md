@@ -66,6 +66,8 @@ editor-lifecycle rule), whose own duties are in `{{HARNESS_LEAD_FILE}}`.
   defines an output schema uses that schema instead.
 - Reading source: search first, then read one range of about 150 lines at most, one file per call. Never print a whole
   file, patch or diff to find one symbol.
+- Checking many things of one kind (assets, poses, screens, rows): write one script that checks them all and prints the
+  failures, then look only at those and at what only an eye can judge. Do not go through them one picture at a time.
 - Nothing left but a step that waits on another agent's or the user's work: do not wait for it. End with
   `Status: partial`, the step left and what it waits for.
 - No mid-task messages to the Lead. Never {{HARNESS_LEAD_MESSAGE}} for

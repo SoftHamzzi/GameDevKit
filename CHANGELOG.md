@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1] - 2026-12-30
+
+Your AI spends less on the same work, and the kit knows about ArtHarness.
+
+- The lead uses the cheapest agent that can do the job: new features go to the worker, the heavy worker is for root causes, planning and changes across modules, and a report that carries evidence is not checked again.
+- Many things of one kind, such as assets or screens, are checked by one script instead of picture after picture.
+- ArtHarness is an optional skill the kit does not install: get it from GameDevHub's Setup page, or follow its README. With it installed, its six stops lead the art work and the kit's art pages are the making detail. With omp, the modeler is now allowed to read it. Run setup again to get this.
+
 ## [1.2.0] - 2026-12-29
 
 Review goes on less, and your AI asks you through the asset hub.

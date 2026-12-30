@@ -29,6 +29,8 @@ Blender setup and tools:
 - The pack's `look` tool does not exist; use the `shot` command or render scripts wherever a
   pack skill says `look`.
 
+If the `art-direction` skill (ArtHarness) is installed, read it first: its six stops (brief, method, blockout, mid, finish, cohesion) lead the work, and this file and the kit's art pages are the making detail. Without it nothing changes.
+
 Binding sources:
 - Read the design documents the brief names (character, art direction, the asset's own
   design) first. They are the user's design: never change them or fill a 미정 item with your

@@ -66,6 +66,8 @@ AI 에이전트에게 맡겨도 됩니다. 모든 단계가 적힌 [BOOTSTRAP.md
 | [GameDevHub](https://github.com/SoftHamzzi/GameDevHub) | 답을 기다리는 질문, 확인 결과, 계획, 에이전트 역할을 보는 곳 | 세팅 화면에서 키트를 설치하고 업데이트합니다. 키트는 폴더를 찾을 수 있게 `gamedevhub.json`을 만듭니다 |
 | [GameAssetHub](https://github.com/SoftHamzzi/GameAssetHub) | 모델, 이미지, 소리를 살펴보고 검수하는 도구 | 키트가 프로젝트 밖의 내 폴더에 받고, MCP로 AI 도구에 연결합니다. omp에는 허브의 확장도 넣어서, 답이 입력 중인 글을 건드리지 않고 실행 중인 세션에 전달됩니다(GameAssetHub 1.7) |
 
+**ArtHarness**는 따로 있는, 골라 쓰는 아트 디렉션 스킬이고 아직 시험판입니다: [ArtHarness](https://github.com/SoftHamzzi/ArtHarness). 키트는 설치하지 않습니다. GameDevHub 세팅 화면의 ArtHarness 칸에서 설치하세요. 허브 없이 쓴다면 ArtHarness README를 따르세요. 설치하면 아트 작업은 그 스킬의 여섯 정지점이 앞서고 키트의 아트 문서는 만드는 방법의 세부가 됩니다. 설치하지 않으면 달라지는 것이 없습니다.
+
 이 키트는 원래 GameDevHub 저장소에 있었습니다. 그때 설치한 프로젝트라면 [직접 지울 파일](BOOTSTRAP.md#1-choose-what-to-install)을 확인하세요.
 
 ## 엔진과 AI 도구
